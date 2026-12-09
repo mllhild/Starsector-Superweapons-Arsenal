@@ -1,0 +1,17 @@
+* text=auto
+*.java text eol=lf
+*.json text
+*.csv text
+*.wpn text
+*.proj text
+*.ship text
+*.variant text
+*.faction text
+*.version text
+*.sh text eol=lf
+*.ps1 text eol=crlf
+
+*.png binary
+*.jpg binary
+*.ogg binary
+*.jar binary

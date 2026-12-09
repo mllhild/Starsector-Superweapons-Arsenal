@@ -1,0 +1,13 @@
+{
+	# Version Checker file (Version Checker is bundled with MagicLib).
+	# masterVersionFile points at this same file on the main branch of the GitHub repo.
+	"masterVersionFile":"https://raw.githubusercontent.com/mllhild/Starsector-Superweapons-Arsenal/main/Superweapons%20Arsenal/superweapons.version",
+	"modName":"Superweapons Arsenal",
+	"directDownloadURL":"https://github.com/mllhild/Starsector-Superweapons-Arsenal/releases/latest",
+	"modVersion":
+	{
+		"major":3,
+		"minor":0,
+		"patch":0
+	}
+}
