@@ -45,7 +45,7 @@ public class TeslaCoil extends BaseHullMod {
 		
 		int TeslaCoils = 0;
 		for (WeaponAPI weapon : ship.getAllWeapons())
-			if (weapon.getId() == "sw_tesla_coil")
+			if ("sw_tesla_coil".equals(weapon.getId()))
 				TeslaCoils++;
 			
 		if (TeslaCoils < 1)

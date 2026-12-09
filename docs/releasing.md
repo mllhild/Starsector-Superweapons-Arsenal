@@ -26,18 +26,19 @@ If the release targets a new game version, also update `"gameVersion"` in `mod_i
 
 1. **Finish the changelog.** Rename the `Unreleased` section in `CHANGELOG.md` to the version number and date, for example `## 3.1.0 (2027-01-15)`, and add a fresh empty `Unreleased` section above it. See [Keeping the changelog](#keeping-the-changelog).
 2. **Bump the version** in `mod_info.json` and `superweapons.version` (see the table above).
-3. **Rebuild the jar** if anything in `src/` changed since the last release (see [building.md](building.md)), and commit the new `jars/Superweapons.jar`.
-4. **Test** on a clean install of the target game version with only the required libraries: start a new game, load an existing save from the previous release, and fire a few weapons in the simulator. Check `starsector.log` for errors.
-5. **Merge** the release changes into `main`.
-6. **Package** the mod folder as a zip whose top level is the `Superweapons Arsenal` folder:
+3. **Regenerate the content docs** if any weapon, hullmod, ship or bounty data changed: run `python3 tools/gen_content_docs.py`, then `python3 tools/gen_content_docs.py --check` should pass.
+4. **Rebuild the jar** if anything in `src/` changed since the last release (see [building.md](building.md)), and commit the new `jars/Superweapons.jar`.
+5. **Test** on a clean install of the target game version with only the required libraries: start a new game, load an existing save from the previous release, and fire a few weapons in the simulator. Check `starsector.log` for errors.
+6. **Merge** the release changes into `main`.
+7. **Package** the mod folder as a zip whose top level is the `Superweapons Arsenal` folder:
 
    ```bash
    zip -r "Superweapons Arsenal 3.1.0.zip" "Superweapons Arsenal"
    ```
 
    On Windows, right-click the `Superweapons Arsenal` folder and choose *Compress to ZIP file*. Use zip rather than rar so every player can open it without extra tools. Open the archive and check that `Superweapons Arsenal/mod_info.json` is one level deep.
-7. **Publish the release** on GitHub: *Releases > Draft a new release*, create tag `3.1.0` on `main`, title `Superweapons Arsenal 3.1.0`, paste that version's changelog section as the description, attach the zip, and publish.
-8. **Announce** it where the mod is posted (forum thread, Discord) with a link to the release.
+8. **Publish the release** on GitHub: *Releases > Draft a new release*, create tag `3.1.0` on `main`, title `Superweapons Arsenal 3.1.0`, paste that version's changelog section as the description, attach the zip, and publish.
+9. **Announce** it where the mod is posted (forum thread, Discord) with a link to the release.
 
 ## How update notifications work
 

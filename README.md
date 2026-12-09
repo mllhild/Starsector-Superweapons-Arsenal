@@ -95,6 +95,7 @@ Original description by Mira:
 | `Superweapons Arsenal/` | The mod itself, exactly as it goes into the game's `mods` folder (`mod_info.json`, `data/`, `graphics/`, `sounds/`, `jars/`) |
 | `src/` | Java sources for the weapon effects, plugins and hullmods. Not loaded by the game; compiled into `jars/Superweapons.jar` |
 | `build.sh`, `build.ps1` | Compile `src/` into the jar |
+| `tools/` | Helper scripts, such as `gen_content_docs.py`, which regenerates the stat tables in `docs/content/` from the data files |
 | `docs/` | Developer docs, content reference, design ideas, permission records and art. Not shipped |
 | `CHANGELOG.md` | Version history |
 
