@@ -36,11 +36,14 @@ Ideas for rebalancing each weapon and making it more fun and better looking in c
 | [Supercharged Fusion Beam](#supercharged-fusion-beam) | Ultra Rare | Large Energy | 35 | 800 | 1,250 Energy DPS (beam) |  | 2,000 per second | 0.5 |
 | [MX Gauss Cannon](#mx-gauss-cannon) | Ultra Rare | Large Ballistic | 30 | 1,250 | 660 High Explosive per shot |  | 1,350 per shot | 0.5 |
 | [Photon Lens](#photon-lens) | Ultra Rare | Large Ballistic (fits Hybrid slots) | 38 | 1,150 | 3,200 Kinetic per shot | 1,000 | 4,200 per shot | 0.5 |
+| [Autophagic Mass Driver](#autophagic-mass-driver) | Ultra Rare | Large Ballistic | 18 | 900 | 300 Kinetic per shot |  | 240 per shot | 0.5 |
 | [Light Spear Accelerator](#light-spear-accelerator) | Exceptional | Large Ballistic (fits Hybrid slots) | 40 | 1,100 | 3,000 Energy per shot |  | 6,000 per shot | 0.4 |
 | [Devastator Lance](#devastator-lance) | Exceptional | Large Energy | 35 | 1,100 | 3,122.5 Energy DPS (beam) |  | 3,750 per second | 0.4 |
 | [Electromagnetic Railgun](#electromagnetic-railgun) | Exceptional | Large Ballistic | 30 | 1,150 | 3,000 Energy per shot |  | 4,000 per shot | 0.4 |
 | [Hyperpulse Repeater](#hyperpulse-repeater) | Exceptional | Large Energy | 30 | 800 | 200 Energy per shot |  | 180 per shot | 0.4 |
 | [NovaX Defense System](#novax-defense-system) | Exceptional | Large Ballistic (fits Composite slots) | 30 | 1,500 | 1,250 Fragmentation per shot |  | 300 per shot | 0.4 |
+| [Neoferric Octocoil](#neoferric-octocoil) | Exceptional | Large Ballistic | 24 | 1,000 | 250 High Explosive per shot, 16-shot burst |  | 250 per shot | 0.4 |
+| [Tenebrous Expulsor](#tenebrous-expulsor) | Exceptional | Large Missile | 16 | 1,500 | 200 Energy per shot |  | none | 0.4 |
 | [Phalanx Particle Cannon](#phalanx-particle-cannon) | Mythic | Large Energy | 40 | 1,000 | 3,300 Energy per shot, 2-shot burst |  | 4,500 per shot | 0.3 |
 | [Plasma Storm](#plasma-storm) | Mythic | Large Energy | 45 | 1,440 | 1,430 Energy per shot, 12-shot burst |  | 1,430 per shot | 0.3 |
 | [BFG-Ultra](#bfg-ultra) | Mythic | Large Energy | 40 | 1,250 | 12,000 Energy per shot |  | 15,000 per shot | 0.3 |
@@ -268,6 +271,36 @@ This unique weapon concentrates light into dense matter and launches it at high 
 
 Design ideas for this weapon: [suggestions](design-suggestions.md#photon-lens).
 
+### Autophagic Mass Driver
+
+`sw_autophagic` · Large Ballistic · 18 OP · role: Sustained Kinetic
+
+Threat hulls do not carry magazines in any sense a quartermaster would recognise. Their mass drivers draw feedstock from the fragment cloud, and the cloud, when pressed, draws its feedstock from the ship. This example was adapted for human service by removing the fragment cloud and leaving everything else exactly as it was. It will never run dry. It will simply, and without apology, start on the walls. Every reload takes the same weight of plating, which a capital ship can spare and a destroyer cannot.
+
+**In-game effect text:**
+
+> Carries no spare ammunition. When the magazine is empty it reloads instantly by tearing **500** hull off the firing ship. The cost is the same on every hull size, so it suits larger ships.
+>
+> Will not reload if that would leave the ship below **20%** hull.
+
+| Stat | Value |
+|---|---|
+| Damage | 300 Kinetic per shot |
+| Range | 900 |
+| Flux | 240 per shot |
+| Charge up / cooldown (s) | 0 / 0.5 |
+| Ammo | 30 |
+| Projectile speed | 1,100 |
+| Turn rate | 8 |
+| Spread (min / max) | 0 / 3 |
+| Base value | 185,000 credits |
+| Drop rarity | 0.5 |
+| How to get | salvage and tech-mining, no blueprint |
+
+*- Chief engineer, ISS Unpaid Invoice: "Pull a shell, lose a bulkhead. Pull a hundred shells, lose a lot of bulkheads."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#autophagic-mass-driver).
+
 ## Exceptional
 
 ### Light Spear Accelerator
@@ -417,6 +450,65 @@ An advanced defensive system that launches miniaturized heat seeking missiles ca
 *- Sometimes in-order to solve a missile issue you just need to throw more missiles at it, a lot more missiles. -Overheard at Lions Guard HQ*
 
 Design ideas for this weapon: [suggestions](design-suggestions.md#novax-defense-system).
+
+### Neoferric Octocoil
+
+`sw_octocoil` · Large Ballistic · 24 OP · role: Recoil Barrage
+
+When Stencor's procurement office was asked whether its quad-mounted mass driver could be improved, the reply came back within the hour and consisted of a single word: "Eight." The Octocoil is two Neoferric Quadcoils welded breech to breech around a shared capacitor bank. The engineer who signed off on the design noted, in the margin, that no provision had been made for recoil. Ship captains have since made their own provisions, most of which involve standing well clear of the aft bulkhead.
+
+**In-game effect text:**
+
+> Each shell pushes the firing ship backwards with the same force on every hull, so light ships are thrown much further: about **20 su/s** per shell on a destroyer of mass 600, about **4 su/s** on a capital of mass 3000. Off-centre mounts also make the ship spin.
+>
+> Turn rate is reduced by **50%** while the burst is firing.
+
+| Stat | Value |
+|---|---|
+| Damage | 250 High Explosive per shot, 16-shot burst |
+| Range | 1,000 |
+| Flux | 250 per shot |
+| Charge up / cooldown (s) | 0 / 6 |
+| Projectile speed | 900 |
+| Turn rate | 10 |
+| Spread (min / max) | 0 / 10 |
+| Base value | 230,000 credits |
+| Drop rarity | 0.4 |
+| How to get | salvage and tech-mining, no blueprint |
+
+*- Fleet-issue operating manual, section 4: "The Octocoil is not a propulsion system. Stop using the Octocoil as a propulsion system."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#neoferric-octocoil).
+
+### Tenebrous Expulsor
+
+`sw_expulsor` · Large Missile · 16 OP · role: Area Denial
+
+When a Shrouded Maelstrom is pressed, it exhales. What comes out is part energy and part mass and part something the instruments decline to name, and inside it sensors go dim and every targeting solution falls short. The Expulsor is a pressure vessel full of that exhalation and a crude valve for letting it out. The valve is the part that was built by human hands, and it shows.
+
+**In-game effect text:**
+
+> Bursts into a **700**-unit cloud at the point you aim at, or earlier if it hits something or is shot down. The cloud lasts **15 seconds**.
+>
+> Every ship and fighter inside, friend or foe, has **-30%** ballistic and energy weapon range and **-50%** sensor range, and takes **50** energy damage per second. Missiles inside take the same damage.
+
+| Stat | Value |
+|---|---|
+| Damage | 200 Energy per shot |
+| Range | 1,500 |
+| Flux | none |
+| Charge up / cooldown (s) | 0 / 3 |
+| Ammo | 2 |
+| Projectile speed | 450 |
+| Turn rate | 10 |
+| AI hints | DO_NOT_CONSERVE |
+| Base value | 215,000 credits |
+| Drop rarity | 0.4 |
+| How to get | salvage and tech-mining, no blueprint |
+
+*- Tri-Tachyon field report: "Inside the cloud the gunnery computer is not wrong, exactly. It simply refuses to believe anything is further away than it can see."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#tenebrous-expulsor).
 
 ## Mythic
 
@@ -795,3 +887,6 @@ These come from reading `src/` and the data files for version 3.0. They are not 
 - **Light Spear Accelerator** shatters into 5 `sw_lightsplinter` shards on impact (one forward, two at ±40°, two at ±100°).
 - **GR-890 Black Hole Generator**: the singularity deals its gravitational damage through shields, pulls nearby ships and missiles toward its center, and can destroy missiles it pulls in. It ticks every 0.15 s for about 20 s. The firing ship is pulled like everything else but takes no damage from the implosion or the singularity; allies do.
 - **Piercing projectiles** (Electromagnetic Railgun, Z950 Flash, Light Spear shards) deal their damage repeatedly as they pass through targets: 100% of the projectile's current damage for every 150 units travelled, independent of frame rate. The Flash and Gauss Cannon damage scale with distance travelled, not with projectile speed, so speed modifiers don't change their damage.
+- **Neoferric Octocoil** (new in 3.1): each shell adds a fixed impulse of 12,000 to the firing ship, opposite to the barrel, so the speed change is 12,000 divided by ship mass. Mounts off the centre line also add up to 6°/s of spin per shell. Turn rate and turn acceleration are halved while the burst fires. Tuning constants are at the top of `OctocoilEveryFrame`.
+- **Autophagic Mass Driver** (new in 3.1): has no ammo regeneration. When the magazine is empty, `AutophagicEveryFrame` refills it and removes a flat 500 hull from the ship, unless that would leave the ship below 20% hull. Hull lost this way stays after the battle.
+- **Tenebrous Expulsor** (new in 3.1): each canister is followed by `SW_TenebrousCloudPlugin`. It bursts at the player's cursor, at the AI's target, or on hit, when shot down or when its fuel runs out. The cloud (radius 700, 15 s) applies -30% ballistic and energy weapon range and -50% sight radius to every ship and fighter inside, allies included, and deals 25 energy as soft flux every 0.5 s to ships and missiles inside. Overlapping clouds don't stack.

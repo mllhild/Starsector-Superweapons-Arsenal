@@ -1,0 +1,18 @@
+{
+	"id":"octocoil_shell",
+	"specClass":"projectile",
+	"spawnType":"BALLISTIC",
+	"collisionClass":"PROJECTILE_FF",
+	"collisionClassByFighter":"PROJECTILE_FIGHTER",
+	"length":30.0,
+	"width":9,
+	"fadeTime":0.1,
+	"fringeColor":[255,150,60,255],
+	"coreColor":[255,240,200,220],
+	"glowColor":[255,120,40,90],
+	"glowRadius":40,
+	"hitGlowRadius":45,
+	"textureScrollSpeed":64,
+	"pixelsPerTexel":5.0,
+	"bulletSprite":"graphics/missiles/sw_ballistic_shell.png",
+}

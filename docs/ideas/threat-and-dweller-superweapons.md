@@ -1,6 +1,6 @@
 # Threat and Shrouded Dweller superweapons (drafts)
 
-Draft weapons inspired by the two abyssal factions added in Starsector 0.98a: the **Threat** (self-replicating Domain war machines with fragment swarms, Fabricator Units and the Displacer) and the **Shrouded Dweller** (the predator in abyssal hyperspace: Tendrils, Eyes, Maelstroms, the Maw, rifts and Shrouded hullmods). Nothing here has weapon data or code yet. Every number is a starting point for testing, not a final value.
+Draft weapons inspired by the two abyssal factions added in Starsector 0.98a: the **Threat** (self-replicating Domain war machines with fragment swarms, Fabricator Units and the Displacer) and the **Shrouded Dweller** (the predator in abyssal hyperspace: Tendrils, Eyes, Maelstroms, the Maw, rifts and Shrouded hullmods). Three of them are now real weapons for 3.1: **T2 Neoferric Octocoil**, **T6 Autophagic Mass Driver** and **D6 Tenebrous Expulsor** (marked *Implemented* below, with mllhild's design notes worked in). The rest have no weapon data or code yet. Every number is a starting point for testing, not a final value.
 
 The drafts follow the mod's [design rules](../content/design-suggestions.md):
 
@@ -15,17 +15,17 @@ Each entry has an in-game description (the `text1` field in `descriptions.csv`) 
 | # | Name | Faction | Size / mount | OP | Tone | Hook |
 |---|---|---|---|---|---|---|
 | T1 | DF-0 Unfabricator Lance | Threat | Large energy beam | 26 | Thematic | Eats armor, turns it into PD fragments |
-| T2 | Neoferric Octocoil | Threat | Large ballistic | 24 | Silly | So much recoil it moves your ship |
+| T2 | Neoferric Octocoil (*implemented*) | Threat | Large ballistic | 24 | Silly | So much recoil it moves your ship |
 | T3 | XD-4 Displacement Driver | Threat | Medium energy | 14 | Agency | Teleports whatever it hits |
 | T4 | Denyance Projector | Threat | Large energy | 20 | Silly | The target stops believing you exist |
 | T5 | Reificator Swarm Bay | Threat | Large missile | 22 | Thematic | Builds temporary drones out of wrecks |
-| T6 | Autophagic Mass Driver | Threat | Large ballistic | 18 | Thematic | Infinite ammo, paid for in your own hull |
+| T6 | Autophagic Mass Driver (*implemented*) | Threat | Large ballistic | 18 | Thematic | Infinite ammo, paid for in your own hull |
 | D1 | Unblinking Gaze | Dweller | Large energy beam | 28 | Thematic | Damage ramps the longer it stares |
 | D2 | Hungering Maw Launcher | Dweller | Large missile | 22 | Thematic / silly | Heals you, but it's hungry |
 | D3 | Convulsive Harpoon | Dweller | Medium energy | 12 | Agency | Grab and yank, ship to ship |
 | D4 | Abyssal Lure | Dweller | Medium missile | 10 | Agency / silly | A light that eats what comes to look |
 | D5 | Mantle Capacitor | Dweller | Large energy | 20 | Agency | Stores damage you take, fires it back |
-| D6 | Tenebrous Expulsor | Dweller | Large missile | 16 | Thematic | A cloud that blinds everyone inside |
+| D6 | Tenebrous Expulsor (*implemented*) | Dweller | Large missile | 16 | Thematic | A cloud that dims sensors and shortens guns for everyone inside |
 | X1 | Irreconcilable Differences Cannon | Both | Medium ballistic | 12 | Silly | Threat fragment + Shrouded sliver = boom, usually |
 
 ---
@@ -92,7 +92,7 @@ Something not human, living in abyssal hyperspace. It behaves like a deep-sea pr
 
 ### T2. Neoferric Octocoil
 
-**Large ballistic · 24 OP · Silly**
+**Large ballistic · 24 OP · Silly · Implemented** (`sw_octocoil`, Exceptional tier)
 
 > **In-game description**
 >
@@ -100,30 +100,33 @@ Something not human, living in abyssal hyperspace. It behaves like a deep-sea pr
 >
 > *Fleet-issue operating manual, section 4: "The Octocoil is not a propulsion system. Stop using the Octocoil as a propulsion system."*
 
-**Tooltip:** Each shot pushes the firing ship backwards. Turn rate is halved while firing.
+**Tooltip:** Each shell pushes the firing ship backwards with the same force on every hull, so light ships are thrown much further. Off-centre mounts make the ship spin. Turn rate is halved while firing.
 
-**Stats (rough)**
+**Design note (mllhild):** the recoil strength is a flat value, so the recoil is larger for smaller ships.
+
+**Stats**
 - Range 1,000, 16 x 250 HE per burst over 1.6 seconds, refire 6 seconds (4,000 damage per burst).
 - Flux 250 per shot, 4,000 per burst.
 - Compared to vanilla: the vanilla Quadcoil does 8 x 200 in a 5-second cycle. This is roughly double the alpha and about 2.5 times the damage per burst.
 
-**Mechanics**
-- Every shot gives the firing ship a push opposite to the barrel's facing, scaled by the ship's mass. A frigate slides a long way, a destroyer noticeably, a capital only feels a nudge.
-- Turn rate is halved while the burst is firing.
+**Mechanics** (`OctocoilEveryFrame`)
+- Every shell gives the firing ship a fixed impulse of 12,000 opposite to the barrel's facing. The speed change is impulse divided by ship mass: about 20 su/s per shell at mass 600 (a destroyer), 10 at mass 1,200 (a cruiser), 4 at mass 3,000 (a capital). Over a full burst that is 320, 160 and 64 su/s before the engines fight back.
+- A mount off the ship's centre line also adds spin (torque from the mount's offset, capped at 6 degrees per second per shell). Two of them pointing sideways will spin a light ship. This is a feature.
+- Turn rate and turn acceleration are halved while the burst is firing.
+- Station modules are not pushed.
 
 **Player agency**
 - Fire it while backing off and it becomes a retreat engine.
-- On a small hull with two of them pointing sideways, the ship spins. This is a feature.
+- On a capital it is just a big gun. On a destroyer or light cruiser it is a big gun that you steer with.
 
 **Downside**
-- The recoil pulls your aim off target on small hulls, so later shots in the burst spread out.
+- The recoil pulls your aim off target on small hulls, so later shots in the burst spread out (the weapon's own spread also grows with each shot).
 - It can push you into asteroids, allies, or the enemy behind you.
 - Very heavy flux per burst.
 
 **Visual and sound ideas**
-- Eight barrels firing in a rolling ripple, big muzzle flash, visible shell casings ejecting.
-- The ship's engines flare backwards involuntarily on each shot.
-- Sound: deep double thump per shot, with a metal groan at the end of the burst.
+- Eight barrels firing in a rolling ripple, big muzzle flash, visible shell casings ejecting. The placeholder uses the Gauss Cannon sprite with eight barrel offsets, and puffs of exhaust at the breech on each shot.
+- Sound: deep double thump per shot, with a metal groan at the end of the burst. The placeholder uses the Gauss Cannon sound.
 
 ---
 
@@ -234,34 +237,37 @@ Something not human, living in abyssal hyperspace. It behaves like a deep-sea pr
 
 ### T6. Autophagic Mass Driver
 
-**Large ballistic · 18 OP · Thematic**
+**Large ballistic · 18 OP · Thematic · Implemented** (`sw_autophagic`, Ultra Rare tier)
 
 > **In-game description**
 >
-> Threat hulls do not carry magazines in any sense a quartermaster would recognise. Their mass drivers draw feedstock from the fragment cloud, and the cloud, when pressed, draws its feedstock from the ship. This example was adapted for human service by removing the fragment cloud and leaving everything else exactly as it was. It will never run dry. It will simply, and without apology, start on the walls.
+> Threat hulls do not carry magazines in any sense a quartermaster would recognise. Their mass drivers draw feedstock from the fragment cloud, and the cloud, when pressed, draws its feedstock from the ship. This example was adapted for human service by removing the fragment cloud and leaving everything else exactly as it was. It will never run dry. It will simply, and without apology, start on the walls. Every reload takes the same weight of plating, which a capital ship can spare and a destroyer cannot.
 >
 > *Chief engineer, ISS Unpaid Invoice: "Pull a shell, lose a bulkhead. Pull a hundred shells, lose a lot of bulkheads."*
 
-**Tooltip:** Reloads by consuming 1.5% of the ship's hull. Stops firing below 20% hull.
+**Tooltip:** Carries no spare ammunition. When the magazine is empty it reloads instantly by tearing 500 hull off the firing ship, the same on every hull size. Won't reload if that would leave the ship below 20% hull.
 
-**Stats (rough)**
-- Range 900, 300 kinetic per shot, 2 shots per second, magazine of 30.
-- Flux 0.8 per damage, which is efficient for a large kinetic weapon.
+**Design note (mllhild):** the hull cost is a flat amount, so it's better to put on larger ships.
 
-**Mechanics**
-- When the magazine empties, it refills instantly by eating 1.5% of the firing ship's maximum hull (shown as a small hull loss with sparks at the mount).
-- It will not reload if the ship is below 20% hull.
+**Stats**
+- Range 900, 300 kinetic per shot, 2 shots per second, magazine of 30 (9,000 damage per magazine).
+- Flux 240 per shot (0.8 per damage), which is efficient for a large kinetic weapon.
+
+**Mechanics** (`AutophagicEveryFrame`)
+- When the magazine empties, it refills instantly by taking a flat 500 hull from the firing ship, with sparks drawn into the mount and a "-500 hull" floating number.
+- 500 hull is about 12% of a 4,000-hull destroyer, 6% of an 8,000-hull cruiser and 2.5% of a 20,000-hull capital.
+- It won't reload if that would leave the ship below 20% of its maximum hull. The player gets a "Hull too low to reload" note.
 
 **Player agency**
-- Hull becomes a resource. Builds with Reinforced Bulkheads, Blast Doors, hull repair or the mod's own repair effects can keep it going for a long time.
+- Hull becomes a resource. Capitals, Reinforced Bulkheads and hull repair keep it going for a long time.
 - The player decides when a fight is worth eating the ship for.
 
 **Downside**
-- It is literally damaging your ship, and the hull loss counts for repairs after the battle.
+- It is literally damaging your ship, and the hull loss stays after the battle and needs repairs.
 
 **Visual and sound ideas**
-- On reload, strips of plating peel off the ring around the turret and are sucked into the breech.
-- Sound: a sharp crack per shot, and a wet metallic crunch on reload.
+- On reload, strips of plating peel off the ring around the turret and are sucked into the breech. The placeholder uses the Railgun sprite.
+- Sound: a sharp crack per shot, and a wet metallic crunch on reload. The placeholder uses the Railgun and Gauss sounds.
 
 ---
 
@@ -449,36 +455,41 @@ Something not human, living in abyssal hyperspace. It behaves like a deep-sea pr
 
 ### D6. Tenebrous Expulsor
 
-**Large missile · 16 OP · Thematic**
+**Large missile · 16 OP · Thematic · Implemented** (`sw_expulsor`, Exceptional tier)
 
 > **In-game description**
 >
-> When a Shrouded Maelstrom is pressed, it exhales. What comes out is part energy and part mass and part something the instruments decline to name, and inside it nothing points the way it should. The Expulsor is a pressure vessel full of that exhalation and a crude valve for letting it out. The valve is the part that was built by human hands, and it shows.
+> When a Shrouded Maelstrom is pressed, it exhales. What comes out is part energy and part mass and part something the instruments decline to name, and inside it sensors go dim and every targeting solution falls short. The Expulsor is a pressure vessel full of that exhalation and a crude valve for letting it out. The valve is the part that was built by human hands, and it shows.
 >
-> *Tri-Tachyon field report: "Targeting solutions inside the cloud are not wrong, exactly. They are confident about the wrong thing."*
+> *Tri-Tachyon field report: "Inside the cloud the gunnery computer is not wrong, exactly. It simply refuses to believe anything is further away than it can see."*
 
-**Tooltip:** Creates a cloud that scrambles targeting for everyone inside it and slowly damages them.
+**Tooltip:** Bursts into a cloud where you aim. Every ship inside, friend or foe, has shorter weapon range and sensor range and takes slow damage.
 
-**Stats (rough)**
-- Range 1,500, 2 ammo, no reload.
-- Cloud radius 800, lasts 15 seconds, deals 50 energy per second to everything inside.
+**Design note (mllhild):** blinding is hard to code, so the cloud reduces sensor range and weapon range instead. That replaces the first draft's "can't be targeted from outside", extra spread and lost missile locks.
 
-**Mechanics**
-- Ships inside the cloud can't be targeted from outside it.
-- Shots fired into, out of or through the cloud get +20 degrees of spread, and missiles that enter it lose their lock.
-- Weapon range inside the cloud is reduced by 30%.
+**Stats**
+- Range 1,500 (unguided canister, 450 speed, 4 s of fuel), 2 ammo, no reload. 200 energy if the canister hits something directly.
+- Cloud radius 700, lasts 15 seconds, deals 50 energy per second to everything inside.
+
+**Mechanics** (`ExpulsorEveryFrame`, `SW_TenebrousCloudPlugin`)
+- The canister bursts at the mouse cursor when the player flies the ship, at the current target's position for the AI, or earlier if it hits something, is shot down or runs out of fuel.
+- Ships and fighters inside the cloud: ballistic and energy weapon range -30% (beams included), sensor (sight) range -50%. The player's status bar shows "Tenebrous cloud" while inside.
+- Everything inside takes 50 energy damage per second as soft flux on shields. Missiles inside take it too, so the cloud slowly thins out missile volleys.
+- Overlapping clouds don't stack: a ship is either inside a cloud or not.
 
 **Player agency**
-- Cover a retreat, or hide a crippled ally.
-- Set an ambush: park your brawlers inside and wait for the enemy to come in after them.
+- Cover a retreat, or hide a crippled ally: enemies in the cloud can't reach far out of it.
+- Drop it on a long-range gunline to drag their range down to yours.
+- Set an ambush: park your brawlers inside, where range matters less, and wait.
 
 **Downside**
-- It blinds your own ships just as much, and the damage hits everyone inside.
+- It affects your own ships just as much, and the damage hits everyone inside.
+- Missile range isn't reduced, so missile boats ignore most of it.
 - Only 2 per battle.
 
 **Visual and sound ideas**
-- A churning black ink cloud with faint red lightning flickering inside it.
-- Sound: a deep, slow churning roar, muffled for the player's ship while inside.
+- A churning black ink cloud with faint red lightning flickering inside it. The placeholder uses dark smoke particles with red flickers, the Cluster Torpedo sprite and the Tartarus launcher.
+- Sound: a deep, slow churning roar, muffled for the player's ship while inside. The placeholder uses the Black Hole implosion sound when the cloud bursts.
 
 ---
 

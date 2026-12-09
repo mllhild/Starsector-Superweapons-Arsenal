@@ -1,0 +1,34 @@
+{
+	"id":"sw_autophagic",
+	"specClass":"projectile",
+	"type":"BALLISTIC",
+	"size":"LARGE",
+	"projectileSpecId":"autophagic_slug",
+
+	# Placeholder sprites (Electromagnetic Railgun) until the Mass Driver gets its own art.
+	"turretSprite":"graphics/weapons/sw_rail_turret.png",
+	"turretGlowSprite":"graphics/weapons/sw_rail_turret_glow.png",
+	"hardpointSprite":"graphics/weapons/sw_rail_hardpoint.png",
+	"hardpointGlowSprite":"graphics/weapons/sw_rail_hardpoint_glow.png",
+
+	# Refills the magazine by eating hull.
+	"everyFrameEffect":"data.scripts.weapons.AutophagicEveryFrame",
+
+	"turretOffsets":[1,0],
+	"turretAngleOffsets":[0],
+	"hardpointOffsets":[13,0],
+	"hardpointAngleOffsets":[0],
+
+	"glowColor":[255,90,70,255],
+	"barrelMode":"ALTERNATING",
+	"animationType":"GLOW_AND_FLASH",
+	"muzzleFlashSpec":{"length":60.0,
+					   "spread":8.0,
+					   "particleSizeMin":10.0,
+					   "particleSizeRange":15.0,
+					   "particleDuration":0.15,
+					   "particleCount":15,
+					   "particleColor":[255,120,90,255]},
+	"textureType":ROUGH,
+	"fireSoundTwo":"ERail_Fire"
+}

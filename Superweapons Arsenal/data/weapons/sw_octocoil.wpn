@@ -1,0 +1,36 @@
+{
+	"id":"sw_octocoil",
+	"specClass":"projectile",
+	"type":"BALLISTIC",
+	"size":"LARGE",
+	"projectileSpecId":"octocoil_shell",
+
+	# Placeholder sprites (MX Gauss Cannon) until the Octocoil gets its own art.
+	"turretSprite":"graphics/weapons/sw_gauss_turret.png",
+	"turretGlowSprite":"graphics/weapons/sw_gauss_turret_glow.png",
+	"hardpointSprite":"graphics/weapons/sw_gauss_hturret.png",
+	"hardpointGlowSprite":"graphics/weapons/sw_gauss_hturret_glow.png",
+
+	# Recoil, spin and halved turn rate while firing.
+	"everyFrameEffect":"data.scripts.weapons.OctocoilEveryFrame",
+
+	# Eight barrels firing in a rolling ripple.
+	"turretOffsets":[12,-9, 12,9, 14,-6, 14,6, 16,-3, 16,3, 18,-1, 18,1],
+	"turretAngleOffsets":[0,0,0,0,0,0,0,0],
+	"hardpointOffsets":[20,-9, 20,9, 22,-6, 22,6, 24,-3, 24,3, 26,-1, 26,1],
+	"hardpointAngleOffsets":[0,0,0,0,0,0,0,0],
+
+	"glowColor":[255,140,60,255],
+	"barrelMode":"ALTERNATING",
+	"animationType":"GLOW_AND_FLASH",
+	"interruptibleBurst":false,
+	"muzzleFlashSpec":{"length":45.0,
+					   "spread":15.0,
+					   "particleSizeMin":10.0,
+					   "particleSizeRange":20.0,
+					   "particleDuration":0.2,
+					   "particleCount":20,
+					   "particleColor":[255,170,90,255]},
+	"textureType":ROUGH,
+	"fireSoundTwo":"Gauss_Fire"
+}

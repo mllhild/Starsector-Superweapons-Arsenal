@@ -1,0 +1,35 @@
+{
+	"id":"sw_expulsor",
+	"specClass":"projectile",
+	"projectileSpecId":"expulsor_canister",
+	"type":"MISSILE",
+	"size":"LARGE",
+
+	# Placeholder sprite (Tartarus LRM Launcher) until the Expulsor gets its own art.
+	"turretSprite":"graphics/weapons/sw_tartarus_turret.png",
+	"hardpointSprite":"graphics/weapons/sw_tartarus_turret.png",
+
+	# Hands each canister to SW_TenebrousCloudPlugin, which makes the cloud.
+	"everyFrameEffect":"data.scripts.weapons.ExpulsorEveryFrame",
+
+	"turretOffsets":[17,0],
+	"turretAngleOffsets":[0],
+	"hardpointOffsets":[30,0],
+	"hardpointAngleOffsets":[0],
+
+	"barrelMode":"ALTERNATING",
+	"animationType":"SMOKE",
+	"renderHints":[RENDER_LOADED_MISSILES],
+	"interruptibleBurst":false,
+	"smokeSpec":{"particleSizeMin":20.0,
+				 "particleSizeRange":20.0,
+				 "cloudParticleCount":8,
+				 "cloudDuration":2.0,
+				 "cloudRadius":15.0,
+				 "blowbackParticleCount":8,
+				 "blowbackDuration":4.0,
+				 "blowbackLength":40.0,
+				 "blowbackSpread":10.0,
+				 "particleColor":[40,20,50,160]},
+	"fireSoundTwo":"Tartarus_Fire"
+}
