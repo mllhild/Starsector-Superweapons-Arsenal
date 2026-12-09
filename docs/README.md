@@ -2,6 +2,9 @@
 
 Nothing in this folder ships with the mod.
 
+- [building.md](building.md): compiling the Java sources and testing in game.
+- [releasing.md](releasing.md): versioning, packaging, GitHub Releases, update notifications, and keeping the changelog.
+- [content/](content/): reference for every weapon, hullmod and bounty.
 - `ideas/`: design notes for possible new weapons.
 - `permissions/`: screenshots documenting that the original author (Mira) allowed the mod to be reuploaded and reused, plus related forum messages. Keep these; they are the basis for the public-domain release.
 - `art/banners/`: forum and release banners.
