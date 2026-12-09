@@ -24,7 +24,6 @@ import com.fs.starfarer.api.combat.listeners.ApplyDamageResultAPI;
 public class PlasmaseekerOnHit implements OnHitEffectPlugin {
 	
 	private static final float SPLASH_RANGE = 125f;
-	List<ShipAPI> SPLASH_TARGETS = new ArrayList();
     private static final Color COLOR1 = new Color(135, 100, 220, 70);
     private static final Color COLOR2 = new Color(180, 150, 255, 125);
     private static final Vector2f ZERO = new Vector2f();
@@ -40,6 +39,7 @@ public class PlasmaseekerOnHit implements OnHitEffectPlugin {
         if (target == null || point == null) {
             return;
         }
+		List<ShipAPI> SPLASH_TARGETS = new ArrayList<>();
 		float DAMAGE = projectile.getDamageAmount();
 		
 		for (ShipAPI Starget : CombatUtils.getShipsWithinRange(point, SPLASH_RANGE))

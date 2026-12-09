@@ -18,9 +18,7 @@ import com.fs.starfarer.api.combat.listeners.ApplyDamageResultAPI;
 public class PhalanxOnHit implements OnHitEffectPlugin {
 
     private static final float SPLASH_RANGE = 350f;
-	List<ShipAPI> SPLASH_TARGETS = new ArrayList();
-	List<MissileAPI> SPLASH_MISSILES = new ArrayList();
-    private static final Color COLOR1 = new Color(220, 120, 40, 70);
+		    private static final Color COLOR1 = new Color(220, 120, 40, 70);
     private static final Color COLOR2 = new Color(255, 180, 60, 125);
     private static final Vector2f ZERO = new Vector2f();
 
@@ -35,6 +33,8 @@ public class PhalanxOnHit implements OnHitEffectPlugin {
         if (target == null || point == null) {
             return;
         }
+		List<ShipAPI> SPLASH_TARGETS = new ArrayList<>();
+		List<MissileAPI> SPLASH_MISSILES = new ArrayList<>();
 		float DAMAGE = projectile.getDamageAmount();
            
 		if (!(target instanceof MissileAPI)){

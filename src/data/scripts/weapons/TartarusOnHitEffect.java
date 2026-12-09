@@ -25,7 +25,6 @@ public class TartarusOnHitEffect implements OnHitEffectPlugin {
     private static final Color COLOR2 = new Color(175, 205, 255);
     private static final Vector2f ZERO = new Vector2f();
 
-	List<ShipAPI> SPLASH_TARGETS = new ArrayList();
 
     public void onHit(DamagingProjectileAPI projectile,
             CombatEntityAPI target,
@@ -38,6 +37,7 @@ public class TartarusOnHitEffect implements OnHitEffectPlugin {
             return;
         }
 		
+		List<ShipAPI> SPLASH_TARGETS = new ArrayList<>();
 		float DAMAGE = projectile.getDamageAmount() * 0.06f;
 		float EMP = DAMAGE * 2f;
 

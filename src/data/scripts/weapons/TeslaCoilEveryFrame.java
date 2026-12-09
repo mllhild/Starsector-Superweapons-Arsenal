@@ -53,7 +53,7 @@ public class TeslaCoilEveryFrame implements EveryFrameWeaponEffectPlugin {
 				
 				//Scan for nearby ships
 				for (ShipAPI shipx : CombatUtils.getShipsWithinRange(point, SEARCH_RANGE))
-					if (shipx != ship && shipx.isAlive() && !ship.isAlly() && shipx.getOriginalOwner() != ship.getOriginalOwner())
+					if (shipx != ship && shipx.isAlive() && shipx.getOriginalOwner() != ship.getOriginalOwner())
 						if (shipx.isFighter())
 							FIGHTERS.add(shipx);
 						else
@@ -61,7 +61,7 @@ public class TeslaCoilEveryFrame implements EveryFrameWeaponEffectPlugin {
 				
 				for (MissileAPI missile : CombatUtils.getMissilesWithinRange(point, SEARCH_RANGE))
 					if (missile.getSource() != null)
-					if (missile.getSource() != ship && !missile.getSource().isAlly() && missile.getSource().getOriginalOwner() != ship.getOriginalOwner())
+					if (missile.getSource() != ship && missile.getSource().getOriginalOwner() != ship.getOriginalOwner())
 						MISSILES.add(missile);
 					
 				//Randomization

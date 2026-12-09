@@ -26,9 +26,10 @@ import org.lwjgl.util.vector.Vector2f;
 public class SW_BlackHolePlugin extends BaseEveryFrameCombatPlugin {
 
     private final Color CORE = new Color(120,100,255), FRINGE =new Color(150,70,250), BLANK =new Color(0,0,0);
-	private final IntervalUtil singularityTime= new IntervalUtil(0.05f,0.05f);
 	private static final List<singularityData2> BLACKHOLES = new ArrayList();
-	private final IntervalUtil globalTimer=new IntervalUtil(0.05f,0.05f);
+	// One singularity tick every 0.15 s of game time. This used to be two nested timers that
+	// only lined up every 0.15 s at 60 FPS, which made duration and damage depend on frame rate.
+	private final IntervalUtil globalTimer=new IntervalUtil(0.15f,0.15f);
     private static final Vector2f ZERO = new Vector2f();
 	private final String slow_ID = "SW_BlackHoleEffect";
 	private final float DAMAGE = 500f;
@@ -92,14 +93,13 @@ public class SW_BlackHolePlugin extends BaseEveryFrameCombatPlugin {
 
     private void applySingularityEffect(float amount, CombatEngineAPI engine){
         
-        singularityTime.advance(amount);
 		
-        if(singularityTime.intervalElapsed()){
+        {
         
             for (Iterator iter = BLACKHOLES.iterator(); iter.hasNext();) {
                 singularityData2 singularity = (singularityData2) iter.next();
 
-                singularity.TIME-=Math.max(0.05f, amount);
+                singularity.TIME-=0.05f;
 
                 // Check if the singularity is gone
                 if (singularity.TIME < 0) {
@@ -144,6 +144,7 @@ public class SW_BlackHolePlugin extends BaseEveryFrameCombatPlugin {
 
                                 if(tmp instanceof ShipAPI){
                                     ShipAPI ship = (ShipAPI)tmp;
+                                    if (ship != singularity.SOURCE)	//The firing ship is pulled but takes no gravitational damage.
 									
 									
 									//Apply continuous damage

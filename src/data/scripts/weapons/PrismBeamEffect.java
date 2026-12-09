@@ -22,8 +22,6 @@ public class PrismBeamEffect implements BeamEffectPlugin {
 	private static final Color COLOR2 = new Color(145, 145, 250, 225);
     private static final Vector2f ZERO = new Vector2f();
 	private static final float SEARCH_RANGE = 750f;
-	List<ShipAPI> TARGETS = new ArrayList();
-	List<ShipAPI> FIGHTERS = new ArrayList();
 	private boolean triggered = false;
 	Vector2f point = new Vector2f();
 	float ARC_Damage = 0f;
@@ -34,9 +32,14 @@ public class PrismBeamEffect implements BeamEffectPlugin {
 		ShipAPI Ship = beam.getSource();
 		ARC_Damage = beam.getWeapon().getDamage().getDamage() * 0.08f;
 		beam.getDamage().setForceHardFlux(true);
+		// Re-arm the discharge once the burst ends, so it triggers on every burst and not only the first one.
+		if (beam.getWeapon().getChargeLevel() < 1f)
+			triggered = false;
 		
 		if (beam.getWeapon().getChargeLevel() == 1 && beam.getDamageTarget() != null && !triggered){
 			triggered = true;
+			List<ShipAPI> TARGETS = new ArrayList<>();
+			List<ShipAPI> FIGHTERS = new ArrayList<>();
 			
 				point.setX(beam.getTo().getX());
 				point.setY(beam.getTo().getY());

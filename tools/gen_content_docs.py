@@ -270,6 +270,7 @@ def gen_weapons():
         out.append("")
         if d.get("text2"):
             out += [f"*{d['text2'].strip()}*", ""]
+        out += [f"Design ideas for this weapon: [suggestions](design-suggestions.md#{anchor(w['name'])}).", ""]
 
     out += ["## Support weapons", "",
             "These have no OP cost and can't be mounted. Scripts spawn them as sub-munitions or decoration.", "",
