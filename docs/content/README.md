@@ -5,6 +5,7 @@ Reference for everything the mod adds to the game, built from the data files in 
 | Page | What's in it |
 |---|---|
 | [Weapons](weapons.md) | All 21 weapons: stats, in-game effects, descriptions, plus the sub-munitions they spawn |
+| [Design suggestions](design-suggestions.md) | Ideas per weapon for balance, player agency and visuals (not implemented) |
 | [Hullmods](hullmods.md) | The three hidden hullmods the weapons and the Titanium grant |
 | [Ships](ships.md) | The Titanium battlecruiser |
 | [Bounties](bounties.md) | The five Vayra's Sector bounties, their fleets and the weapons they carry |
