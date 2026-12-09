@@ -102,7 +102,7 @@ public class SW_LightningStormScript extends BaseEveryFrameCombatPlugin {
 						
 						//Check for nearby ships
 						for (ShipAPI shipx : CombatUtils.getShipsWithinRange(point, TRIGGER_RANGE)){
-							if (shipx != ship && shipx.isAlive() && !ship.isAlly() && shipx.getOriginalOwner() != ship.getOriginalOwner() && !shipx.isFighter())
+							if (shipx != ship && shipx.isAlive() && shipx.getOriginalOwner() != ship.getOriginalOwner() && !shipx.isFighter())
 								flag1 = true;
 						}
 						
@@ -197,6 +197,9 @@ public class SW_LightningStormScript extends BaseEveryFrameCombatPlugin {
 			STORMS.clear();
 		
 		//Storms are handled here
+		//Drop finished storms; before, they stayed in the list until the next battle started.
+		STORMS.removeIf(Storm -> Storm.TIME >= STORM_BASE_DURATION * (1f + Storm.COILS / 4f) + STORM_DELAY);
+
 		for (lightningStorm Storm : STORMS){
 			
 			//Calculate the variables for every Lightning Storm based on the amount of coils used to generate it.

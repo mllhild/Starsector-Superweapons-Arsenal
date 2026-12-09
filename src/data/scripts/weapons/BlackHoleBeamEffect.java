@@ -33,6 +33,7 @@ public class BlackHoleBeamEffect implements BeamEffectPlugin {
 	private boolean Implode = false;
     private boolean runOnce = false;
 	private boolean fired = false;
+	private float lastCharge = 0f;
 	private float Damage = 0f;
 	private float Width2 = 0f;
 	private float Width = 0f;
@@ -47,6 +48,16 @@ public class BlackHoleBeamEffect implements BeamEffectPlugin {
 			Width2 = beam.getWidth();
 			runOnce = true;
         }
+
+		// A new charge-up after a finished shot: reset the per-shot state, so every shot
+		// behaves like the first one even if the game reuses this plugin between shots.
+		float charge = beam.getWeapon().getChargeLevel();
+		if (fired && charge < 1f && charge > lastCharge){
+			fired = false;
+			Implode = false;
+			Width2 = Width;
+		}
+		lastCharge = charge;
 		
 		WeaponAPI Weapon = beam.getWeapon();
 		ShipAPI Ship = Weapon.getShip();
@@ -79,6 +90,8 @@ public class BlackHoleBeamEffect implements BeamEffectPlugin {
 				
 				//Apply Instant Damage
 				for (ShipAPI target : CombatUtils.getShipsWithinRange(point, BLACKHOLE_RADIUS)){
+					if (target == beam.getSource())
+						continue;	//The firing ship is always inside the radius (beam range 1000 < radius 2000), so it is spared.
 					for (int i = 0; i < 5; i++){
 						engine.spawnEmpArc(beam.getWeapon().getShip(), point, target, target,
 							DamageType.FRAGMENTATION,

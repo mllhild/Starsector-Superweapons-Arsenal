@@ -1,6 +1,6 @@
 # Design suggestions
 
-Ideas for making each weapon more fun to use, better balanced and better looking in combat. Nothing here is implemented: these are proposals for 3.1 and later, written from the 3.0 data files and the Java scripts in `src/`. Each weapon's entry in [Weapons](weapons.md) links to its section here.
+Ideas for making each weapon more fun to use, better balanced and better looking in combat. Apart from the [bug fixes](#bugs-fixed-for-31), nothing here is implemented: these are proposals for 3.1 and later, written from the 3.0 data files and the Java scripts in `src/`. Each weapon's entry in [Weapons](weapons.md) links to its section here.
 
 The suggestions follow three rules for the mod:
 
@@ -42,16 +42,20 @@ Suggestion: keep every large superweapon between **20 and 30 OP**, at or just ab
 | Z950 Flash | 40 | 28 | Long refire, overpenetration (new) |
 | Annihilator Hyperlance | 40 | 30 | Blast hits allies and, at close range, you |
 
-### Bugs and tooltip mismatches that affect balance
+### Bugs fixed for 3.1
 
-These came up while reading the code. They change how strong the weapons really are, so they are worth fixing before any number tuning.
+These came up while reading the code and are now fixed in `src/` and `weapon_data.csv`. They changed how strong the weapons really were, so the numbers should be retested in game before any tuning. The jar must be rebuilt for the Java fixes to take effect (see [building](../building.md)).
 
-- **Splash lists that are never cleared.** `PhalanxOnHit`, `SupernovaOnHit`, `PlasmaseekerOnHit` and `TartarusOnHitEffect` add every ship caught in a splash to a list field and never clear it. Starsector shares one on-hit plugin object per projectile type, so each new hit also arcs (at unlimited range) to every ship that was ever splashed earlier in the battle. The Plasma Storm, with 12 shots per volley, is hit hardest. Declaring the list inside `onHit()` fixes it.
-- **Friendly fire is inconsistent.** Phalanx, Plasma Storm, Supernova sub-charges, Tartarus, Black Hole, Annihilator, Lightning Storm and the Cluster Torpedo mines hit allies (and sometimes the firing ship). NovaX and Prism filter allies out. Choose per weapon whether friendly fire is part of the downside and say so in the tooltip.
-- **Piercing damage depends on frame rate.** `SW_PiercingProjectileBehaviour` deals a tick of damage every frame (at least 0.01 s apart). At 60 FPS a Railgun shot ticks every ~83 units; at 144 FPS every ~70 units, so it deals about 20% more damage. Spacing ticks by distance travelled ("every 150 units", as the tooltip says) fixes this.
-- **Tooltip numbers that don't match the code:** Black Hole implosion is 8,000 (tooltip 5,000) and its pull damage peaks around 3,300/s (tooltip 2,000); the Prism discharge deals 24% per target (3 arcs of 8%, tooltip 40%); the Gauss only reaches about 131% at its 1,250 range (tooltip 150%); the Devastator's +25% (actually +30%) bonus applies to all hits, not only shields.
-- **One-time flags in beam plugins.** Prism (`triggered`), Black Hole (`Implode`, `fired`) and Annihilator (`blast`, `fullCharge`, `flag`) set a flag and never reset it. If the game keeps the same beam plugin between bursts, these effects only happen on the first shot of a battle. Test this in game; if so, reset the flags when the charge level drops to 0.
-- **Tesla Coil ally check** uses `!ship.isAlly()` where it means `!shipx.isAlly()`, so ships of an allied fleet get zapped.
+- **Splash lists that were never cleared.** `PhalanxOnHit`, `SupernovaOnHit`, `PlasmaseekerOnHit` and `TartarusOnHitEffect` added every ship caught in a splash to a list field and never cleared it. Starsector shares one on-hit plugin object per projectile type, so each new hit also arced (at unlimited range) to every ship splashed earlier in the battle. The Plasma Storm, with 12 shots per volley, was hit hardest. The lists are now created fresh for each hit (the Prism discharge lists too).
+- **Piercing damage depended on frame rate.** `SW_PiercingProjectileBehaviour` dealt a tick of damage every frame, so the Railgun, Light Spear shards and Z950 Flash dealt about 20% more damage at 144 FPS than at 60. Damage is now dealt by distance travelled: 100% of the projectile's damage per 150 units, which is what the tooltips say and what 60 FPS gave before.
+- **Black Hole timing depended on frame rate.** The singularity used two nested timers that only lined up every 0.15 s at 60 FPS, so at higher frame rates it lasted longer and ticked slower. It now ticks every 0.15 s of game time, matching the old 60 FPS behavior (about 20 s, up to about 3,300 damage per second at the center).
+- **Black Hole hit its own ship.** The beam reaches 1,000 and the implosion radius is 2,000, so the firing ship was always inside its own implosion and gravitational damage. The firing ship now takes no damage from either; it is still pulled. Allies are still hit.
+- **One-time flags in beam plugins.** Prism (`triggered`), Black Hole (`Implode`, `fired`) and Annihilator (`blast`, `fullCharge`, `flag`) set a flag on the first shot and never reset it. If the game reuses the beam plugin between shots, the discharge, implosion or blast (and the Black Hole's movement lock) only happened on the first shot of a battle. They now reset at the start of each new charge-up.
+- **Tesla Coil and Lightning Storm ally checks** used `!ship.isAlly()` (the firing ship) where the target was meant. Coils on allied ships never zapped anything, and coils on enemy ships ignored your allies. Both now rely on the owner check only.
+- **Finished lightning storms** stayed in the storm list until the next battle. They are now removed when they end.
+- **Tooltip numbers now match the code:** Black Hole implosion 8,000 (was 5,000) and gravity up to 3,300/s (was 2,000); Prism discharge 24% per target (was 40%); Gauss reaches 150% only after 2,000 units of travel, about 131% at its base range; Devastator's bonus is +30% on every hit once fully charged (was "+25% on shields").
+
+Still open: friendly fire is inconsistent. Phalanx, Plasma Storm, Supernova sub-charges, Tartarus, Black Hole, Annihilator, Lightning Storm and the Cluster Torpedo mines hit allies, while NovaX and Prism filter them out. This is a design choice per weapon; whichever way it goes, say it in the tooltip.
 
 ### Visual direction for 3.1
 
@@ -69,7 +73,7 @@ The plan is to bring back the 2.5b sprites. Those sprites are good static art; m
 **Where it stands:** A 3-missile volley of 2,500 energy plus a 400-unit EMP shock (30% energy, 60% EMP to each ship nearby) at 6,000 range. The Pilum, the closest vanilla weapon, costs 14 OP and does a fraction of this. It is far above vanilla, and the 20 s cooldown and slow missiles (330 speed) are real downsides.
 
 **Balance**
-- Fix the splash list bug and add an owner check, or decide that the shock hurts allies too and say so.
+- The splash list bug is fixed. The shock still hurts allies within 400 units: add an owner check, or keep it and say so in the tooltip.
 - Lower OP to about 22. The slow, shootable missiles and the 20 s cooldown are the cost.
 - 48 ammo (16 volleys) is a lot for a long-range weapon; 30 ammo makes the player pick targets.
 
@@ -101,8 +105,7 @@ The plan is to bring back the 2.5b sprites. Those sprites are good static art; m
 **Where it stands:** A 0.3 s burst beam at 3,095 DPS with a discharge that arcs to up to 5 nearby enemies. It costs 7,700 flux per second of firing, the worst flux efficiency in the mod, which is already a fitting downside.
 
 **Balance**
-- Make the code and tooltip agree (24% per target now vs 40% in the tooltip). 30% is a reasonable middle.
-- Check the `triggered` flag: if it is never reset, the discharge only happens once per battle.
+- The tooltip now says the true 24% per target. Raising it to 30% would be a reasonable buff.
 - Lower OP to about 26; the flux cost does the balancing.
 
 **Fun / player agency**
@@ -120,7 +123,6 @@ The plan is to bring back the 2.5b sprites. Those sprites are good static art; m
 **Balance**
 - Give the arcs a cost: each arc generates 25 soft flux. The coil is then still free when idle but costs something when it works hard against a missile swarm.
 - Lower OP to about 12. With a flux cost the coil no longer needs a high OP price.
-- Fix the `ship.isAlly()` check.
 
 **Fun / player agency**
 - Lightning rod: the more flux the ship has, the more arcs per pulse (4 at 0% up to 8 at 100% flux). High flux becomes a moment of strength instead of only danger.
@@ -185,7 +187,6 @@ The plan is to bring back the 2.5b sprites. Those sprites are good static art; m
 **Where it stands:** 3,000 energy after a 1.5 s charge, then 5 piercing shards of 1,500 each. Hitting a big ship from the front sends shards through anything behind it. 6,000 flux per shot. Strong, with a real charge-up downside.
 
 **Balance**
-- Fix the frame-rate-dependent piercing damage.
 - Lower OP to about 26.
 - The shards' pierce damage is spawned with `canDamageSource` set to true, so shards that cross the firing ship hurt it. Keep that as a downside and say so in the tooltip, or turn it off.
 
@@ -201,7 +202,7 @@ The plan is to bring back the 2.5b sprites. Those sprites are good static art; m
 **Where it stands:** A 1.8 s burst beam at about 4,000 DPS at full charge with shield-piercing arcs on shields and heavy EMP on hull, and a 15% self-damage backlash. Self-damage is exactly the kind of downside the mod wants.
 
 **Balance**
-- The +30% bonus (tooltip: +25% on shields) currently applies to every hit. Either limit it to shield hits or fix the tooltip.
+- The +30% bonus applies to every hit (the tooltip now says so). Limiting it to shield hits would make the shield-breaker role clearer.
 - Lower OP to about 26; the backlash is the price.
 
 **Fun / player agency**
@@ -217,7 +218,6 @@ The plan is to bring back the 2.5b sprites. Those sprites are good static art; m
 **Where it stands:** 3,000 energy, piercing through everything in a line at 5,000 speed, every 8 s. A good capital killer. Its only downside is flux (4,000 per shot).
 
 **Balance**
-- Fix the frame-rate-dependent piercing damage.
 - Add overpenetration friendly fire: the shot doesn't stop, so allies behind the target get hit too. This adds a real positioning downside.
 - Lower OP to about 26.
 
@@ -263,10 +263,10 @@ The plan is to bring back the 2.5b sprites. Those sprites are good static art; m
 
 ### Phalanx Particle Cannon
 
-**Where it stands:** 2 × 3,300 energy shots, each exploding in a 350 radius for full damage to every ship, missile and fighter, every 10 s. The splash hits allies and the firing ship (the tooltip says "cautious when firing at point blank"), which is a good downside. The never-cleared splash list makes it much stronger than intended.
+**Where it stands:** 2 × 3,300 energy shots, each exploding in a 350 radius for full damage to every ship, missile and fighter, every 10 s. The splash hits allies and the firing ship (the tooltip says "cautious when firing at point blank"), which is a good downside.
 
 **Balance**
-- Fix the splash list bug first; then retest before changing numbers.
+- Retest after the splash list fix before changing numbers; it was much stronger than intended before.
 - Lower OP to about 28; friendly fire and 4,500 flux per shot do the balancing.
 
 **Fun / player agency**
@@ -278,10 +278,10 @@ The plan is to bring back the 2.5b sprites. Those sprites are good static art; m
 
 ### Plasma Storm
 
-**Where it stands:** 12 homing plasma charges of 1,430 energy each (17,160 per volley), each with a small splash, every 14 s. It costs 17,160 flux per volley, which is huge. Because of the never-cleared splash list, every hit also arcs full damage to each ship ever splashed before, so it gets far stronger the longer a battle lasts.
+**Where it stands:** 12 homing plasma charges of 1,430 energy each (17,160 per volley), each with a small splash, every 14 s. It costs 17,160 flux per volley, which is huge.
 
 **Balance**
-- Fix the splash list bug. This is the most important fix in the mod.
+- Retest after the splash list fix: before it, every hit also arced full damage to each ship splashed earlier, so it got far stronger the longer a battle lasted.
 - Lower OP to about 28; the flux cost is the downside.
 
 **Fun / player agency**
@@ -310,11 +310,10 @@ The plan is to bring back the 2.5b sprites. Those sprites are good static art; m
 
 ### GR-890 Black Hole Generator
 
-**Where it stands:** After 5.6 s of charging (the ship can't move or turn meanwhile), it implodes for up to 8,000 fragmentation in a 2,000 radius and leaves a singularity that pulls and damages everything within 1,800 for about 20 s. All damage hits every ship, allies and the firing ship included. Because the beam only reaches 1,000 and the implosion radius is 2,000, the firing ship is always inside the implosion and the pull.
+**Where it stands:** After 5.6 s of charging (the ship can't move or turn meanwhile), it implodes for up to 8,000 fragmentation in a 2,000 radius and leaves a singularity that pulls and damages everything within 1,800 for about 20 s. All damage hits every ship including allies; the firing ship is pulled but (since the 3.1 fix) takes no damage.
 
 **Balance**
-- Shrink the implosion and pull radius to about 1,200 to 1,400, so firing at max range is safe and firing close is risky. That is a skill test instead of guaranteed self-damage.
-- Fix the tooltip numbers (8,000 implosion, about 3,300/s at the center).
+- Optionally shrink the pull radius to about 1,200 to 1,400, so the firing ship is only dragged in when it fires at close range. That makes the pull a positioning risk instead of a given.
 - The tooltip mentions "insufficient energy prevents the black hole from forming", but there is no such check in the code. Either add one (e.g. not enough flux capacity left to fire) or remove the line.
 - Lower OP to about 30; being locked in place is a big enough price.
 
@@ -330,7 +329,6 @@ The plan is to bring back the 2.5b sprites. Those sprites are good static art; m
 **Where it stands:** A 16,500 energy torpedo that bursts into 20 Phalanx charges (3,300 each with 350 splash) near an enemy, 12 ammo, 20 s cycle, 1,600 range. It can break a whole formation at the start of a fight. Friendly fire and ammo are the downsides; there is no flux cost.
 
 **Balance**
-- Fix the splash list bug in the sub-charges (they use the Phalanx on-hit effect).
 - Lower ammo to 6 and OP to about 30. Ammo is the natural cost here.
 
 **Fun / player agency**
@@ -376,7 +374,6 @@ The plan is to bring back the 2.5b sprites. Those sprites are good static art; m
 
 **Balance**
 - Lower OP to about 30; the ammo, cycle time and friendly fire are already heavy.
-- Remove finished storms from the `STORMS` list (they are only cleared at the next battle start).
 
 **Fun / player agency**
 - Lightning rod: strikes prefer ships with high flux or ships currently venting. The player can set up storms on top of overloaded enemies.
@@ -407,7 +404,6 @@ The plan is to bring back the 2.5b sprites. Those sprites are good static art; m
 **Where it stands:** A 1,000 energy charge at 5,000 speed that pierces everything and deals each tick as energy, kinetic, HE and fragmentation at once, growing to 130% at max range. It effectively ignores damage-type weaknesses. 5,000 flux per shot, 10 s cycle.
 
 **Balance**
-- Fix the frame-rate-dependent piercing damage.
 - Add overpenetration friendly fire like the Railgun.
 - Lower OP to about 28.
 
@@ -423,7 +419,6 @@ The plan is to bring back the 2.5b sprites. Those sprites are good static art; m
 
 **Balance**
 - Self-hit at close range is a good downside; mention it in the tooltip ("maintaining distance is advised" in the description already hints at it).
-- Check the `blast`, `fullCharge` and `flag` flags (see the bug list above).
 - Lower OP to about 30.
 
 **Fun / player agency**

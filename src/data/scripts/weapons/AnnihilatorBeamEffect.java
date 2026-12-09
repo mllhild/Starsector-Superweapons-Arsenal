@@ -32,6 +32,7 @@ public class AnnihilatorBeamEffect implements BeamEffectPlugin {
     private boolean runOnce = false;
 	private boolean blast = false;
 	private boolean flag = true;
+	private float lastCharge = 0f;
 	private float counter = 0f;
 	private float Damage = 0f;
 	private float Width2 = 0f;
@@ -48,6 +49,18 @@ public class AnnihilatorBeamEffect implements BeamEffectPlugin {
 			Width = beam.getWidth();
 			runOnce = true;
         }
+
+		// A new charge-up after a finished shot: reset the per-shot state, so every shot
+		// behaves like the first one even if the game reuses this plugin between shots.
+		float charge = beam.getWeapon().getChargeLevel();
+		if (fullCharge && charge < 1f && charge > lastCharge){
+			fullCharge = false;
+			blast = false;
+			flag = true;
+			Width2 = Width;
+			counter = 0f;
+		}
+		lastCharge = charge;
 		
 		WeaponAPI Weapon = beam.getWeapon();
 		ShipAPI Ship = Weapon.getShip();
