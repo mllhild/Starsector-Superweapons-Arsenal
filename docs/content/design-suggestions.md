@@ -1,6 +1,6 @@
 # Design suggestions
 
-Ideas for making each weapon more fun to use, better balanced and better looking in combat. Apart from the [bug fixes](#bugs-fixed-for-31), nothing here is implemented: these are proposals for 3.1 and later, written from the 3.0 data files and the Java scripts in `src/`. Each weapon's entry in [Weapons](weapons.md) links to its section here.
+Ideas for making each weapon more fun to use, better balanced and better looking in combat. Apart from the [bug fixes](#bugs-fixed-for-31) and the three new weapons added for 3.1 (Autophagic Mass Driver, Neoferric Octocoil, Tenebrous Expulsor), nothing here is implemented: these are proposals for 3.1 and later, written from the 3.0 data files and the Java scripts in `src/`. Each weapon's entry in [Weapons](weapons.md) links to its section here.
 
 The suggestions follow three rules for the mod:
 
@@ -180,6 +180,17 @@ The plan is to bring back the 2.5b sprites. Those sprites are good static art; m
 - A violet shimmer on the debuffed ship's hull (an overlay with `MagicRender` or jitter), fading as the 10 s run out.
 - A short light-bending ripple where the projectile hits a shield.
 
+### Autophagic Mass Driver
+
+**Where it stands:** New in 3.1, from the [Threat and Dweller drafts](../ideas/threat-and-dweller-superweapons.md#t6-autophagic-mass-driver). 300 kinetic twice a second at 900 range, 18 OP. It carries a 30-round magazine and no reserve: an empty magazine refills at once by taking a flat 500 hull from the firing ship, and it won't reload below 20% hull. A flat cost means it hurts a destroyer far more than a capital, so it belongs on big hulls.
+
+**Things to watch in testing**
+- Whether 500 hull per magazine is felt on a cruiser, and whether it is a non-issue on a capital with hull repair.
+- Expanded Magazines raises the magazine size but not the cost, which makes each reload cheaper per shot. That's fine as a build choice.
+
+**Visuals**
+- Own sprite: a turret ringed with plating strips that peel into the breech on reload. Placeholder now uses the Railgun sprite.
+
 ## Exceptional
 
 ### Light Spear Accelerator
@@ -258,6 +269,28 @@ The plan is to bring back the 2.5b sprites. Those sprites are good static art; m
 **Visuals**
 - Dark gray flak puffs that stay a second after the explosion, like old flak.
 - Small missile trails with a red light so the player can follow the swarm.
+
+### Neoferric Octocoil
+
+**Where it stands:** New in 3.1, from the [Threat and Dweller drafts](../ideas/threat-and-dweller-superweapons.md#t2-neoferric-octocoil). A 16-shell burst of 250 HE over 1.6 s, refire 6 s, 1,000 range, 24 OP. Each shell pushes the firing ship backwards with a flat impulse (12,000, that is, speed change = 12,000 / ship mass), so the recoil is large on small ships and small on capitals. Off-centre mounts spin the ship. Turn rate is halved while it fires.
+
+**Things to watch in testing**
+- Whether a destroyer flying backwards at full burst is fun or just annoying. The single number to tune is `IMPULSE_PER_SHOT` in `OctocoilEveryFrame`.
+- How the AI copes with being shoved around.
+
+**Visuals**
+- Own sprite with eight barrels in a rolling ripple. Placeholder uses the Gauss Cannon sprite.
+
+### Tenebrous Expulsor
+
+**Where it stands:** New in 3.1, from the [Threat and Dweller drafts](../ideas/threat-and-dweller-superweapons.md#d6-tenebrous-expulsor). 2 canisters, 16 OP. Each bursts into a 700-unit cloud for 15 s: at the cursor for the player, at the target for the AI, or earlier on a hit or when shot down. Every ship inside, friend or foe, gets -30% ballistic and energy weapon range and -50% sensor range and takes 50 energy damage per second (soft flux on shields). Missiles inside take the damage too. Overlapping clouds don't stack.
+
+**Things to watch in testing**
+- Missile weapon range isn't reduced. Missiles fired from inside are unaffected, which may be fine for a missile weapon.
+- Whether 50 damage per second is worth keeping. Against armor it barely scratches; it mostly pressures shields, fighters and missiles.
+
+**Visuals**
+- A darker, churning cloud with real lightning arcs; the placeholder uses dark smoke particles and red flickers.
 
 ## Mythic
 

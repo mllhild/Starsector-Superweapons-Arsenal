@@ -1,0 +1,38 @@
+{
+	"id":"expulsor_canister",
+	"specClass":"missile",
+	"missileType":"ROCKET",
+	# Placeholder sprite (Cluster Torpedo).
+	"sprite":"graphics/missiles/sw_cluster_torpedo.png",
+	"size":[20,41],
+	"center":[10,20.5],
+	"collisionRadius":20,
+	"collisionClass":"MISSILE_NO_FF",
+	"explosionColor":[110,40,150,255],
+	"explosionRadius":150,
+	"engineSpec":{"turnAcc":0,
+				  "turnRate":0,
+				  "maxSpeed":450,
+				  "acc":600,
+				  "dec":0},
+	"engineSlots":[{"id":"ES1",
+					"loc":[-20, 0],
+					"style":"CUSTOM",
+					"styleSpec":{
+						"mode":"QUAD_STRIP",
+						"engineColor":[150,40,90,225],
+						"glowSizeMult":1.2,
+						"contrailDuration":2,
+						"contrailWidthMult":1.5,
+						"contrailWidthAddedFractionAtEnd":3,
+						"contrailMinSeg":5,
+						"contrailMaxSpeedMult":.0f,
+						"contrailAngularVelocityMult":0f,
+						"contrailSpawnDistMult":.5,
+						"contrailColor":[30,15,40,180],
+						"type":"SMOKE"
+					},
+					"width":10.0,
+					"length":30.0,
+					"angle":180.0}]
+}
