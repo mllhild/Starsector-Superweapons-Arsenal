@@ -29,7 +29,7 @@ public class TitaniumArmor extends BaseHullMod {
 	private static String S2 = "• Armor damage taken reduced by: -%s.";
 	private static String S3 = "• EMP damage taken reduced by: -%s.";
 	private static String S4 = "• ECM effects are reduced by: -%s.";
-	private static String S5 = "• The plates are slowly repaired after taking damage at the speed of %s/second.";
+	private static String S5 = "• The plates are slowly repaired after taking damage at %s of maximum armor per second.";
 	private static String S6 = "• Incompatible with %s.";
 	
 	
@@ -73,7 +73,7 @@ public class TitaniumArmor extends BaseHullMod {
 		Titanium.addPara(S2, 0f, Misc.getPositiveHighlightColor(), Misc.getRoundedValue(DAMAGE_REDUCTION) + "%");
 		Titanium.addPara(S3, 0f, Misc.getPositiveHighlightColor(), Misc.getRoundedValue(EMP_DAMAGE_REDUCTION) + "%");
 		Titanium.addPara(S4, 0f, Misc.getPositiveHighlightColor(), Misc.getRoundedValue(ECM_EFFECT_REDUCTION) + "%");
-		Titanium.addPara(S5, 0f, Misc.getPositiveHighlightColor(), REPAIR_RATE + "%");
+		Titanium.addPara(S5, 0f, Misc.getPositiveHighlightColor(), Misc.getRoundedValue(REPAIR_RATE * 100f) + "%");
 		Titanium.addPara(" ", 0f, Misc.getPositiveHighlightColor(), " ");
 		Titanium.addPara(S6, 0f, Misc.getHighlightColor(), "Heavy Armor");
 		tooltip.addImageWithText(PAD);

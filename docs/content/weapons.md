@@ -77,7 +77,7 @@ Advancements in EM-missile design enables the Tartarus to surpass its predecesso
 | Base value | 160,000 credits |
 | Drop rarity | 0.6 |
 | How to get | salvage and tech-mining, no blueprint, not tagged `no_sell` |
-| Carried by bounty | Diktat Invasion Fleet (`sw_bounty2`) |
+| Carried by bounty | Diktat Invasion Fleet (`sw_bounty2`), Epsilon Fleet (`sw_bounty5`) |
 
 *- Old solutions becoming obsolete ? just make them bigger, stronger and more dangerous, that should solve the problem! -Overheard in a Diktat meeting.*
 
@@ -156,6 +156,7 @@ A multi-purpose energy unit created by Xatrix energy labs, it improves the ship 
 | Base value | 115,000 credits |
 | Drop rarity | 0.6 |
 | How to get | salvage and tech-mining, no blueprint, not tagged `no_sell` |
+| Carried by bounty | Epsilon Fleet (`sw_bounty5`) |
 
 *- Couple of these should provide enough energy to start a chain reaction terraforming a planet atmosphere in the process.*
 
@@ -686,6 +687,7 @@ This powerful anti-matter Accelerator launches a piercing Tachyon-charge that ra
 | Base value | 500,000 credits |
 | Drop rarity | 0.2 |
 | How to get | salvage only (not from tech-mining), no blueprint |
+| Carried by bounty | Epsilon Fleet (`sw_bounty5`) |
 
 *- QWx0aG91Z2ggYSBmcmllbmRseSBzaGlwIGJsb2NraW5nIHRoZSB3YXkgbWlnaHQgZGlzc3VhZGUgeW91IGZyb20gZmlyaW5nIHRoZSB3ZWFwb24sIGhhdmUgZmFpdGggdGhhdCB0aGUgZW5lbXkgYXQgdGhlIGVuZCBvZiB0aGUgc3BlY3RydW0gaXMgZ29pbmcgdG8gdGFrZSBtb3JlIGRhbWFnZS4= -Encrypted Syndicate entry*
 
@@ -715,6 +717,7 @@ By reverse engineering the Tachyon and Devastator Lance the Syndicate have combi
 | Base value | 420,000 credits |
 | Drop rarity | 0.2 |
 | How to get | salvage only (not from tech-mining), no blueprint |
+| Carried by bounty | Epsilon Fleet (`sw_bounty5`) |
 
 *- V2UgbWFuYWdlZCB0byByZWRpcmVjdCB0aGUgYmFja2xhc2ggZ2VuZXJhdGVkIGJ5IHRoaXMgd2VhcG9uIGludG8gb3VyIHRhcmdldCBkaXNhYmxpbmcgaXQgYW5kIG5lYXJieSBzaGlwcyBmb3IgZmV3IHNlY29uZHMsIG1haW50YWluaW5nIGRpc3RhbmNlIGlzIGFkdmlzZWQu -Encrypted Syndicate entry*
 

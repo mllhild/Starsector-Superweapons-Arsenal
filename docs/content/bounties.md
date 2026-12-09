@@ -15,7 +15,7 @@ Each bounty fleet carries one or more superweapons. Beating the fleet is the mos
 | [`sw_bounty2`](#sw_bounty2-diktat-invasion-fleet) | Diktat Invasion Fleet | Hegemony | 600,000 | 18 | 209 | 7 | - | `sw_tartarus` |
 | [`sw_bounty3`](#sw_bounty3-hegemony-fleet) | Hegemony Fleet | Independent | 700,000 | 20 | 210 | 8 | - | `sw_gauss` |
 | [`sw_bounty4`](#sw_bounty4-rogue-ai-fleet) | Rogue AI Fleet | Hegemony | 1,000,000 | 22 | 211 | 10 | `sw_bounty1` | `sw_blackhole`, `sw_prismdriver`, `sw_terror` |
-| [`sw_bounty5`](#sw_bounty5-epsilon-fleet) | Epsilon Fleet | Hegemony | 1,500,000 | 25 | 213 | 12 | `sw_bounty4` | `sw_terror`, `sw_reflective_shield` |
+| [`sw_bounty5`](#sw_bounty5-epsilon-fleet) | Epsilon Fleet | Hegemony | 1,500,000 | 25 | 213 | 12 | `sw_bounty4` | `sw_annihilator`, `sw_flash`, `sw_terror`, `sw_tartarus`, `sw_tesla_coil`, `sw_reflective_shield` |
 
 ### sw_bounty1: Rogue Tri-Tachyon Fleet
 
@@ -85,7 +85,7 @@ Each bounty fleet carries one or more superweapons. Beating the fleet is the mos
 
 | Ship | Variant | Hull | Superweapons | Hullmods |
 |---|---|---|---|---|
-| Flagship | `sw_titanium_mission1` (Advanced) | `sw_titanium` | `sw_terror` | eccm, targetingunit, pointdefenseai, fluxdistributor, fluxbreakers, reinforcedhull, armoredweapons, magazines, solar_shielding |
+| Flagship | `sw_titanium_mission1` (Advanced) | `sw_titanium` | `sw_annihilator`, `sw_flash`, `sw_tartarus`, `sw_terror`, `sw_tesla_coil` | eccm, targetingunit, pointdefenseai, fluxdistributor, fluxbreakers, reinforcedhull, armoredweapons, magazines, solar_shielding |
 | Escort | `sw_radiant_mission2` (Modified) | `radiant` | `sw_reflective_shield`, `sw_terror` | targetingunit, missleracks, heavyarmor, hardenedshieldemitter, frontemitter, solar_shielding, sw_reflective_shield |
 | Escort | `sw_radiant_mission2` (Modified) | `radiant` | `sw_reflective_shield`, `sw_terror` | targetingunit, missleracks, heavyarmor, hardenedshieldemitter, frontemitter, solar_shielding, sw_reflective_shield |
 

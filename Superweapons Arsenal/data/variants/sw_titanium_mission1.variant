@@ -23,7 +23,36 @@
       "autofire": false,
       "mode": "LINKED",
       "weapons": {
-        "WS0020": "sw_terror"
+        "WS0011": "sw_annihilator",
+        "WS0012": "sw_flash"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS0020": "sw_terror",
+        "WS0010": "sw_tartarus"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS0004": "heavyblaster",
+        "WS0005": "heavyblaster"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS0002": "heavyburst",
+        "WS0003": "heavyburst",
+        "WS0006": "sw_tesla_coil",
+        "WS0007": "sw_tesla_coil",
+        "WS0008": "sw_tesla_coil",
+        "WS0009": "sw_tesla_coil"
       }
     }
   ],

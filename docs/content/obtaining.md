@@ -20,7 +20,7 @@ Five unique bounties carry superweapons. Destroy or disable the fleet, then loot
 | Tartarus LRM Launcher | Diktat Invasion Fleet (`sw_bounty2`) |
 | MX Gauss Cannon | Hegemony Fleet (`sw_bounty3`) |
 | GR-890 Black Hole Generator, X9 Prism Driver, Terror MRM Battery | Rogue AI Fleet (`sw_bounty4`) |
-| Terror MRM Battery, WM-70 Reflective Shield | Epsilon Fleet (`sw_bounty5`) |
+| Annihilator Hyperlance, Z950 Flash, Tartarus LRM Launcher, Terror MRM Battery, Xatrix Tesla Coil, WM-70 Reflective Shield | Epsilon Fleet (`sw_bounty5`) |
 
 ## Tags that control this
 

@@ -62,7 +62,6 @@ Bonuses scale with the number of Tesla Coils on the ship, up to 4.
 
 The Lightning Storm column only matters if the ship also mounts a Lightning Storm Generator.
 
-## Known issues
+## Note on the jar
 
-- The Powered Titanium Plates tooltip says armor regenerates at "0.005%/second". The code repairs 0.5% of max armor per second (`REPAIR_RATE = 0.005` is a fraction, printed as if it were a percentage).
-- `TeslaCoil.applyEffectsAfterShipCreation` compares weapon IDs with `==` instead of `.equals`, so the count is always 0 and the hullmod is removed outside combat. The coil weapon adds it back every combat frame, so the bonuses still work in battle, but the refit screen doesn't show them.
+The hullmod fixes in 3.1 (Titanium Plates tooltip showing 0.5%/s, Tesla Coil hullmod staying visible in the refit screen) are in `src/`. They only reach the game once `jars/Superweapons.jar` is rebuilt with `build.sh` or `build.ps1`.
