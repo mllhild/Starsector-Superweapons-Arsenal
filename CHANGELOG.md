@@ -1,5 +1,7 @@
 # Changelog
 
+Newest first. Add entries under **Unreleased** in the same pull request as the change; see [docs/releasing.md](docs/releasing.md#keeping-the-changelog) for the rules.
+
 ## Unreleased (3.1, planned)
 - Bring back the original (2.5b) sprites and expand the weapon roster.
 - Epsilon Fleet bounty: the Titanium flagship now has a full loadout (Annihilator Hyperlance, Z950 Flash, Tartarus, Terror, 4 Xatrix Tesla Coils, Heavy Blasters, Heavy Burst Lasers). Before, every slot except the Terror battery was empty.
@@ -8,6 +10,7 @@
 - Line endings normalized to match `.gitattributes`.
 - Content documentation in `docs/content/`, generated in part by `tools/gen_content_docs.py`.
 - Repository reorganized: fixed mod folder name, Java sources in `src/`, build scripts, docs moved out of the shipped mod, Version Checker support, `gameVersion` set to 0.98a-RC8.
+- Documentation: rewritten README, guides for building from source and for releasing.
 
 ## 3.0 (mllhild)
 - Remade all sprites (weapons, projectiles, trails, fx, shields) so the mod could return to the forum. The forum moderators were not satisfied, so 2.5b remains the recommended version for now.

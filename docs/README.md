@@ -2,8 +2,9 @@
 
 Nothing in this folder ships with the mod.
 
-- `content/`: player-facing reference for every weapon, hullmod, ship and bounty in the mod, with stats generated from the data files by `tools/gen_content_docs.py`.
-
+- [building.md](building.md): compiling the Java sources and testing in game.
+- [releasing.md](releasing.md): versioning, packaging, GitHub Releases, update notifications, and keeping the changelog.
+- [content/](content/): player-facing reference for every weapon, hullmod, ship and bounty in the mod, with stats generated from the data files by `tools/gen_content_docs.py`.
 - `ideas/`: design notes for possible new weapons.
 - `permissions/`: screenshots documenting that the original author (Mira) allowed the mod to be reuploaded and reused, plus related forum messages. Keep these; they are the basis for the public-domain release.
 - `art/banners/`: forum and release banners.
