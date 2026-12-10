@@ -1,0 +1,20 @@
+{
+	"id":"deepbore_slug",
+	"specClass":"projectile",
+	# Boring and shield breach are DeepBoreOnHit.
+	"spawnType":"BALLISTIC",
+	"collisionClass":"PROJECTILE_FF",
+	"collisionClassByFighter":"PROJECTILE_FIGHTER",
+	"onHitEffect":"data.scripts.weapons.DeepBoreOnHit",
+	"length":40.0,
+	"width":10,
+	"fadeTime":0.2,
+	"fringeColor":[255,140,60,255],
+	"coreColor":[255,240,220,230],
+	"glowColor":[255,120,40,100],
+	"glowRadius":40,
+	"hitGlowRadius":50,
+	"textureScrollSpeed":64.0,
+	"pixelsPerTexel":5.0,
+	"bulletSprite":"graphics/missiles/shell_hellbore.png"
+}

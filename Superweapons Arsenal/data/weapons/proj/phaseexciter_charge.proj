@@ -1,0 +1,19 @@
+{
+	"id":"phaseexciter_charge",
+	"specClass":"projectile",
+	# Bursts into the excitation field (SW_PhaseExciterField).
+	"spawnType":"BALLISTIC_AS_BEAM",
+	"collisionClass":"RAY",
+	"collisionClassByFighter":"RAY_FIGHTER",
+	"length":40.0,
+	"width":22,
+	"fadeTime":0.2,
+	"fringeColor":[200,120,255,255],
+	"coreColor":[255,230,255,230],
+	"glowColor":[200,120,255,120],
+	"glowRadius":40,
+	"hitGlowRadius":50,
+	"textureScrollSpeed":64.0,
+	"pixelsPerTexel":5.0,
+	"textureType":"ROUGH"
+}

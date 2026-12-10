@@ -1,0 +1,19 @@
+{
+	"id":"accretion_slug",
+	"specClass":"projectile",
+	# Damage ramp is AccretionEveryFrame on the weapon.
+	"spawnType":"BALLISTIC",
+	"collisionClass":"PROJECTILE_FF",
+	"collisionClassByFighter":"PROJECTILE_FIGHTER",
+	"length":30.0,
+	"width":8,
+	"fadeTime":0.2,
+	"fringeColor":[90,170,255,255],
+	"coreColor":[230,240,255,230],
+	"glowColor":[90,170,255,90],
+	"glowRadius":40,
+	"hitGlowRadius":50,
+	"textureScrollSpeed":64.0,
+	"pixelsPerTexel":5.0,
+	"bulletSprite":"graphics/missiles/shell_gauss_cannon.png"
+}

@@ -1,0 +1,18 @@
+{
+	"id":"transitram_trigger",
+	"specClass":"projectile",
+	# Invisible trigger; TransitRamOnFire removes it the moment it is fired.
+	"spawnType":"BALLISTIC_AS_BEAM",
+	"collisionClass":"RAY",
+	"collisionClassByFighter":"RAY_FIGHTER",
+	"length":1.0,
+	"width":1,
+	"fadeTime":0.2,
+	"fringeColor":[0,0,0,0],
+	"coreColor":[0,0,0,0],
+	"glowColor":[0,0,0,0],
+	"glowRadius":40,
+	"hitGlowRadius":50,
+	"textureScrollSpeed":64.0,
+	"pixelsPerTexel":5.0
+}
