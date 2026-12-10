@@ -23,16 +23,24 @@ for d in "$STARSECTOR_DIR/starsector-core" "$STARSECTOR_DIR/Contents/Resources/J
 done
 [ -n "$CORE" ] || { echo "starfarer.api.jar not found under $STARSECTOR_DIR" >&2; exit 1; }
 
+# On Git Bash / MSYS the JDK is a Windows program: hand it C:/ style paths and a ';' separator,
+# since paths inside the @sources file are not converted for it.
+SEP=":"; topath() { printf '%s' "$1"; }
+if command -v cygpath >/dev/null 2>&1; then SEP=";"; topath() { cygpath -m "$1"; }; fi
+
+# Only the game and the three declared dependencies, so the build cannot pick up
+# a class from some other installed mod that players will not have.
 CP=""
 for j in "$CORE"/*.jar "$STARSECTOR_DIR"/mods/*/jars/*.jar; do
   case "$j" in *Superweapons.jar) continue ;; esac
-  [ -f "$j" ] && CP="$CP${CP:+:}$j"
+  case "$j" in "$CORE"/*|*/LazyLib/jars/*|*/MagicLib/jars/*|*/GraphicsLib/jars/*) ;; *) continue ;; esac
+  [ -f "$j" ] && CP="$CP${CP:+$SEP}$(topath "$j")"
 done
 
 rm -rf "$OUT" && mkdir -p "$OUT"
-find "$ROOT/src" -name '*.java' > "$ROOT/build/sources.txt"
+find "$ROOT/src" -name '*.java' | while read -r f; do topath "$f"; echo; done > "$ROOT/build/sources.txt"
 # -sourcepath keeps javac from compiling the .java files some library jars ship (GraphicsLib, LazyLib).
-javac --release "$JAVA_RELEASE" -encoding UTF-8 -sourcepath "$ROOT/src" -cp "$CP" -d "$OUT" @"$ROOT/build/sources.txt"
+javac --release "$JAVA_RELEASE" -encoding UTF-8 -sourcepath "$(topath "$ROOT/src")" -cp "$CP" -d "$(topath "$OUT")" @"$(topath "$ROOT/build/sources.txt")"
 mkdir -p "$MOD/jars"
-jar cf "$MOD/jars/Superweapons.jar" -C "$OUT" .
+jar cf "$(topath "$MOD/jars/Superweapons.jar")" -C "$(topath "$OUT")" .
 echo "Built $MOD/jars/Superweapons.jar"

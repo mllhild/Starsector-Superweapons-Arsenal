@@ -6,7 +6,7 @@ A [Starsector](https://fractalsoftworks.com/) mod that adds a set of rare, power
 
 - **Mod id:** `superweapons`
 - **Current version:** 3.0.0 (see [CHANGELOG.md](CHANGELOG.md))
-- **Game version:** 0.98a (also runs on 0.97a and 0.96a, see [Compatibility](#compatibility))
+- **Game version:** 0.98.5a (also runs on 0.98a and 0.97a, see [Compatibility](#compatibility))
 - **License:** public domain ([Unlicense](LICENSE))
 
 ## Contents
@@ -58,7 +58,8 @@ Optional:
 
 | Game version | Status |
 |---|---|
-| 0.98a | Supported (the version `mod_info.json` targets) |
+| 0.98.5a | Supported (the version `mod_info.json` targets; load-tested on 0.98.5a-RC9) |
+| 0.98a | Works |
 | 0.97a | Works |
 | 0.96a | Works with the jar in 3.0 and earlier releases. A jar rebuilt with the current build scripts targets Java 17 and will not load on 0.96a |
 

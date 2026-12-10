@@ -11,7 +11,7 @@ import com.fs.starfarer.api.combat.WeaponAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import org.lazywizard.lazylib.VectorUtils;
 import org.lazywizard.lazylib.MathUtils;
-import data.scripts.util.MagicFakeBeam;
+import org.magiclib.util.MagicFakeBeam;
 import org.lwjgl.util.vector.Vector2f;
 
 import java.util.List;
