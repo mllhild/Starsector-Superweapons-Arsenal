@@ -6,7 +6,7 @@ Newest first. Add entries under **Unreleased** in the same pull request as the c
 - Bring back the original (2.5b) sprites and expand the weapon roster.
 - New weapons from the Threat and Shrouded Dweller drafts (placeholder sprites and sounds, needs in-game testing):
   - Neoferric Octocoil (large ballistic, Exceptional): 16-shell HE burst whose recoil shoves the firing ship backwards, much harder on light hulls.
-  - Autophagic Mass Driver (large ballistic, Ultra Rare): reloads by eating a flat 500 hull, so it suits larger ships.
+  - Autophagic Mass Driver (large ballistic, Ultra Rare): reloads by eating a flat 500 hull, so it suits larger ships. No safety cutoff: firing on an empty hull destroys the ship.
   - Tenebrous Expulsor (large missile, Exceptional): a cloud that cuts weapon and sensor range for every ship inside it, friend or foe.
 - Epsilon Fleet bounty: the Titanium flagship now has a full loadout (Annihilator Hyperlance, Z950 Flash, Tartarus, Terror, 4 Xatrix Tesla Coils, Heavy Blasters, Heavy Burst Lasers). Before, every slot except the Terror battery was empty.
 - Powered Titanium Plates tooltip now shows the real armor regeneration (0.5% of max armor per second, was shown as 0.005%).

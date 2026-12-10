@@ -245,7 +245,7 @@ Something not human, living in abyssal hyperspace. It behaves like a deep-sea pr
 >
 > *Chief engineer, ISS Unpaid Invoice: "Pull a shell, lose a bulkhead. Pull a hundred shells, lose a lot of bulkheads."*
 
-**Tooltip:** Carries no spare ammunition. When the magazine is empty it reloads instantly by tearing 500 hull off the firing ship, the same on every hull size. Won't reload if that would leave the ship below 20% hull.
+**Tooltip:** Carries no spare ammunition. When the magazine is empty it reloads instantly by tearing 500 hull off the firing ship, the same on every hull size. No safety cutoff: keep firing and it will eat the ship.
 
 **Design note (mllhild):** the hull cost is a flat amount, so it's better to put on larger ships.
 
@@ -256,7 +256,7 @@ Something not human, living in abyssal hyperspace. It behaves like a deep-sea pr
 **Mechanics** (`AutophagicEveryFrame`)
 - When the magazine empties, it refills instantly by taking a flat 500 hull from the firing ship, with sparks drawn into the mount and a "-500 hull" floating number.
 - 500 hull is about 12% of a 4,000-hull destroyer, 6% of an 8,000-hull cruiser and 2.5% of a 20,000-hull capital.
-- It won't reload if that would leave the ship below 20% of its maximum hull. The player gets a "Hull too low to reload" note.
+- There is no safety cutoff (mllhild: "If the player keeps shooting it's his own fault"). If a reload costs more hull than the ship has left, the ship is destroyed.
 
 **Player agency**
 - Hull becomes a resource. Capitals, Reinforced Bulkheads and hull repair keep it going for a long time.

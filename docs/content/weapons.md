@@ -281,7 +281,7 @@ Threat hulls do not carry magazines in any sense a quartermaster would recognise
 
 > Carries no spare ammunition. When the magazine is empty it reloads instantly by tearing **500** hull off the firing ship. The cost is the same on every hull size, so it suits larger ships.
 >
-> Will not reload if that would leave the ship below **20%** hull.
+> **No safety cutoff**: keep firing and it will eat the ship.
 
 | Stat | Value |
 |---|---|
@@ -888,5 +888,5 @@ These come from reading `src/` and the data files for version 3.0. They are not 
 - **GR-890 Black Hole Generator**: the singularity deals its gravitational damage through shields, pulls nearby ships and missiles toward its center, and can destroy missiles it pulls in. It ticks every 0.15 s for about 20 s. The firing ship is pulled like everything else but takes no damage from the implosion or the singularity; allies do.
 - **Piercing projectiles** (Electromagnetic Railgun, Z950 Flash, Light Spear shards) deal their damage repeatedly as they pass through targets: 100% of the projectile's current damage for every 150 units travelled, independent of frame rate. The Flash and Gauss Cannon damage scale with distance travelled, not with projectile speed, so speed modifiers don't change their damage.
 - **Neoferric Octocoil** (new in 3.1): each shell adds a fixed impulse of 12,000 to the firing ship, opposite to the barrel, so the speed change is 12,000 divided by ship mass. Mounts off the centre line also add up to 6°/s of spin per shell. Turn rate and turn acceleration are halved while the burst fires. Tuning constants are at the top of `OctocoilEveryFrame`.
-- **Autophagic Mass Driver** (new in 3.1): has no ammo regeneration. When the magazine is empty, `AutophagicEveryFrame` refills it and removes a flat 500 hull from the ship, unless that would leave the ship below 20% hull. Hull lost this way stays after the battle.
+- **Autophagic Mass Driver** (new in 3.1): has no ammo regeneration. When the magazine is empty, `AutophagicEveryFrame` refills it and removes a flat 500 hull from the ship. There is no cutoff: if the ship has 500 hull or less left, the reload destroys it. Hull lost this way stays after the battle.
 - **Tenebrous Expulsor** (new in 3.1): each canister is followed by `SW_TenebrousCloudPlugin`. It bursts at the player's cursor, at the AI's target, or on hit, when shot down or when its fuel runs out. The cloud (radius 700, 15 s) applies -30% ballistic and energy weapon range and -50% sight radius to every ship and fighter inside, allies included, and deals 25 energy as soft flux every 0.5 s to ships and missiles inside. Overlapping clouds don't stack.
