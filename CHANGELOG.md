@@ -4,23 +4,25 @@ Newest first. Add entries under **Unreleased** in the same pull request as the c
 
 ## Unreleased (3.1, planned)
 - Bring back the original (2.5b) sprites and expand the weapon roster.
+- Rarity tiers cut from six to three (#12): Rare and Ultra Rare are now **Restricted** (drop rarity 0.6, tech-mining), Exceptional and Mythic are now **Syndicate Refit** (0.4, no tech-mining), Legendary and the old Syndicate Refit are now **Secret Service Relic** (0.2, tech-mining). The old Legendary and Syndicate Refit weapons can now come from tech-mining; the old Exceptional and Mythic ones no longer can.
+- Weapon OP cut to two thirds, rounded up, with a hard cap of 30 OP (#13). The XC-T61 Cluster Torpedo (50 OP) would have come out at 34, so it sits at the 30 cap.
 - New weapons from the Threat and Shrouded Dweller drafts (placeholder sprites and sounds, needs in-game testing):
-  - Neoferric Octocoil (large ballistic, Exceptional): 16-shell HE burst whose recoil shoves the firing ship backwards, much harder on light hulls.
-  - Autophagic Mass Driver (large ballistic, Ultra Rare): reloads by eating a flat 500 hull, so it suits larger ships. No safety cutoff: firing on an empty hull destroys the ship.
-  - Tenebrous Expulsor (large missile, Exceptional): a cloud that cuts weapon and sensor range for every ship inside it, friend or foe.
+  - Neoferric Octocoil (large ballistic, Syndicate Refit): 16-shell HE burst whose recoil shoves the firing ship backwards, much harder on light hulls.
+  - Autophagic Mass Driver (large ballistic, Restricted): reloads by eating a flat 500 hull, so it suits larger ships. No safety cutoff: firing on an empty hull destroys the ship.
+  - Tenebrous Expulsor (large missile, Syndicate Refit): a cloud that cuts weapon and sensor range for every ship inside it, friend or foe.
 - 15 new weapons from the idea notes in `docs/ideas/` (borrowed vanilla sprites and sounds, needs in-game testing; drafts in `docs/ideas/idea-notes-superweapons.md`):
-  - Invictus Breaker Torpedo (large missile, Mythic): no shield damage; damage scales with the target's own armor and hull and its hull size, double against an Invictus. Leaves a small singularity.
-  - Static Wake Rocket Pod, Rack and Battery (small, medium, large missile, Rare): unguided rockets that zap enemy missiles and fighters they pass and scramble enemy ships' targeting.
-  - Deep Bore Cannon (large ballistic, Exceptional): bores along the target's length, 250 HE every 50 units; on shields it detonates on the plating behind.
-  - Transit Ram Drive (medium energy, Exceptional): dash forward and pass through the first ship you meet, damaging every enemy on the line; 20% self-damage.
-  - Squadron Drop Pod (medium missile, Ultra Rare) and Frigate Drop Capsule (large missile, Mythic): deploy a random fighter wing or frigate for 45 or 60 seconds.
-  - Accretion Driver (large ballistic, Ultra Rare): 25% damage at the muzzle up to 200% at 2,000 units.
-  - Long Fuse Siege Rocket (large missile, Exceptional): 5,000 HE blast exactly at the aim distance, a dud if it hits anything earlier; hits your own ships.
-  - Fanblade Flak Missile (medium missile, Rare): 700-unit cone of flak, hits fighters of both sides.
-  - Phase Exciter (medium energy, Ultra Rare): field that triples phase cooldown and raises phase flux cost, friend or foe.
-  - Phase Mine Layer (medium missile, Exceptional): mines in phase space that overload any phase ship nearby when a phased ship sets them off.
-  - Skipcharge Torpedo (medium missile, Exceptional): skips in and out of phase; 3,000 HE ignoring shields if it rematerializes inside a hull.
-  - Mire Field Missile (medium missile, Rare): field that halves speed and locks movement systems for everyone inside.
+  - Invictus Breaker Torpedo (large missile, Syndicate Refit): no shield damage; damage scales with the target's own armor and hull and its hull size, double against an Invictus. Leaves a small singularity.
+  - Static Wake Rocket Pod, Rack and Battery (small, medium, large missile, Restricted): unguided rockets that zap enemy missiles and fighters they pass and scramble enemy ships' targeting.
+  - Deep Bore Cannon (large ballistic, Syndicate Refit): bores along the target's length, 250 HE every 50 units; on shields it detonates on the plating behind.
+  - Transit Ram Drive (medium energy, Syndicate Refit): dash forward and pass through the first ship you meet, damaging every enemy on the line; 20% self-damage.
+  - Squadron Drop Pod (medium missile, Restricted) and Frigate Drop Capsule (large missile, Syndicate Refit): deploy a random fighter wing or frigate for 45 or 60 seconds.
+  - Accretion Driver (large ballistic, Restricted): 25% damage at the muzzle up to 200% at 2,000 units.
+  - Long Fuse Siege Rocket (large missile, Syndicate Refit): 5,000 HE blast exactly at the aim distance, a dud if it hits anything earlier; hits your own ships.
+  - Fanblade Flak Missile (medium missile, Restricted): 700-unit cone of flak, hits fighters of both sides.
+  - Phase Exciter (medium energy, Restricted): field that triples phase cooldown and raises phase flux cost, friend or foe.
+  - Phase Mine Layer (medium missile, Syndicate Refit): mines in phase space that overload any phase ship nearby when a phased ship sets them off.
+  - Skipcharge Torpedo (medium missile, Syndicate Refit): skips in and out of phase; 3,000 HE ignoring shields if it rematerializes inside a hull.
+  - Mire Field Missile (medium missile, Restricted): field that halves speed and locks movement systems for everyone inside.
 - Build scripts: javac now gets `-sourcepath src`, so it no longer tries to compile the `.java` files that GraphicsLib and LazyLib ship inside their jars.
 - Epsilon Fleet bounty: the Titanium flagship now has a full loadout (Annihilator Hyperlance, Z950 Flash, Tartarus, Terror, 4 Xatrix Tesla Coils, Heavy Blasters, Heavy Burst Lasers). Before, every slot except the Terror battery was empty.
 - Powered Titanium Plates tooltip now shows the real armor regeneration (0.5% of max armor per second, was shown as 0.005%).

@@ -8,7 +8,7 @@ Every weapon has a drop rarity (see the [weapons summary](weapons.md#summary)), 
 
 ## Tech-mining
 
-Tech-mining ruins can give every weapon in the Rare, Ultra Rare, Exceptional and Mythic tiers. Legendary and Syndicate Refit weapons don't come from tech-mining. In the data this is the `sw_techmining` tag in `weapon_data.csv`. Vast ruins give the best odds. The [Slightly better Techmining](https://www.patreon.com/posts/0-98a-mod-125459046) mod helps.
+Tech-mining ruins can give Restricted and Secret Service Relic weapons. Syndicate Refit weapons don't come from tech-mining. In the data this is the `sw_techmining` tag in `weapon_data.csv`. Vast ruins give the best odds. The [Slightly better Techmining](https://www.patreon.com/posts/0-98a-mod-125459046) mod helps.
 
 ## Bounties (needs Vayra's Sector)
 
@@ -29,7 +29,7 @@ Five unique bounties carry superweapons. Destroy or disable the fleet, then loot
 | `no_bp_drop` | No blueprint can drop. On every weapon. |
 | `no_dealer` | Not stocked by markets. On every weapon. |
 | `no_sell` | Not sold in markets. On every weapon except the Tartarus LRM Launcher, Photon Lens and Xatrix Tesla Coil; since `no_dealer` is still set and no market faction knows them, they shouldn't show up for sale either. |
-| `sw_techmining` | Can come from tech-mining. Missing on Legendary and Syndicate Refit weapons. |
+| `sw_techmining` | Can come from tech-mining. Missing on Syndicate Refit weapons. |
 | `omega` | Lets factions that know "omega" weapons field them. In this mod that's the High Priority Targets faction. |
 
 The weapons are also on the Nexerelin Prism Freeport blacklist (`data/config/prism/`), so the Prism market won't sell them, and the Titanium is blacklisted there too.

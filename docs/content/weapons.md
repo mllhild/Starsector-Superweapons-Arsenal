@@ -4,12 +4,9 @@ Superweapons Arsenal adds 41 mountable weapons. Most are **large**; the 3.1 addi
 
 | Tier | Drop rarity | Tech-mining | Count |
 |---|---|---|---|
-| Rare | 0.6 | yes | 9 |
-| Ultra Rare | 0.5 | yes | 7 |
-| Exceptional | 0.4 | yes | 12 |
-| Mythic | 0.3 | yes | 5 |
-| Legendary | 0.25 | no | 5 |
-| Syndicate Refit | 0.2 | no | 3 |
+| Restricted | 0.6 | yes | 16 |
+| Syndicate Refit | 0.4 | no | 17 |
+| Secret Service Relic | 0.2 | yes | 8 |
 
 Lower drop rarity means the weapon shows up less often in random salvage. See [How to obtain](obtaining.md) for where to find them.
 
@@ -29,53 +26,53 @@ Ideas for rebalancing each weapon and making it more fun and better looking in c
 
 | Weapon | Tier | Mount | OP | Range | Damage | EMP | Flux | Drop rarity |
 |---|---|---|---|---|---|---|---|---|
-| [Tartarus LRM Launcher](#tartarus-lrm-launcher) | Rare | Large Missile | 36 | 6,000 | 2,500 Energy per shot, 3-shot burst | 300 | none | 0.6 |
-| [Terror MRM Battery](#terror-mrm-battery) | Rare | Large Missile | 30 | 1,250 | 1,400 High Explosive per shot, 8-shot burst | 100 | none | 0.6 |
-| [X9 Prism Driver](#x9-prism-driver) | Rare | Large Energy | 32 | 1,000 | 3,095.5 Energy DPS (beam) |  | 7,700 per second | 0.6 |
-| [Xatrix Tesla Coil](#xatrix-tesla-coil) | Rare | Medium Energy (fits Hybrid slots) | 20 | 0 | 10 Energy DPS (beam) |  | none | 0.6 |
-| [Static Wake Rocket Pod](#static-wake-rocket-pod) | Rare | Small Missile | 6 | 1,600 | 150 Fragmentation per shot |  | none | 0.6 |
-| [Static Wake Rocket Rack](#static-wake-rocket-rack) | Rare | Medium Missile | 10 | 1,600 | 250 Fragmentation per shot |  | none | 0.6 |
-| [Static Wake Rocket Battery](#static-wake-rocket-battery) | Rare | Large Missile | 16 | 1,600 | 400 Fragmentation per shot |  | none | 0.6 |
-| [Fanblade Flak Missile](#fanblade-flak-missile) | Rare | Medium Missile | 9 | 1,400 | 150 Fragmentation per shot |  | none | 0.6 |
-| [Mire Field Missile](#mire-field-missile) | Rare | Medium Missile | 10 | 1,500 | 50 Kinetic per shot |  | none | 0.6 |
-| [Supercharged Fusion Beam](#supercharged-fusion-beam) | Ultra Rare | Large Energy | 35 | 800 | 1,250 Energy DPS (beam) |  | 2,000 per second | 0.5 |
-| [MX Gauss Cannon](#mx-gauss-cannon) | Ultra Rare | Large Ballistic | 30 | 1,250 | 660 High Explosive per shot |  | 1,350 per shot | 0.5 |
-| [Photon Lens](#photon-lens) | Ultra Rare | Large Ballistic (fits Hybrid slots) | 38 | 1,150 | 3,200 Kinetic per shot | 1,000 | 4,200 per shot | 0.5 |
-| [Autophagic Mass Driver](#autophagic-mass-driver) | Ultra Rare | Large Ballistic | 18 | 900 | 300 Kinetic per shot |  | 240 per shot | 0.5 |
-| [Squadron Drop Pod](#squadron-drop-pod) | Ultra Rare | Medium Missile | 12 | 1,500 | 50 Kinetic per shot |  | none | 0.5 |
-| [Accretion Driver](#accretion-driver) | Ultra Rare | Large Ballistic | 18 | 2,000 | 600 Kinetic per shot |  | 700 per shot | 0.5 |
-| [Phase Exciter](#phase-exciter) | Ultra Rare | Medium Energy | 10 | 1,500 | 50 Energy per shot |  | 300 per shot | 0.5 |
-| [Light Spear Accelerator](#light-spear-accelerator) | Exceptional | Large Ballistic (fits Hybrid slots) | 40 | 1,100 | 3,000 Energy per shot |  | 6,000 per shot | 0.4 |
-| [Devastator Lance](#devastator-lance) | Exceptional | Large Energy | 35 | 1,100 | 3,122.5 Energy DPS (beam) |  | 3,750 per second | 0.4 |
-| [Electromagnetic Railgun](#electromagnetic-railgun) | Exceptional | Large Ballistic | 30 | 1,150 | 3,000 Energy per shot |  | 4,000 per shot | 0.4 |
-| [Hyperpulse Repeater](#hyperpulse-repeater) | Exceptional | Large Energy | 30 | 800 | 200 Energy per shot |  | 180 per shot | 0.4 |
-| [NovaX Defense System](#novax-defense-system) | Exceptional | Large Ballistic (fits Composite slots) | 30 | 1,500 | 1,250 Fragmentation per shot |  | 300 per shot | 0.4 |
-| [Neoferric Octocoil](#neoferric-octocoil) | Exceptional | Large Ballistic | 24 | 1,000 | 250 High Explosive per shot, 16-shot burst |  | 250 per shot | 0.4 |
-| [Tenebrous Expulsor](#tenebrous-expulsor) | Exceptional | Large Missile | 16 | 1,500 | 200 Energy per shot |  | none | 0.4 |
-| [Deep Bore Cannon](#deep-bore-cannon) | Exceptional | Large Ballistic | 22 | 1,100 | 300 High Explosive per shot |  | 1,200 per shot | 0.4 |
-| [Transit Ram Drive](#transit-ram-drive) | Exceptional | Medium Energy | 14 | 600 | 0 High Explosive per shot |  | 1,500 per shot | 0.4 |
-| [Long Fuse Siege Rocket](#long-fuse-siege-rocket) | Exceptional | Large Missile | 20 | 2,000 | 1 High Explosive per shot |  | none | 0.4 |
-| [Phase Mine Layer](#phase-mine-layer) | Exceptional | Medium Missile | 10 | 1,500 | 10 Energy per shot |  | none | 0.4 |
-| [Skipcharge Torpedo](#skipcharge-torpedo) | Exceptional | Medium Missile | 12 | 1,800 | 1,500 High Explosive per shot |  | none | 0.4 |
-| [Invictus Breaker Torpedo](#invictus-breaker-torpedo) | Mythic | Large Missile | 22 | 2,000 | 1 Fragmentation per shot |  | none | 0.3 |
-| [Frigate Drop Capsule](#frigate-drop-capsule) | Mythic | Large Missile | 22 | 1,500 | 50 Kinetic per shot |  | none | 0.3 |
-| [Phalanx Particle Cannon](#phalanx-particle-cannon) | Mythic | Large Energy | 40 | 1,000 | 3,300 Energy per shot, 2-shot burst |  | 4,500 per shot | 0.3 |
-| [Plasma Storm](#plasma-storm) | Mythic | Large Energy | 45 | 1,440 | 1,430 Energy per shot, 12-shot burst |  | 1,430 per shot | 0.3 |
-| [BFG-Ultra](#bfg-ultra) | Mythic | Large Energy | 40 | 1,250 | 12,000 Energy per shot |  | 15,000 per shot | 0.3 |
-| [GR-890 Black Hole Generator](#gr-890-black-hole-generator) | Legendary | Large Energy | 45 | 1,000 | 2,412.7 Energy DPS (beam) |  | 3,000 per second | 0.25 |
-| [XC-T45 Supernova Launcher](#xc-t45-supernova-launcher) | Legendary | Large Energy (fits Synergy slots) | 45 | 1,600 | 16,500 Energy per shot |  | none | 0.25 |
-| [WM-70 Reflective Shield](#wm-70-reflective-shield) | Legendary | Large Energy (fits Hybrid slots) | 30 | 0 | 10 Energy DPS (beam) |  | none | 0.25 |
-| [XC-T61 Cluster Torpedo](#xc-t61-cluster-torpedo) | Legendary | Large Missile | 50 | 1,000 | 5,000 Energy per shot |  | none | 0.25 |
-| [Lightning Storm Generator](#lightning-storm-generator) | Legendary | Large Energy (fits Hybrid slots) | 45 | 1,200 | 6,000 Energy per shot |  | 15,000 per shot | 0.25 |
-| [Positron Lens](#positron-lens) | Syndicate Refit | Large Energy (fits Hybrid slots) | 38 | 1,150 | 1,750 Energy per shot |  | 5,000 per shot | 0.2 |
-| [Z950 Flash](#z950-flash) | Syndicate Refit | Large Energy (fits Hybrid slots) | 40 | 1,250 | 1,000 Energy per shot |  | 5,000 per shot | 0.2 |
-| [Annihilator Hyperlance](#annihilator-hyperlance) | Syndicate Refit | Large Energy | 40 | 1,100 | 2,720 Energy DPS (beam) | 375 | 3,500 per second | 0.2 |
+| [Tartarus LRM Launcher](#tartarus-lrm-launcher) | Restricted | Large Missile | 24 | 6,000 | 2,500 Energy per shot, 3-shot burst | 300 | none | 0.6 |
+| [Terror MRM Battery](#terror-mrm-battery) | Restricted | Large Missile | 20 | 1,250 | 1,400 High Explosive per shot, 8-shot burst | 100 | none | 0.6 |
+| [X9 Prism Driver](#x9-prism-driver) | Restricted | Large Energy | 22 | 1,000 | 3,095.5 Energy DPS (beam) |  | 7,700 per second | 0.6 |
+| [Xatrix Tesla Coil](#xatrix-tesla-coil) | Restricted | Medium Energy (fits Hybrid slots) | 14 | 0 | 10 Energy DPS (beam) |  | none | 0.6 |
+| [Supercharged Fusion Beam](#supercharged-fusion-beam) | Restricted | Large Energy | 24 | 800 | 1,250 Energy DPS (beam) |  | 2,000 per second | 0.6 |
+| [MX Gauss Cannon](#mx-gauss-cannon) | Restricted | Large Ballistic | 20 | 1,250 | 660 High Explosive per shot |  | 1,350 per shot | 0.6 |
+| [Photon Lens](#photon-lens) | Restricted | Large Ballistic (fits Hybrid slots) | 26 | 1,150 | 3,200 Kinetic per shot | 1,000 | 4,200 per shot | 0.6 |
+| [Autophagic Mass Driver](#autophagic-mass-driver) | Restricted | Large Ballistic | 12 | 900 | 300 Kinetic per shot |  | 240 per shot | 0.6 |
+| [Static Wake Rocket Pod](#static-wake-rocket-pod) | Restricted | Small Missile | 4 | 1,600 | 150 Fragmentation per shot |  | none | 0.6 |
+| [Static Wake Rocket Rack](#static-wake-rocket-rack) | Restricted | Medium Missile | 7 | 1,600 | 250 Fragmentation per shot |  | none | 0.6 |
+| [Static Wake Rocket Battery](#static-wake-rocket-battery) | Restricted | Large Missile | 11 | 1,600 | 400 Fragmentation per shot |  | none | 0.6 |
+| [Squadron Drop Pod](#squadron-drop-pod) | Restricted | Medium Missile | 8 | 1,500 | 50 Kinetic per shot |  | none | 0.6 |
+| [Accretion Driver](#accretion-driver) | Restricted | Large Ballistic | 12 | 2,000 | 600 Kinetic per shot |  | 700 per shot | 0.6 |
+| [Fanblade Flak Missile](#fanblade-flak-missile) | Restricted | Medium Missile | 6 | 1,400 | 150 Fragmentation per shot |  | none | 0.6 |
+| [Phase Exciter](#phase-exciter) | Restricted | Medium Energy | 7 | 1,500 | 50 Energy per shot |  | 300 per shot | 0.6 |
+| [Mire Field Missile](#mire-field-missile) | Restricted | Medium Missile | 7 | 1,500 | 50 Kinetic per shot |  | none | 0.6 |
+| [Light Spear Accelerator](#light-spear-accelerator) | Syndicate Refit | Large Ballistic (fits Hybrid slots) | 27 | 1,100 | 3,000 Energy per shot |  | 6,000 per shot | 0.4 |
+| [Devastator Lance](#devastator-lance) | Syndicate Refit | Large Energy | 24 | 1,100 | 3,122.5 Energy DPS (beam) |  | 3,750 per second | 0.4 |
+| [Electromagnetic Railgun](#electromagnetic-railgun) | Syndicate Refit | Large Ballistic | 20 | 1,150 | 3,000 Energy per shot |  | 4,000 per shot | 0.4 |
+| [Hyperpulse Repeater](#hyperpulse-repeater) | Syndicate Refit | Large Energy | 20 | 800 | 200 Energy per shot |  | 180 per shot | 0.4 |
+| [NovaX Defense System](#novax-defense-system) | Syndicate Refit | Large Ballistic (fits Composite slots) | 20 | 1,500 | 1,250 Fragmentation per shot |  | 300 per shot | 0.4 |
+| [Neoferric Octocoil](#neoferric-octocoil) | Syndicate Refit | Large Ballistic | 16 | 1,000 | 250 High Explosive per shot, 16-shot burst |  | 250 per shot | 0.4 |
+| [Tenebrous Expulsor](#tenebrous-expulsor) | Syndicate Refit | Large Missile | 11 | 1,500 | 200 Energy per shot |  | none | 0.4 |
+| [Invictus Breaker Torpedo](#invictus-breaker-torpedo) | Syndicate Refit | Large Missile | 15 | 2,000 | 1 Fragmentation per shot |  | none | 0.4 |
+| [Deep Bore Cannon](#deep-bore-cannon) | Syndicate Refit | Large Ballistic | 15 | 1,100 | 300 High Explosive per shot |  | 1,200 per shot | 0.4 |
+| [Transit Ram Drive](#transit-ram-drive) | Syndicate Refit | Medium Energy | 10 | 600 | 0 High Explosive per shot |  | 1,500 per shot | 0.4 |
+| [Frigate Drop Capsule](#frigate-drop-capsule) | Syndicate Refit | Large Missile | 15 | 1,500 | 50 Kinetic per shot |  | none | 0.4 |
+| [Long Fuse Siege Rocket](#long-fuse-siege-rocket) | Syndicate Refit | Large Missile | 14 | 2,000 | 1 High Explosive per shot |  | none | 0.4 |
+| [Phase Mine Layer](#phase-mine-layer) | Syndicate Refit | Medium Missile | 7 | 1,500 | 10 Energy per shot |  | none | 0.4 |
+| [Skipcharge Torpedo](#skipcharge-torpedo) | Syndicate Refit | Medium Missile | 8 | 1,800 | 1,500 High Explosive per shot |  | none | 0.4 |
+| [Phalanx Particle Cannon](#phalanx-particle-cannon) | Syndicate Refit | Large Energy | 27 | 1,000 | 3,300 Energy per shot, 2-shot burst |  | 4,500 per shot | 0.4 |
+| [Plasma Storm](#plasma-storm) | Syndicate Refit | Large Energy | 30 | 1,440 | 1,430 Energy per shot, 12-shot burst |  | 1,430 per shot | 0.4 |
+| [BFG-Ultra](#bfg-ultra) | Syndicate Refit | Large Energy | 27 | 1,250 | 12,000 Energy per shot |  | 15,000 per shot | 0.4 |
+| [GR-890 Black Hole Generator](#gr-890-black-hole-generator) | Secret Service Relic | Large Energy | 30 | 1,000 | 2,412.7 Energy DPS (beam) |  | 3,000 per second | 0.2 |
+| [XC-T45 Supernova Launcher](#xc-t45-supernova-launcher) | Secret Service Relic | Large Energy (fits Synergy slots) | 30 | 1,600 | 16,500 Energy per shot |  | none | 0.2 |
+| [WM-70 Reflective Shield](#wm-70-reflective-shield) | Secret Service Relic | Large Energy (fits Hybrid slots) | 20 | 0 | 10 Energy DPS (beam) |  | none | 0.2 |
+| [XC-T61 Cluster Torpedo](#xc-t61-cluster-torpedo) | Secret Service Relic | Large Missile | 30 | 1,000 | 5,000 Energy per shot |  | none | 0.2 |
+| [Lightning Storm Generator](#lightning-storm-generator) | Secret Service Relic | Large Energy (fits Hybrid slots) | 30 | 1,200 | 6,000 Energy per shot |  | 15,000 per shot | 0.2 |
+| [Positron Lens](#positron-lens) | Secret Service Relic | Large Energy (fits Hybrid slots) | 26 | 1,150 | 1,750 Energy per shot |  | 5,000 per shot | 0.2 |
+| [Z950 Flash](#z950-flash) | Secret Service Relic | Large Energy (fits Hybrid slots) | 27 | 1,250 | 1,000 Energy per shot |  | 5,000 per shot | 0.2 |
+| [Annihilator Hyperlance](#annihilator-hyperlance) | Secret Service Relic | Large Energy | 27 | 1,100 | 2,720 Energy DPS (beam) | 375 | 3,500 per second | 0.2 |
 
-## Rare
+## Restricted
 
 ### Tartarus LRM Launcher
 
-`sw_tartarus` · Large Missile · 36 OP · role: Long range
+`sw_tartarus` · Large Missile · 24 OP · role: Long range
 
 Advancements in EM-missile design enables the Tartarus to surpass its predecessor with improved damage and tracking range, contact with targets delivers more potent EMP blasts allowing this weapon to disable most capital ships from long distances.
 
@@ -105,7 +102,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#tartarus-lrm-l
 
 ### Terror MRM Battery
 
-`sw_terror` · Large Missile · 30 OP · role: Heavy strike
+`sw_terror` · Large Missile · 20 OP · role: Heavy strike
 
 This battery launches 8 unguided terror torpedoes in quick succession ripping apart unshielded targets in no-time, overwhelms most PD weapons, optimal for mid range encounters.
 
@@ -131,7 +128,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#terror-mrm-bat
 
 ### X9 Prism Driver
 
-`sw_prismdriver` · Large Energy · 32 OP · role: Burst
+`sw_prismdriver` · Large Energy · 22 OP · role: Burst
 
 A high pressure burst laser capable of dealing massive damage to a group of enemies, it's devastating impact results in an energy discharge that damages additional targets based on proximity.
 
@@ -160,7 +157,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#x9-prism-drive
 
 ### Xatrix Tesla Coil
 
-`sw_tesla_coil` · Medium Energy (fits Hybrid slots) · 20 OP · role: Point Defense
+`sw_tesla_coil` · Medium Energy (fits Hybrid slots) · 14 OP · role: Point Defense
 
 A multi-purpose energy unit created by Xatrix energy labs, it improves the ship flux capabilities, protects it from EMP damage, and repel hostile missiles and fighters that stray too close, acts as a makeshift anti-ship weapon otherwise.
 
@@ -188,9 +185,135 @@ A multi-purpose energy unit created by Xatrix energy labs, it improves the ship 
 
 Design ideas for this weapon: [suggestions](design-suggestions.md#xatrix-tesla-coil).
 
+### Supercharged Fusion Beam
+
+`sw_fusionbeam` · Large Energy · 24 OP · role: Heavy Ray
+
+A deadly beam weapon capable of dealing huge amount of damage without any regards to power consumption or installation cost, ideal for ships with limited weapon slots.
+
+**In-game effect text:**
+
+> Hits on hull or armor frequently arc to weapons and engines, dealing extra **EMP** and **Energy** damage. Hits on shields have a chance to generate a shield-penetrating arc based on the target's hard flux level.
+>
+> Deals **Hard Flux** damage.
+
+| Stat | Value |
+|---|---|
+| Damage | 1,250 Energy DPS (beam) |
+| Range | 800 |
+| Flux | 2,000 per second |
+| Charge up / cooldown (s) | 0.4 / 0.3 |
+| Turn rate | 7 |
+| AI hints | DO_NOT_CONSERVE |
+| Base value | 195,000 credits |
+| Drop rarity | 0.6 |
+| How to get | salvage and tech-mining, no blueprint |
+
+*- The trick is to look directly into it, bask in it's power and embrace it's absolution, only then you would be reborn! -High Ludd Tanus during the presentation.*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#supercharged-fusion-beam).
+
+### MX Gauss Cannon
+
+`sw_gauss` · Large Ballistic · 20 OP · role: Long range
+
+This long range weapon fires highly pressurized slugs that build up Kinetic energy as they travel further, damage scales with distances to targets allowing this weapon to outperform it's counterparts at maximum range at the cost of close quarters efficiency.
+
+**In-game effect text:**
+
+> Projectiles gains **10%** of High Explosive damage as extra **Kinetic** damage for every **200** units across up to **100%**.
+>
+> Damage scales with distance travelled, reaching **150%** after **2000** units (about **131%** at base range).
+>
+> **Unaffected** by Modifiers to projectile Speed.
+
+| Stat | Value |
+|---|---|
+| Damage | 660 High Explosive per shot |
+| Range | 1,250 |
+| Flux | 1,350 per shot |
+| Charge up / cooldown (s) | 0 / 3 |
+| Projectile speed | 2,000 |
+| Turn rate | 6 |
+| Spread (min / max) | 0 / 6 |
+| AI hints | DO_NOT_CONSERVE |
+| Base value | 190,000 credits |
+| Drop rarity | 0.6 |
+| How to get | salvage and tech-mining, no blueprint |
+| Carried by bounty | Hegemony Fleet (`sw_bounty3`) |
+
+*- You see that ship ? don't let it get close, otherwise we won't yield sufficient results for our superiors, and you know what that means. -Hegemony weapon scientist to the commander of the fleet.*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#mx-gauss-cannon).
+
+### Photon Lens
+
+`sw_photonlense` · Large Ballistic (fits Hybrid slots) · 26 OP · role: Destabilizer
+
+This unique weapon concentrates light into dense matter and launches it at high speed, impact destabilizes the target reducing its resistance to kinetic damage, particularly effective against shields.
+
+**In-game effect text:**
+
+> **Destabilizes** the target:
+>
+> -Hits against shields cause them to take **30%** more kinetic damage.
+>
+> -Hits against Armor and hull cause them to take **100%** more kinetic damage.
+>
+> Debuff lasts for **10 seconds**, doesn't stack.
+
+| Stat | Value |
+|---|---|
+| Damage | 3,200 Kinetic per shot |
+| EMP | 1,000 |
+| Range | 1,150 |
+| Flux | 4,200 per shot |
+| Charge up / cooldown (s) | 0 / 7 |
+| Projectile speed | 1,500 |
+| Turn rate | 5 |
+| Spread (min / max) | 4 / 4 |
+| AI hints | DO_NOT_CONSERVE,STRIKE |
+| Base value | 200,000 credits |
+| Drop rarity | 0.6 |
+| How to get | salvage and tech-mining, no blueprint, not tagged `no_sell` |
+
+*- In the depths of eternal darkness, a shred of light ignites new opportunities, it will shape us into something worthy! -The book of Ludd, Visions 5:1.*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#photon-lens).
+
+### Autophagic Mass Driver
+
+`sw_autophagic` · Large Ballistic · 12 OP · role: Sustained Kinetic
+
+Threat hulls do not carry magazines in any sense a quartermaster would recognise. Their mass drivers draw feedstock from the fragment cloud, and the cloud, when pressed, draws its feedstock from the ship. This example was adapted for human service by removing the fragment cloud and leaving everything else exactly as it was. It will never run dry. It will simply, and without apology, start on the walls. Every reload takes the same weight of plating, which a capital ship can spare and a destroyer cannot.
+
+**In-game effect text:**
+
+> Carries no spare ammunition. When the magazine is empty it reloads instantly by tearing **500** hull off the firing ship. The cost is the same on every hull size, so it suits larger ships.
+>
+> **No safety cutoff**: keep firing and it will eat the ship.
+
+| Stat | Value |
+|---|---|
+| Damage | 300 Kinetic per shot |
+| Range | 900 |
+| Flux | 240 per shot |
+| Charge up / cooldown (s) | 0 / 0.5 |
+| Ammo | 30 |
+| Projectile speed | 1,100 |
+| Turn rate | 8 |
+| Spread (min / max) | 0 / 3 |
+| Base value | 185,000 credits |
+| Drop rarity | 0.6 |
+| How to get | salvage and tech-mining, no blueprint |
+
+*- Chief engineer, ISS Unpaid Invoice: "Pull a shell, lose a bulkhead. Pull a hundred shells, lose a lot of bulkheads."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#autophagic-mass-driver).
+
 ### Static Wake Rocket Pod
 
-`sw_staticwake_s` · Small Missile · 6 OP · role: Anti-Fighter / Anti-Missile
+`sw_staticwake_s` · Small Missile · 4 OP · role: Anti-Fighter / Anti-Missile
 
 A dumb rocket with a clever tail. The Static Wake carries no warhead worth mentioning and no guidance at all. Instead, a capacitor bank in its body bleeds a continuous discharge into the space around it. Anything with an engine or a seeker head that drifts into that wake gets its electronics scrambled, which for a missile means falling out of the sky and for a fighter means a long, quiet drift. Larger launchers fire larger rockets with wider wakes. Warships are big enough to shrug off the discharge, but their gunnery computers complain about it for some time afterwards.
 
@@ -221,7 +344,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#static-wake-ro
 
 ### Static Wake Rocket Rack
 
-`sw_staticwake_m` · Medium Missile · 10 OP · role: Anti-Fighter / Anti-Missile
+`sw_staticwake_m` · Medium Missile · 7 OP · role: Anti-Fighter / Anti-Missile
 
 A dumb rocket with a clever tail. The Static Wake carries no warhead worth mentioning and no guidance at all. Instead, a capacitor bank in its body bleeds a continuous discharge into the space around it. Anything with an engine or a seeker head that drifts into that wake gets its electronics scrambled, which for a missile means falling out of the sky and for a fighter means a long, quiet drift. Larger launchers fire larger rockets with wider wakes. Warships are big enough to shrug off the discharge, but their gunnery computers complain about it for some time afterwards.
 
@@ -252,7 +375,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#static-wake-ro
 
 ### Static Wake Rocket Battery
 
-`sw_staticwake_l` · Large Missile · 16 OP · role: Anti-Fighter / Anti-Missile
+`sw_staticwake_l` · Large Missile · 11 OP · role: Anti-Fighter / Anti-Missile
 
 A dumb rocket with a clever tail. The Static Wake carries no warhead worth mentioning and no guidance at all. Instead, a capacitor bank in its body bleeds a continuous discharge into the space around it. Anything with an engine or a seeker head that drifts into that wake gets its electronics scrambled, which for a missile means falling out of the sky and for a fighter means a long, quiet drift. Larger launchers fire larger rockets with wider wakes. Warships are big enough to shrug off the discharge, but their gunnery computers complain about it for some time afterwards.
 
@@ -281,9 +404,65 @@ A dumb rocket with a clever tail. The Static Wake carries no warhead worth menti
 
 Design ideas for this weapon: [suggestions](design-suggestions.md#static-wake-rocket-battery).
 
+### Squadron Drop Pod
+
+`sw_droppod_wing` · Medium Missile · 8 OP · role: Instant Squadron
+
+A heavy capsule packed with a folded fighter wing, its pilots, and roughly enough fuel and ammunition for one short fight. The pod flies to wherever it is pointed and unfolds its cargo there, which lets a ship with no hangar deck field a squadron for a little while. The wing that comes out is whatever the loading crew had on hand. The pods are not built to be recovered and neither, by design, are the fighters: when the fuel runs low the crews scuttle and leave by lifepod.
+
+**In-game effect text:**
+
+> Unpacks a fighter wing for your side at the point you aim at, or where the pod hits something. The wing is rolled at random from ten common vanilla designs, from Talons to Daggers.
+>
+> The wing lasts **45 seconds**, then its crews scuttle it. If the pod is shot down the wing is lost. One pod regenerates every **45 seconds**.
+
+| Stat | Value |
+|---|---|
+| Damage | 50 Kinetic per shot |
+| Range | 1,500 |
+| Flux | none |
+| Charge up / cooldown (s) | 0 / 3 |
+| Ammo | 2 |
+| Projectile speed | 400 |
+| Turn rate | 10 |
+| AI hints | DO_NOT_CONSERVE |
+| Base value | 150,000 credits |
+| Drop rarity | 0.6 |
+| How to get | salvage and tech-mining, no blueprint |
+
+*- Quartermaster, to a captain who asked for Daggers: "You get what's in the pod. The pod gets what's in the warehouse. The warehouse gets what fell off a Hegemony freighter."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#squadron-drop-pod).
+
+### Accretion Driver
+
+`sw_accretion` · Large Ballistic · 12 OP · role: Long Range Sniper
+
+A long-barrelled mass driver whose slugs carry a seed of exotic matter that gathers stray particles from the interplanetary medium as it flies. At the muzzle it is a disappointingly light round. Two thousand units later it is a dense, glowing projectile carrying far more energy than the gun ever gave it. Gunnery crews learn quickly that this is a weapon for patience and long distances, and that anyone close enough to see the muzzle has already won the argument.
+
+**In-game effect text:**
+
+> Damage grows with the distance the slug has flown: **25%** of listed damage at the muzzle, **200%** at **2,000** units. Range bonuses let it fly further and hit harder.
+
+| Stat | Value |
+|---|---|
+| Damage | 600 Kinetic per shot |
+| Range | 2,000 |
+| Flux | 700 per shot |
+| Charge up / cooldown (s) | 0 / 2.5 |
+| Projectile speed | 1,400 |
+| Turn rate | 7 |
+| Base value | 180,000 credits |
+| Drop rarity | 0.6 |
+| How to get | salvage and tech-mining, no blueprint |
+
+*- Range officer: "Don't shoot that at the thing next to you. Shoot it at the thing next to the thing next to you."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#accretion-driver).
+
 ### Fanblade Flak Missile
 
-`sw_fanblade` · Medium Missile · 9 OP · role: Anti-Fighter
+`sw_fanblade` · Medium Missile · 6 OP · role: Anti-Fighter
 
 A flak missile that has given up on being clever about where its fragments go and simply throws them all forward. When it detonates the casing splits into a fan of blades that sweeps a wide cone ahead of it. Each blade is too light to bother a warship, but a fighter wing or a missile swarm in that cone has a very bad second. The blades do not ask whose fighters they are hitting.
 
@@ -311,9 +490,39 @@ A flak missile that has given up on being clever about where its fragments go an
 
 Design ideas for this weapon: [suggestions](design-suggestions.md#fanblade-flak-missile).
 
+### Phase Exciter
+
+`sw_phaseexciter` · Medium Energy · 7 OP · role: Anti-Phase Field
+
+A projector that floods a region of space with resonant noise in the same p-space band that phase coils use to step out of normal space. Inside the field, phase coils have to work far harder to hold a ship in phase, and need far longer to cool down afterwards. It does nothing at all to a ship without phase coils. It does not distinguish between the enemy's phase coils and your own, which Tri-Tachyon captains find either very funny or not funny at all, depending on which side of the field they are on.
+
+**In-game effect text:**
+
+> Bursts into a **600**-unit field at the point you aim at, or where it hits something. The field lasts **20 seconds**.
+>
+> Every ship inside, friend or foe, has its phase cloak cooldown multiplied by **3** and the flux cost to enter and stay in phase multiplied by **2.5**. One charge regenerates every **20 seconds**.
+
+| Stat | Value |
+|---|---|
+| Damage | 50 Energy per shot |
+| Range | 1,500 |
+| Flux | 300 per shot |
+| Charge up / cooldown (s) | 0 / 2 |
+| Ammo | 3 |
+| Projectile speed | 500 |
+| Turn rate | 20 |
+| AI hints | DO_NOT_CONSERVE |
+| Base value | 140,000 credits |
+| Drop rarity | 0.6 |
+| How to get | salvage and tech-mining, no blueprint |
+
+*- Tri-Tachyon internal memo: "The Exciter is not to be deployed within ten thousand units of any company asset. This includes the asset that is firing it."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#phase-exciter).
+
 ### Mire Field Missile
 
-`sw_mire` · Medium Missile · 10 OP · role: Area Slow
+`sw_mire` · Medium Missile · 7 OP · role: Area Slow
 
 The Mire warhead releases a cloud of charged particulates that cling to engine plumes and drag at a ship's drive field like wet sand. Everything inside slows to a crawl, and drive systems that depend on sudden bursts of thrust refuse to fire at all. It works just as well on the launching fleet's own ships, which makes it best fired where your ships aren't, or where you want them to stay.
 
@@ -341,225 +550,11 @@ The Mire warhead releases a cloud of charged particulates that cling to engine p
 
 Design ideas for this weapon: [suggestions](design-suggestions.md#mire-field-missile).
 
-## Ultra Rare
-
-### Supercharged Fusion Beam
-
-`sw_fusionbeam` · Large Energy · 35 OP · role: Heavy Ray
-
-A deadly beam weapon capable of dealing huge amount of damage without any regards to power consumption or installation cost, ideal for ships with limited weapon slots.
-
-**In-game effect text:**
-
-> Hits on hull or armor frequently arc to weapons and engines, dealing extra **EMP** and **Energy** damage. Hits on shields have a chance to generate a shield-penetrating arc based on the target's hard flux level.
->
-> Deals **Hard Flux** damage.
-
-| Stat | Value |
-|---|---|
-| Damage | 1,250 Energy DPS (beam) |
-| Range | 800 |
-| Flux | 2,000 per second |
-| Charge up / cooldown (s) | 0.4 / 0.3 |
-| Turn rate | 7 |
-| AI hints | DO_NOT_CONSERVE |
-| Base value | 195,000 credits |
-| Drop rarity | 0.5 |
-| How to get | salvage and tech-mining, no blueprint |
-
-*- The trick is to look directly into it, bask in it's power and embrace it's absolution, only then you would be reborn! -High Ludd Tanus during the presentation.*
-
-Design ideas for this weapon: [suggestions](design-suggestions.md#supercharged-fusion-beam).
-
-### MX Gauss Cannon
-
-`sw_gauss` · Large Ballistic · 30 OP · role: Long range
-
-This long range weapon fires highly pressurized slugs that build up Kinetic energy as they travel further, damage scales with distances to targets allowing this weapon to outperform it's counterparts at maximum range at the cost of close quarters efficiency.
-
-**In-game effect text:**
-
-> Projectiles gains **10%** of High Explosive damage as extra **Kinetic** damage for every **200** units across up to **100%**.
->
-> Damage scales with distance travelled, reaching **150%** after **2000** units (about **131%** at base range).
->
-> **Unaffected** by Modifiers to projectile Speed.
-
-| Stat | Value |
-|---|---|
-| Damage | 660 High Explosive per shot |
-| Range | 1,250 |
-| Flux | 1,350 per shot |
-| Charge up / cooldown (s) | 0 / 3 |
-| Projectile speed | 2,000 |
-| Turn rate | 6 |
-| Spread (min / max) | 0 / 6 |
-| AI hints | DO_NOT_CONSERVE |
-| Base value | 190,000 credits |
-| Drop rarity | 0.5 |
-| How to get | salvage and tech-mining, no blueprint |
-| Carried by bounty | Hegemony Fleet (`sw_bounty3`) |
-
-*- You see that ship ? don't let it get close, otherwise we won't yield sufficient results for our superiors, and you know what that means. -Hegemony weapon scientist to the commander of the fleet.*
-
-Design ideas for this weapon: [suggestions](design-suggestions.md#mx-gauss-cannon).
-
-### Photon Lens
-
-`sw_photonlense` · Large Ballistic (fits Hybrid slots) · 38 OP · role: Destabilizer
-
-This unique weapon concentrates light into dense matter and launches it at high speed, impact destabilizes the target reducing its resistance to kinetic damage, particularly effective against shields.
-
-**In-game effect text:**
-
-> **Destabilizes** the target:
->
-> -Hits against shields cause them to take **30%** more kinetic damage.
->
-> -Hits against Armor and hull cause them to take **100%** more kinetic damage.
->
-> Debuff lasts for **10 seconds**, doesn't stack.
-
-| Stat | Value |
-|---|---|
-| Damage | 3,200 Kinetic per shot |
-| EMP | 1,000 |
-| Range | 1,150 |
-| Flux | 4,200 per shot |
-| Charge up / cooldown (s) | 0 / 7 |
-| Projectile speed | 1,500 |
-| Turn rate | 5 |
-| Spread (min / max) | 4 / 4 |
-| AI hints | DO_NOT_CONSERVE,STRIKE |
-| Base value | 200,000 credits |
-| Drop rarity | 0.5 |
-| How to get | salvage and tech-mining, no blueprint, not tagged `no_sell` |
-
-*- In the depths of eternal darkness, a shred of light ignites new opportunities, it will shape us into something worthy! -The book of Ludd, Visions 5:1.*
-
-Design ideas for this weapon: [suggestions](design-suggestions.md#photon-lens).
-
-### Autophagic Mass Driver
-
-`sw_autophagic` · Large Ballistic · 18 OP · role: Sustained Kinetic
-
-Threat hulls do not carry magazines in any sense a quartermaster would recognise. Their mass drivers draw feedstock from the fragment cloud, and the cloud, when pressed, draws its feedstock from the ship. This example was adapted for human service by removing the fragment cloud and leaving everything else exactly as it was. It will never run dry. It will simply, and without apology, start on the walls. Every reload takes the same weight of plating, which a capital ship can spare and a destroyer cannot.
-
-**In-game effect text:**
-
-> Carries no spare ammunition. When the magazine is empty it reloads instantly by tearing **500** hull off the firing ship. The cost is the same on every hull size, so it suits larger ships.
->
-> **No safety cutoff**: keep firing and it will eat the ship.
-
-| Stat | Value |
-|---|---|
-| Damage | 300 Kinetic per shot |
-| Range | 900 |
-| Flux | 240 per shot |
-| Charge up / cooldown (s) | 0 / 0.5 |
-| Ammo | 30 |
-| Projectile speed | 1,100 |
-| Turn rate | 8 |
-| Spread (min / max) | 0 / 3 |
-| Base value | 185,000 credits |
-| Drop rarity | 0.5 |
-| How to get | salvage and tech-mining, no blueprint |
-
-*- Chief engineer, ISS Unpaid Invoice: "Pull a shell, lose a bulkhead. Pull a hundred shells, lose a lot of bulkheads."*
-
-Design ideas for this weapon: [suggestions](design-suggestions.md#autophagic-mass-driver).
-
-### Squadron Drop Pod
-
-`sw_droppod_wing` · Medium Missile · 12 OP · role: Instant Squadron
-
-A heavy capsule packed with a folded fighter wing, its pilots, and roughly enough fuel and ammunition for one short fight. The pod flies to wherever it is pointed and unfolds its cargo there, which lets a ship with no hangar deck field a squadron for a little while. The wing that comes out is whatever the loading crew had on hand. The pods are not built to be recovered and neither, by design, are the fighters: when the fuel runs low the crews scuttle and leave by lifepod.
-
-**In-game effect text:**
-
-> Unpacks a fighter wing for your side at the point you aim at, or where the pod hits something. The wing is rolled at random from ten common vanilla designs, from Talons to Daggers.
->
-> The wing lasts **45 seconds**, then its crews scuttle it. If the pod is shot down the wing is lost. One pod regenerates every **45 seconds**.
-
-| Stat | Value |
-|---|---|
-| Damage | 50 Kinetic per shot |
-| Range | 1,500 |
-| Flux | none |
-| Charge up / cooldown (s) | 0 / 3 |
-| Ammo | 2 |
-| Projectile speed | 400 |
-| Turn rate | 10 |
-| AI hints | DO_NOT_CONSERVE |
-| Base value | 150,000 credits |
-| Drop rarity | 0.5 |
-| How to get | salvage and tech-mining, no blueprint |
-
-*- Quartermaster, to a captain who asked for Daggers: "You get what's in the pod. The pod gets what's in the warehouse. The warehouse gets what fell off a Hegemony freighter."*
-
-Design ideas for this weapon: [suggestions](design-suggestions.md#squadron-drop-pod).
-
-### Accretion Driver
-
-`sw_accretion` · Large Ballistic · 18 OP · role: Long Range Sniper
-
-A long-barrelled mass driver whose slugs carry a seed of exotic matter that gathers stray particles from the interplanetary medium as it flies. At the muzzle it is a disappointingly light round. Two thousand units later it is a dense, glowing projectile carrying far more energy than the gun ever gave it. Gunnery crews learn quickly that this is a weapon for patience and long distances, and that anyone close enough to see the muzzle has already won the argument.
-
-**In-game effect text:**
-
-> Damage grows with the distance the slug has flown: **25%** of listed damage at the muzzle, **200%** at **2,000** units. Range bonuses let it fly further and hit harder.
-
-| Stat | Value |
-|---|---|
-| Damage | 600 Kinetic per shot |
-| Range | 2,000 |
-| Flux | 700 per shot |
-| Charge up / cooldown (s) | 0 / 2.5 |
-| Projectile speed | 1,400 |
-| Turn rate | 7 |
-| Base value | 180,000 credits |
-| Drop rarity | 0.5 |
-| How to get | salvage and tech-mining, no blueprint |
-
-*- Range officer: "Don't shoot that at the thing next to you. Shoot it at the thing next to the thing next to you."*
-
-Design ideas for this weapon: [suggestions](design-suggestions.md#accretion-driver).
-
-### Phase Exciter
-
-`sw_phaseexciter` · Medium Energy · 10 OP · role: Anti-Phase Field
-
-A projector that floods a region of space with resonant noise in the same p-space band that phase coils use to step out of normal space. Inside the field, phase coils have to work far harder to hold a ship in phase, and need far longer to cool down afterwards. It does nothing at all to a ship without phase coils. It does not distinguish between the enemy's phase coils and your own, which Tri-Tachyon captains find either very funny or not funny at all, depending on which side of the field they are on.
-
-**In-game effect text:**
-
-> Bursts into a **600**-unit field at the point you aim at, or where it hits something. The field lasts **20 seconds**.
->
-> Every ship inside, friend or foe, has its phase cloak cooldown multiplied by **3** and the flux cost to enter and stay in phase multiplied by **2.5**. One charge regenerates every **20 seconds**.
-
-| Stat | Value |
-|---|---|
-| Damage | 50 Energy per shot |
-| Range | 1,500 |
-| Flux | 300 per shot |
-| Charge up / cooldown (s) | 0 / 2 |
-| Ammo | 3 |
-| Projectile speed | 500 |
-| Turn rate | 20 |
-| AI hints | DO_NOT_CONSERVE |
-| Base value | 140,000 credits |
-| Drop rarity | 0.5 |
-| How to get | salvage and tech-mining, no blueprint |
-
-*- Tri-Tachyon internal memo: "The Exciter is not to be deployed within ten thousand units of any company asset. This includes the asset that is firing it."*
-
-Design ideas for this weapon: [suggestions](design-suggestions.md#phase-exciter).
-
-## Exceptional
+## Syndicate Refit
 
 ### Light Spear Accelerator
 
-`sw_lightspear` · Large Ballistic (fits Hybrid slots) · 40 OP · role: Long Range
+`sw_lightspear` · Large Ballistic (fits Hybrid slots) · 27 OP · role: Long Range
 
 This weapon fires an Ionized Plasma charge that shatters violently on hit, resulting splinters ravages everything in their path and can damage multiple targets in a straight line.
 
@@ -580,7 +575,7 @@ This weapon fires an Ionized Plasma charge that shatters violently on hit, resul
 | AI hints | STRIKE,USE_VS_FRIGATES,DO_NOT_CONSERVE,FIRE_WHEN_INEFFICIENT |
 | Base value | 235,000 credits |
 | Drop rarity | 0.4 |
-| How to get | salvage and tech-mining, no blueprint |
+| How to get | salvage only (not from tech-mining), no blueprint |
 | Spawns | `sw_lightsplinter` |
 
 *- The trick is to let the enemy believe that it's finally over, Just then the shrapnels comes knocking on their door. -Overheared in a Tri-Tachyon Lab*
@@ -589,7 +584,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#light-spear-ac
 
 ### Devastator Lance
 
-`sw_devastator` · Large Energy · 35 OP · role: EMP Suppression
+`sw_devastator` · Large Energy · 24 OP · role: EMP Suppression
 
 This powerful weapon fires a burst of concentrated EM energy capable of disrupting the systems of unshielded targets, it deals heavy damage but requires long time to recharge making it inefficient in prolonged engagements.
 
@@ -611,7 +606,7 @@ This powerful weapon fires a burst of concentrated EM energy capable of disrupti
 | AI hints | DO_NOT_CONSERVE |
 | Base value | 225,000 credits |
 | Drop rarity | 0.4 |
-| How to get | salvage and tech-mining, no blueprint |
+| How to get | salvage only (not from tech-mining), no blueprint |
 | Carried by bounty | Rogue Tri-Tachyon Fleet (`sw_bounty1`) |
 
 *- I think we are getting close to cracking the code of the next generation Tachyon Lance, the problem is the unstable backlash we get from this damn thing. -Leaked Tri-Tachyon research recordings, lab entry no.216*
@@ -620,7 +615,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#devastator-lan
 
 ### Electromagnetic Railgun
 
-`sw_railgun` · Large Ballistic · 30 OP · role: EM Pierce
+`sw_railgun` · Large Ballistic · 20 OP · role: EM Pierce
 
 An unconventional weapon that accelerates energy into supersonic stream via electromagnetic circuits, the stream will bypass everything until it reaches maximum distance, highly effective against larger ships.
 
@@ -642,7 +637,7 @@ An unconventional weapon that accelerates energy into supersonic stream via elec
 | AI hints | DO_NOT_CONSERVE,USE_VS_FRIGATES |
 | Base value | 230,000 credits |
 | Drop rarity | 0.4 |
-| How to get | salvage and tech-mining, no blueprint |
+| How to get | salvage only (not from tech-mining), no blueprint |
 
 *- The body can be bound and shackled, but the spirit will persevere in the end, unless you break it along the way. -The book of Ludd, Absolution 3:5.*
 
@@ -650,7 +645,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#electromagneti
 
 ### Hyperpulse Repeater
 
-`sw_hyperpulse` · Large Energy · 30 OP · role: Rapid Suppression
+`sw_hyperpulse` · Large Energy · 20 OP · role: Rapid Suppression
 
 Rapid firing pulse emitter designed to repel attackers at medium ranges, it offers high damage, good range and great accuracy allowing it to excel in any combat scenario.
 
@@ -670,7 +665,7 @@ Rapid firing pulse emitter designed to repel attackers at medium ranges, it offe
 | AI hints | DO_NOT_CONSERVE,STRIKE,USE_VS_FRIGATES |
 | Base value | 240,000 credits |
 | Drop rarity | 0.4 |
-| How to get | salvage and tech-mining, no blueprint |
+| How to get | salvage only (not from tech-mining), no blueprint |
 
 *- Sometimes you just need some bloody damn good equipments to get the job done. -Tri-Tachyon CEO Sunny*
 
@@ -678,7 +673,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#hyperpulse-rep
 
 ### NovaX Defense System
 
-`sw_novax` · Large Ballistic (fits Composite slots) · 30 OP · role: Area Defense
+`sw_novax` · Large Ballistic (fits Composite slots) · 20 OP · role: Area Defense
 
 An advanced defensive system that launches miniaturized heat seeking missiles capable of destroying the heaviest of rockets and fighters with ease, acts as a makeshift anti-ship weapon when necessary.
 
@@ -699,7 +694,7 @@ An advanced defensive system that launches miniaturized heat seeking missiles ca
 | AI hints | PD,DO_NOT_AIM,DO_NOT_CONSERVE |
 | Base value | 225,000 credits |
 | Drop rarity | 0.4 |
-| How to get | salvage and tech-mining, no blueprint |
+| How to get | salvage only (not from tech-mining), no blueprint |
 
 *- Sometimes in-order to solve a missile issue you just need to throw more missiles at it, a lot more missiles. -Overheard at Lions Guard HQ*
 
@@ -707,7 +702,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#novax-defense-
 
 ### Neoferric Octocoil
 
-`sw_octocoil` · Large Ballistic · 24 OP · role: Recoil Barrage
+`sw_octocoil` · Large Ballistic · 16 OP · role: Recoil Barrage
 
 When Stencor's procurement office was asked whether its quad-mounted mass driver could be improved, the reply came back within the hour and consisted of a single word: "Eight." The Octocoil is two Neoferric Quadcoils welded breech to breech around a shared capacitor bank. The engineer who signed off on the design noted, in the margin, that no provision had been made for recoil. Ship captains have since made their own provisions, most of which involve standing well clear of the aft bulkhead.
 
@@ -728,7 +723,7 @@ When Stencor's procurement office was asked whether its quad-mounted mass driver
 | Spread (min / max) | 0 / 10 |
 | Base value | 230,000 credits |
 | Drop rarity | 0.4 |
-| How to get | salvage and tech-mining, no blueprint |
+| How to get | salvage only (not from tech-mining), no blueprint |
 
 *- Fleet-issue operating manual, section 4: "The Octocoil is not a propulsion system. Stop using the Octocoil as a propulsion system."*
 
@@ -736,7 +731,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#neoferric-octo
 
 ### Tenebrous Expulsor
 
-`sw_expulsor` · Large Missile · 16 OP · role: Area Denial
+`sw_expulsor` · Large Missile · 11 OP · role: Area Denial
 
 When a Shrouded Maelstrom is pressed, it exhales. What comes out is part energy and part mass and part something the instruments decline to name, and inside it sensors go dim and every targeting solution falls short. The Expulsor is a pressure vessel full of that exhalation and a crude valve for letting it out. The valve is the part that was built by human hands, and it shows.
 
@@ -758,15 +753,47 @@ When a Shrouded Maelstrom is pressed, it exhales. What comes out is part energy 
 | AI hints | DO_NOT_CONSERVE |
 | Base value | 215,000 credits |
 | Drop rarity | 0.4 |
-| How to get | salvage and tech-mining, no blueprint |
+| How to get | salvage only (not from tech-mining), no blueprint |
 
 *- Tri-Tachyon field report: "Inside the cloud the gunnery computer is not wrong, exactly. It simply refuses to believe anything is further away than it can see."*
 
 Design ideas for this weapon: [suggestions](design-suggestions.md#tenebrous-expulsor).
 
+### Invictus Breaker Torpedo
+
+`sw_invictusbreaker` · Large Missile · 15 OP · role: Anti-Capital
+
+Commissioned during the suppression of a mutinous Domain battle group, the Invictus Breaker was designed to do one thing: kill an Invictus. Its warhead is a shaped gravitic collapse charge that reads the plating it strikes and turns that plating's own density against it, so the heavier the armor, the worse the result. Against a shield it finds nothing to read and does nothing at all. When the Invictus class left front-line service the Breaker was retired with it, on the grounds that nothing else in the fleet was big enough to be worth the paperwork. A few crates were never accounted for.
+
+**In-game effect text:**
+
+> Does no damage to shields. On armor it strips up to **60%** of the local armor and deals **5%** of the target's maximum hull as damage. On bare hull it deals **12%** of maximum hull.
+>
+> Scaled by hull size: **15%** against frigates, **35%** against destroyers, **70%** against cruisers, full against capitals. Nothing against fighters. Double against an Invictus.
+>
+> Every impact on armor or hull leaves a small singularity that drags fighters and missiles in for **2 seconds**.
+
+| Stat | Value |
+|---|---|
+| Damage | 1 Fragmentation per shot |
+| Range | 2,000 |
+| Flux | none |
+| Charge up / cooldown (s) | 0 / 5 |
+| Ammo | 4 |
+| Projectile speed | 600 |
+| Turn rate | 5 |
+| AI hints | DO_NOT_CONSERVE |
+| Base value | 220,000 credits |
+| Drop rarity | 0.4 |
+| How to get | salvage only (not from tech-mining), no blueprint |
+
+*- Procurement memo: "Field trials against frigates have been cancelled. The frigates kept dodging, and on the occasions they didn't, they were mildly inconvenienced."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#invictus-breaker-torpedo).
+
 ### Deep Bore Cannon
 
-`sw_deepbore` · Large Ballistic · 22 OP · role: Hull Borer
+`sw_deepbore` · Large Ballistic · 15 OP · role: Hull Borer
 
 Originally a mining tool for splitting asteroid cores along their length, the Deep Bore fires a slug of stabilized dense matter that does not stop at the surface. Once inside a hull it keeps going, shedding energy in regular pulses, until it comes out the far side or runs out of momentum. The longer the target, the more of it the slug gets to visit. Shields are not much help either: the slug's leading edge is tuned to slip a shield field and burst against the plating underneath, though then it spends itself at once instead of boring.
 
@@ -786,7 +813,7 @@ Originally a mining tool for splitting asteroid cores along their length, the De
 | Turn rate | 6 |
 | Base value | 200,000 credits |
 | Drop rarity | 0.4 |
-| How to get | salvage and tech-mining, no blueprint |
+| How to get | salvage only (not from tech-mining), no blueprint |
 
 *- Pather sermon, recorded on Chicomoztoc: "They built a drill to open the rocks of the earth. Of course they pointed it at people."*
 
@@ -794,7 +821,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#deep-bore-cann
 
 ### Transit Ram Drive
 
-`sw_transitram` · Medium Energy · 14 OP · role: Ram Dash
+`sw_transitram` · Medium Energy · 10 OP · role: Ram Dash
 
 Not, strictly speaking, a weapon. The Transit Ram is a hull-mounted pulse drive coupled to a crude spatial displacement field. Firing it throws the ship forward far harder than any engine should, and if the ship meets another vessel on the way, the field shunts it through to the far side instead of letting the two hulls meet. The ships it passes through do not enjoy the experience. Neither, entirely, does the ship doing the passing. Where it comes out is decided by geometry, not by the captain, and it is very often directly behind the enemy, facing the wrong way.
 
@@ -818,15 +845,45 @@ Not, strictly speaking, a weapon. The Transit Ram is a hull-mounted pulse drive 
 | AI hints | DO_NOT_AIM |
 | Base value | 160,000 credits |
 | Drop rarity | 0.4 |
-| How to get | salvage and tech-mining, no blueprint |
+| How to get | salvage only (not from tech-mining), no blueprint |
 
 *- Last transmission, ISS Shortcut: "Through it? Captain, I'm not sure the manual meant through it."*
 
 Design ideas for this weapon: [suggestions](design-suggestions.md#transit-ram-drive).
 
+### Frigate Drop Capsule
+
+`sw_droppod_frigate` · Large Missile · 15 OP · role: Instant Frigate
+
+The same idea as the Squadron Drop Pod, taken much too far. The capsule carries a complete frigate in a transit cradle, its crew sealed in cryo, and delivers it to the point of aim in a flash of shedding plating. Which frigate comes out depends on what was available when the capsule was packed, and it arrives short-staffed with supplies for about a minute of combat, after which the crew scuttle it and leave. Several admiralties have tried to decide whether this counts as a fleet asset. None of them have managed it.
+
+**In-game effect text:**
+
+> Unpacks a frigate for your side at the point you aim at, or where the capsule hits something. The frigate is rolled at random from twelve vanilla designs, from a Lasher to an Omen, and arrives with **60%** combat readiness and no officer.
+>
+> It lasts **60 seconds**, then its crew scuttle it. It never joins your fleet. If the capsule is shot down the frigate is lost. The capsule regenerates every **90 seconds**.
+
+| Stat | Value |
+|---|---|
+| Damage | 50 Kinetic per shot |
+| Range | 1,500 |
+| Flux | none |
+| Charge up / cooldown (s) | 0 / 5 |
+| Ammo | 1 |
+| Projectile speed | 300 |
+| Turn rate | 6 |
+| AI hints | DO_NOT_CONSERVE |
+| Base value | 250,000 credits |
+| Drop rarity | 0.4 |
+| How to get | salvage only (not from tech-mining), no blueprint |
+
+*- Hegemony Audit Division: "Combat readiness: unknown. Officer: none. Logistics footprint: technically zero. Please stop sending us these."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#frigate-drop-capsule).
+
 ### Long Fuse Siege Rocket
 
-`sw_longfuse` · Large Missile · 20 OP · role: Siege Warhead
+`sw_longfuse` · Large Missile · 14 OP · role: Siege Warhead
 
 A rocket with a warhead large enough to crack a station's spine and a fuse that understands exactly one thing: distance. At launch the fire control computer sets how far the rocket must fly, and it will not arm until it has flown exactly that far. Then it detonates, wherever it is and whoever is nearby. If anything gets in its way before that, the warhead stays safe and the rocket bounces off as an expensive lump of metal. There is no guidance. There is no override. There is no friend-or-foe check.
 
@@ -848,7 +905,7 @@ A rocket with a warhead large enough to crack a station's spine and a fuse that 
 | AI hints | DO_NOT_CONSERVE |
 | Base value | 190,000 credits |
 | Drop rarity | 0.4 |
-| How to get | salvage and tech-mining, no blueprint |
+| How to get | salvage only (not from tech-mining), no blueprint |
 
 *- Siege battery chief: "Measure twice. Fire once. Then get out of the way, because so does everything else."*
 
@@ -856,7 +913,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#long-fuse-sieg
 
 ### Phase Mine Layer
 
-`sw_phasemines` · Medium Missile · 10 OP · role: Phase Denial
+`sw_phasemines` · Medium Missile · 7 OP · role: Phase Denial
 
 A mine that exists entirely in phase space. Ordinary ships fly straight through the minefield without noticing, and nothing in normal space can touch the mines or reliably detect them. A ship that enters phase space nearby, however, finds itself sharing that space with a primed charge that collapses its phase field and overloads its coils. The mines cannot tell friend from foe, since in phase space there is no transponder signal to read.
 
@@ -878,7 +935,7 @@ A mine that exists entirely in phase space. Ordinary ships fly straight through 
 | AI hints | DO_NOT_CONSERVE |
 | Base value | 160,000 credits |
 | Drop rarity | 0.4 |
-| How to get | salvage and tech-mining, no blueprint |
+| How to get | salvage only (not from tech-mining), no blueprint |
 
 *- Stencilled on the launcher: "Phase ships: you have been warned. Everyone else: carry on."*
 
@@ -886,7 +943,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#phase-mine-lay
 
 ### Skipcharge Torpedo
 
-`sw_skipcharge` · Medium Missile · 12 OP · role: Phase Torpedo
+`sw_skipcharge` · Medium Missile · 8 OP · role: Phase Torpedo
 
 A torpedo with a crude phase coil that skips it in and out of phase space at a fixed rhythm as it flies. While phased it slips past shields, point defense and the occasional small ship without touching any of them. What matters is where it is when it drops back into normal space: in open space it is just a torpedo, but inside a large hull it detonates with nothing between it and the ship's internals. Small targets are usually skipped over entirely.
 
@@ -908,79 +965,15 @@ A torpedo with a crude phase coil that skips it in and out of phase space at a f
 | AI hints | DO_NOT_CONSERVE |
 | Base value | 170,000 credits |
 | Drop rarity | 0.4 |
-| How to get | salvage and tech-mining, no blueprint |
+| How to get | salvage only (not from tech-mining), no blueprint |
 
 *- Test report: "Missed a Wolf three times. Went through the Wolf three times. The Wolf has filed a complaint."*
 
 Design ideas for this weapon: [suggestions](design-suggestions.md#skipcharge-torpedo).
 
-## Mythic
-
-### Invictus Breaker Torpedo
-
-`sw_invictusbreaker` · Large Missile · 22 OP · role: Anti-Capital
-
-Commissioned during the suppression of a mutinous Domain battle group, the Invictus Breaker was designed to do one thing: kill an Invictus. Its warhead is a shaped gravitic collapse charge that reads the plating it strikes and turns that plating's own density against it, so the heavier the armor, the worse the result. Against a shield it finds nothing to read and does nothing at all. When the Invictus class left front-line service the Breaker was retired with it, on the grounds that nothing else in the fleet was big enough to be worth the paperwork. A few crates were never accounted for.
-
-**In-game effect text:**
-
-> Does no damage to shields. On armor it strips up to **60%** of the local armor and deals **5%** of the target's maximum hull as damage. On bare hull it deals **12%** of maximum hull.
->
-> Scaled by hull size: **15%** against frigates, **35%** against destroyers, **70%** against cruisers, full against capitals. Nothing against fighters. Double against an Invictus.
->
-> Every impact on armor or hull leaves a small singularity that drags fighters and missiles in for **2 seconds**.
-
-| Stat | Value |
-|---|---|
-| Damage | 1 Fragmentation per shot |
-| Range | 2,000 |
-| Flux | none |
-| Charge up / cooldown (s) | 0 / 5 |
-| Ammo | 4 |
-| Projectile speed | 600 |
-| Turn rate | 5 |
-| AI hints | DO_NOT_CONSERVE |
-| Base value | 220,000 credits |
-| Drop rarity | 0.3 |
-| How to get | salvage and tech-mining, no blueprint |
-
-*- Procurement memo: "Field trials against frigates have been cancelled. The frigates kept dodging, and on the occasions they didn't, they were mildly inconvenienced."*
-
-Design ideas for this weapon: [suggestions](design-suggestions.md#invictus-breaker-torpedo).
-
-### Frigate Drop Capsule
-
-`sw_droppod_frigate` · Large Missile · 22 OP · role: Instant Frigate
-
-The same idea as the Squadron Drop Pod, taken much too far. The capsule carries a complete frigate in a transit cradle, its crew sealed in cryo, and delivers it to the point of aim in a flash of shedding plating. Which frigate comes out depends on what was available when the capsule was packed, and it arrives short-staffed with supplies for about a minute of combat, after which the crew scuttle it and leave. Several admiralties have tried to decide whether this counts as a fleet asset. None of them have managed it.
-
-**In-game effect text:**
-
-> Unpacks a frigate for your side at the point you aim at, or where the capsule hits something. The frigate is rolled at random from twelve vanilla designs, from a Lasher to an Omen, and arrives with **60%** combat readiness and no officer.
->
-> It lasts **60 seconds**, then its crew scuttle it. It never joins your fleet. If the capsule is shot down the frigate is lost. The capsule regenerates every **90 seconds**.
-
-| Stat | Value |
-|---|---|
-| Damage | 50 Kinetic per shot |
-| Range | 1,500 |
-| Flux | none |
-| Charge up / cooldown (s) | 0 / 5 |
-| Ammo | 1 |
-| Projectile speed | 300 |
-| Turn rate | 6 |
-| AI hints | DO_NOT_CONSERVE |
-| Base value | 250,000 credits |
-| Drop rarity | 0.3 |
-| How to get | salvage and tech-mining, no blueprint |
-
-*- Hegemony Audit Division: "Combat readiness: unknown. Officer: none. Logistics footprint: technically zero. Please stop sending us these."*
-
-Design ideas for this weapon: [suggestions](design-suggestions.md#frigate-drop-capsule).
-
 ### Phalanx Particle Cannon
 
-`sw_phalanx` · Large Energy · 40 OP · role: AoE Suppression
+`sw_phalanx` · Large Energy · 27 OP · role: AoE Suppression
 
 The Phalanx launches a pair of Supercharged Particles that deals massive areal damage on impact, the sheer power of this weapon can easily overload most targets and destroy all fighters and missiles around them.
 
@@ -1001,8 +994,8 @@ The Phalanx launches a pair of Supercharged Particles that deals massive areal d
 | Spread (min / max) | 8 / 8 |
 | AI hints | STRIKE,DO_NOT_CONSERVE,USE_VS_FRIGATES |
 | Base value | 285,000 credits |
-| Drop rarity | 0.3 |
-| How to get | salvage and tech-mining, no blueprint |
+| Drop rarity | 0.4 |
+| How to get | salvage only (not from tech-mining), no blueprint |
 
 *- Its been a week since we submitted our hazard report, the director seems uninterested in safety protocols but maybe that was the goal from the start ?*
 
@@ -1010,7 +1003,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#phalanx-partic
 
 ### Plasma Storm
 
-`sw_plasmastorm` · Large Energy · 45 OP · role: Long range
+`sw_plasmastorm` · Large Energy · 30 OP · role: Long range
 
 A terrifying weapon rarely seen anywhere, the PS-299x (Or Plasma Storm) swarms the battlefield with volatile heat seeking Plasma charges, each capable of changing target mid-flight, deals high damage but requires huge amount of energy to fire.
 
@@ -1030,8 +1023,8 @@ A terrifying weapon rarely seen anywhere, the PS-299x (Or Plasma Storm) swarms t
 | Turn rate | 4 |
 | AI hints | DO_NOT_CONSERVE,DO_NOT_AIM,STRIKE,USE_VS_FRIGATES |
 | Base value | 300,000 credits |
-| Drop rarity | 0.3 |
-| How to get | salvage and tech-mining, no blueprint |
+| Drop rarity | 0.4 |
+| How to get | salvage only (not from tech-mining), no blueprint |
 | Carried by bounty | Rogue Tri-Tachyon Fleet (`sw_bounty1`) |
 
 *- The Sky burns, and sinners with it.*
@@ -1040,7 +1033,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#plasma-storm).
 
 ### BFG-Ultra
 
-`sw_bfg` · Large Energy · 40 OP · role: Mass Devastation
+`sw_bfg` · Large Energy · 27 OP · role: Mass Devastation
 
 A terrifying Radioactive weapon that crushes all in it's path, while slow, the Protonium charge can damage targets far away from it's location making this weapon ideal against both larger ships and swarm of smaller crafts, requires lots of energy to fire.
 
@@ -1062,18 +1055,18 @@ A terrifying Radioactive weapon that crushes all in it's path, while slow, the P
 | Turn rate | 4 |
 | AI hints | DO_NOT_CONSERVE,STRIKE,USE_VS_FRIGATES |
 | Base value | 290,000 credits |
-| Drop rarity | 0.3 |
-| How to get | salvage and tech-mining, no blueprint |
+| Drop rarity | 0.4 |
+| How to get | salvage only (not from tech-mining), no blueprint |
 
 *- Which one of you thought that it would a good idea to launch all of our Protonium reserve at the enemy ?? you deserve a raise! -Diktat fleet commander 'Riza Alex' to his subordinate.*
 
 Design ideas for this weapon: [suggestions](design-suggestions.md#bfg-ultra).
 
-## Legendary
+## Secret Service Relic
 
 ### GR-890 Black Hole Generator
 
-`sw_blackhole` · Large Energy · 45 OP · role: Crowd Control
+`sw_blackhole` · Large Energy · 30 OP · role: Crowd Control
 
 The GR-890 concentrates dense Antimatter into pure energy that destabilizes spacetime, after few seconds of uninterrupted firing the target area Implodes creating a miniature Black Hole that rapidly damages all nearby objects within a wide area around itself, Weapon requires lots of time and energy to fire.
 
@@ -1096,8 +1089,8 @@ The GR-890 concentrates dense Antimatter into pure energy that destabilizes spac
 | Turn rate | 2 |
 | AI hints | DO_NOT_CONSERVE,STRIKE,USE_VS_FRIGATES |
 | Base value | 450,000 credits |
-| Drop rarity | 0.25 |
-| How to get | salvage only (not from tech-mining), no blueprint |
+| Drop rarity | 0.2 |
+| How to get | salvage and tech-mining, no blueprint |
 | Carried by bounty | Rogue AI Fleet (`sw_bounty4`) |
 
 *- Stare into the abyss, and the abyss may stare back into your soul.*
@@ -1106,7 +1099,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#gr-890-black-h
 
 ### XC-T45 Supernova Launcher
 
-`sw_supernova` · Large Energy (fits Synergy slots) · 45 OP · role: Long Range Burst
+`sw_supernova` · Large Energy (fits Synergy slots) · 30 OP · role: Long Range Burst
 
 This weapon fires a highly energetic Nova torpedo capable of wreaking havoc by splintering into multiple charges, the projectile has good damage and outstanding range making it ideal for breaking enemy formation at the start of battle, all that at the cost of limited ammo and the risk of friendly fire.
 
@@ -1129,8 +1122,8 @@ This weapon fires a highly energetic Nova torpedo capable of wreaking havoc by s
 | Turn rate | 3 |
 | AI hints | DO_NOT_CONSERVE,STRIKE |
 | Base value | 380,000 credits |
-| Drop rarity | 0.25 |
-| How to get | salvage only (not from tech-mining), no blueprint |
+| Drop rarity | 0.2 |
+| How to get | salvage and tech-mining, no blueprint |
 | Spawns | `sw_phalanx_single` |
 
 *- When the dust settles, the only thing living in space, will be metal.*
@@ -1139,7 +1132,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#xc-t45-superno
 
 ### WM-70 Reflective Shield
 
-`sw_reflective_shield` · Large Energy (fits Hybrid slots) · 30 OP · role: Reflective Forcefield
+`sw_reflective_shield` · Large Energy (fits Hybrid slots) · 20 OP · role: Reflective Forcefield
 
 This Unique module takes up a heavy slot in exchange of modifying the ship shields allowing them to Reflect most incoming projectiles, while incapable of inflicting any real damage on it's own, the WM-70 scales it's effectivness based on the offensive capabilities of hostile ships.
 
@@ -1156,8 +1149,8 @@ This Unique module takes up a heavy slot in exchange of modifying the ship shiel
 | Flux | none |
 | AI hints | DO_NOT_CONSERVE |
 | Base value | 360,000 credits |
-| Drop rarity | 0.25 |
-| How to get | salvage only (not from tech-mining), no blueprint |
+| Drop rarity | 0.2 |
+| How to get | salvage and tech-mining, no blueprint |
 | Carried by bounty | Rogue Tri-Tachyon Fleet (`sw_bounty1`), Epsilon Fleet (`sw_bounty5`) |
 
 *- Stop hitting yourself.*
@@ -1166,7 +1159,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#wm-70-reflecti
 
 ### XC-T61 Cluster Torpedo
 
-`sw_clustertorpedo` · Large Missile · 50 OP · role: Superweapon
+`sw_clustertorpedo` · Large Missile · 30 OP · role: Superweapon
 
 The XC-T61 is a modified version of whats originally considered an orbital weapon, upon impact it deals heavy damage and then splinters into multiple cluster mines that detonates in rapid succession dealing massive damage to all objects within a wide area around them, ships caught within the detonation area will be left either disabled, overloaded or destroyed due to the massive damage they take.
 
@@ -1189,8 +1182,8 @@ The XC-T61 is a modified version of whats originally considered an orbital weapo
 | Turn rate | 1 |
 | AI hints | DO_NOT_CONSERVE,USE_VS_FRIGATES,FIRE_WHEN_INEFFICIENT,STRIKE |
 | Base value | 400,000 credits |
-| Drop rarity | 0.25 |
-| How to get | salvage only (not from tech-mining), no blueprint |
+| Drop rarity | 0.2 |
+| How to get | salvage and tech-mining, no blueprint |
 | Spawns | `sw_clustermine_fast`, `sw_clustermine_slow` |
 
 *- We are but dust, and to it we shall return -The book of Ludd, Absolution 9:4*
@@ -1199,7 +1192,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#xc-t61-cluster
 
 ### Lightning Storm Generator
 
-`sw_lightning_storm` · Large Energy (fits Hybrid slots) · 45 OP · role: Area Control
+`sw_lightning_storm` · Large Energy (fits Hybrid slots) · 30 OP · role: Area Control
 
 A modified version of a lightning device originally designed by Xatrix energy labs for terraforming gas planets by starting a chain reaction in their atmosphere, it now does the same thing but between ships dealing tremendous damage to them in the process. has limited ammo.
 
@@ -1222,18 +1215,16 @@ A modified version of a lightning device originally designed by Xatrix energy la
 | Turn rate | 4 |
 | AI hints | FIRE_WHEN_INEFFICIENT |
 | Base value | 430,000 credits |
-| Drop rarity | 0.25 |
-| How to get | salvage only (not from tech-mining), no blueprint |
+| Drop rarity | 0.2 |
+| How to get | salvage and tech-mining, no blueprint |
 
 *- After 2 years of hard work we finally managed to start an ionizing chain reaction in heavy atmosphere, this will revolutionize terraforming, sadly our superiors decided to shut down the project for an uknown reason -Leaked audio recording from Xatrix energy Labs.*
 
 Design ideas for this weapon: [suggestions](design-suggestions.md#lightning-storm-generator).
 
-## Syndicate Refit
-
 ### Positron Lens
 
-`sw_positronlens` · Large Energy (fits Hybrid slots) · 38 OP · role: Ionizer
+`sw_positronlens` · Large Energy (fits Hybrid slots) · 26 OP · role: Ionizer
 
 The Positron lens is a modified version of the Photon driver created by the Syndicate, it sacrifices some of its support capabilities in exchange of improved damage output, the impact Ionizes the target causing it to take increased damage from most sources.
 
@@ -1257,7 +1248,7 @@ The Positron lens is a modified version of the Photon driver created by the Synd
 | AI hints | DO_NOT_CONSERVE,STRIKE |
 | Base value | 395,000 credits |
 | Drop rarity | 0.2 |
-| How to get | salvage only (not from tech-mining), no blueprint |
+| How to get | salvage and tech-mining, no blueprint |
 
 *- QnkgaW52ZXJ0aW5nIGVuZXJneSBhbmQgaW5zdWxhdGluZyBBbnRpLW1hdHRlciB3ZSBjYW4gYWNoaWV2ZSByZXZlcnNlZCBlZmZlY3Qgd2l0aCBtb3JlIHBvdGVudCByZXN1bHRzIQ== -Encrypted Syndicate entry.*
 
@@ -1265,7 +1256,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#positron-lens)
 
 ### Z950 Flash
 
-`sw_flash` · Large Energy (fits Hybrid slots) · 40 OP · role: Long Range
+`sw_flash` · Large Energy (fits Hybrid slots) · 27 OP · role: Long Range
 
 This powerful anti-matter Accelerator launches a piercing Tachyon-charge that ravages everything in its path, the charge is highly effective against all types of defense and it's damage grows greater the further it travels.
 
@@ -1288,7 +1279,7 @@ This powerful anti-matter Accelerator launches a piercing Tachyon-charge that ra
 | AI hints | DO_NOT_CONSERVE,STRIKE,FIRE_WHEN_INEFFICIENT |
 | Base value | 500,000 credits |
 | Drop rarity | 0.2 |
-| How to get | salvage only (not from tech-mining), no blueprint |
+| How to get | salvage and tech-mining, no blueprint |
 | Carried by bounty | Epsilon Fleet (`sw_bounty5`) |
 
 *- QWx0aG91Z2ggYSBmcmllbmRseSBzaGlwIGJsb2NraW5nIHRoZSB3YXkgbWlnaHQgZGlzc3VhZGUgeW91IGZyb20gZmlyaW5nIHRoZSB3ZWFwb24sIGhhdmUgZmFpdGggdGhhdCB0aGUgZW5lbXkgYXQgdGhlIGVuZCBvZiB0aGUgc3BlY3RydW0gaXMgZ29pbmcgdG8gdGFrZSBtb3JlIGRhbWFnZS4= -Encrypted Syndicate entry*
@@ -1297,7 +1288,7 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#z950-flash).
 
 ### Annihilator Hyperlance
 
-`sw_annihilator` · Large Energy · 40 OP · role: EM Suppression
+`sw_annihilator` · Large Energy · 27 OP · role: EM Suppression
 
 By reverse engineering the Tachyon and Devastator Lance the Syndicate have combined their design with large capacitors creating a more volatile version of both, the Annihilator focuses on area supression dealing less single target damage but crippling the systems of nearby ships, once fully charged the beam explode disabling everything within it's range.
 
@@ -1320,7 +1311,7 @@ By reverse engineering the Tachyon and Devastator Lance the Syndicate have combi
 | AI hints | DO_NOT_CONSERVE |
 | Base value | 420,000 credits |
 | Drop rarity | 0.2 |
-| How to get | salvage only (not from tech-mining), no blueprint |
+| How to get | salvage and tech-mining, no blueprint |
 | Carried by bounty | Epsilon Fleet (`sw_bounty5`) |
 
 *- V2UgbWFuYWdlZCB0byByZWRpcmVjdCB0aGUgYmFja2xhc2ggZ2VuZXJhdGVkIGJ5IHRoaXMgd2VhcG9uIGludG8gb3VyIHRhcmdldCBkaXNhYmxpbmcgaXQgYW5kIG5lYXJieSBzaGlwcyBmb3IgZmV3IHNlY29uZHMsIG1haW50YWluaW5nIGRpc3RhbmNlIGlzIGFkdmlzZWQu -Encrypted Syndicate entry*
