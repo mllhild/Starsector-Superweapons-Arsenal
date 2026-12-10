@@ -19,7 +19,7 @@ Photon Lens,sw_photonlense,3,0.5,200000,1150,,3200,1000,100,5,38,,,,KINETIC,4200
 -Hits against Armor and hull cause them to take %s more kinetic damage.
 Debuff lasts for %s, doesn't stack.",Destabilizes | 30% | 100% | 10 seconds,,,,
 Autophagic Mass Driver,sw_autophagic,3,0.5,185000,900,,300,,20,8,18,30,,,KINETIC,240,,0,0.5,,,0,3,0.5,3,,1100,,,,,"no_bp_drop,no_sell,sw_techmining,no_dealer",,Ultra Rare,,Sustained Kinetic,Fast,,,Good,"Carries no spare ammunition. When the magazine is empty it reloads instantly by tearing %s hull off the firing ship. The cost is the same on every hull size, so it suits larger ships.
-Will not reload if that would leave the ship below %s hull.",500 | 20%,,,,
+%s: keep firing and it will eat the ship.",500 | No safety cutoff,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 Exceptional (Tier 3),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 Light Spear Accelerator,sw_lightspear,3,0.4,235000,1100,,3000,,125,5,40,,,,ENERGY,6000,,1.5,8.5,,,0,0,0,0,,2000,,,,"STRIKE, USE_VS_FRIGATES,DO_NOT_CONSERVE,FIRE_WHEN_INEFFICIENT","energy18, LR, no_bp_drop,sw_lightspear,no_sell,sw_techmining,no_dealer,omega",,Exceptional,,Long Range,Very Fast,,,Perfect,"Projectile splits into %s shards each traveling outward in a straight line, Shards %s all targets and deal %s of damage every %s units across.",5 | Pierces | 50% | 150,Modifiers to weapon range and damage applies to secondary projectiles accordingly.,,,

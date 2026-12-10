@@ -182,7 +182,7 @@ The plan is to bring back the 2.5b sprites. Those sprites are good static art; m
 
 ### Autophagic Mass Driver
 
-**Where it stands:** New in 3.1, from the [Threat and Dweller drafts](../ideas/threat-and-dweller-superweapons.md#t6-autophagic-mass-driver). 300 kinetic twice a second at 900 range, 18 OP. It carries a 30-round magazine and no reserve: an empty magazine refills at once by taking a flat 500 hull from the firing ship, and it won't reload below 20% hull. A flat cost means it hurts a destroyer far more than a capital, so it belongs on big hulls.
+**Where it stands:** New in 3.1, from the [Threat and Dweller drafts](../ideas/threat-and-dweller-superweapons.md#t6-autophagic-mass-driver). 300 kinetic twice a second at 900 range, 18 OP. It carries a 30-round magazine and no reserve: an empty magazine refills at once by taking a flat 500 hull from the firing ship. There is no safety cutoff: a player who keeps firing can destroy their own ship. A flat cost means it hurts a destroyer far more than a capital, so it belongs on big hulls.
 
 **Things to watch in testing**
 - Whether 500 hull per magazine is felt on a cruiser, and whether it is a non-issue on a capital with hull repair.
