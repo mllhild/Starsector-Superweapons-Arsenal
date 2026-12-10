@@ -1,0 +1,29 @@
+{
+	"id":"sw_deepbore",
+	"specClass":"projectile",
+	"type":"BALLISTIC",
+	"size":"LARGE",
+	"projectileSpecId":"deepbore_slug",
+
+	# Placeholder sprites (vanilla Hellbore).
+	"turretSprite":"graphics/weapons/hellbore_cannon_turret_base.png",
+	"hardpointSprite":"graphics/weapons/hellbore_cannon_hardpoint_base.png",
+
+	"turretOffsets":[35,0],
+	"turretAngleOffsets":[0],
+	"hardpointOffsets":[50,0],
+	"hardpointAngleOffsets":[0],
+
+	"renderHints":[RENDER_BARREL_BELOW],
+	"glowColor":[255,170,90,255],
+	"barrelMode":"ALTERNATING",
+	"animationType":"MUZZLE_FLASH",
+	"muzzleFlashSpec":{"length":40.0,
+					   "spread":10.0,
+					   "particleSizeMin":10.0,
+					   "particleSizeRange":15.0,
+					   "particleDuration":0.15,
+					   "particleCount":12,
+					   "particleColor":[255,170,90,255]},
+	"fireSoundTwo":"hellbore_fire"
+}

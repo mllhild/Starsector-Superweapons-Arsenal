@@ -1,0 +1,30 @@
+{
+	"id":"sw_transitram",
+	"specClass":"projectile",
+	"type":"ENERGY",
+	"size":"MEDIUM",
+	"projectileSpecId":"transitram_trigger",
+
+	# Placeholder sprites (vanilla Phase Lance). The weapon is only a trigger: the projectile is removed at once.
+	"turretSprite":"graphics/weapons/phase_beam_turret.png",
+	"turretGlowSprite":"graphics/weapons/phase_beam_turret_glow.png",
+	"hardpointSprite":"graphics/weapons/phase_beam_hardpoint.png",
+	"hardpointGlowSprite":"graphics/weapons/phase_beam_hardpoint_glow.png",
+
+	"onFireEffect":"data.scripts.weapons.TransitRamOnFire",
+	"turretOffsets":[15,0],
+	"turretAngleOffsets":[0],
+	"hardpointOffsets":[23,0],
+	"hardpointAngleOffsets":[0],
+
+	"glowColor":[120,170,255,255],
+	"barrelMode":"ALTERNATING",
+	"animationType":"GLOW_AND_FLASH",
+	"muzzleFlashSpec":{"length":40.0,
+					   "spread":10.0,
+					   "particleSizeMin":10.0,
+					   "particleSizeRange":15.0,
+					   "particleDuration":0.15,
+					   "particleCount":12,
+					   "particleColor":[120,170,255,255]}
+}

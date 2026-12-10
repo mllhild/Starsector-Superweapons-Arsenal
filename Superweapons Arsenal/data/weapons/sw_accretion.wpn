@@ -1,0 +1,31 @@
+{
+	"id":"sw_accretion",
+	"specClass":"projectile",
+	"type":"BALLISTIC",
+	"size":"LARGE",
+	"projectileSpecId":"accretion_slug",
+
+	# Placeholder sprites (vanilla Gauss Cannon).
+	"turretSprite":"graphics/weapons/gauss_cannon_turret_base.png",
+	"turretGlowSprite":"graphics/weapons/gauss_cannon_turret_glow.png",
+	"hardpointSprite":"graphics/weapons/gauss_cannon_hardpoint_base.png",
+	"hardpointGlowSprite":"graphics/weapons/gauss_cannon_hardpoint_glow.png",
+
+	"everyFrameEffect":"data.scripts.weapons.AccretionEveryFrame",
+	"turretOffsets":[25,0],
+	"turretAngleOffsets":[0],
+	"hardpointOffsets":[35,0],
+	"hardpointAngleOffsets":[0],
+
+	"glowColor":[255,170,90,255],
+	"barrelMode":"ALTERNATING",
+	"animationType":"GLOW_AND_FLASH",
+	"muzzleFlashSpec":{"length":40.0,
+					   "spread":10.0,
+					   "particleSizeMin":10.0,
+					   "particleSizeRange":15.0,
+					   "particleDuration":0.15,
+					   "particleCount":12,
+					   "particleColor":[255,170,90,255]},
+	"fireSoundTwo":"gauss_cannon_fire"
+}

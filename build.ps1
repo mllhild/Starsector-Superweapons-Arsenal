@@ -25,7 +25,8 @@ New-Item -ItemType Directory -Force $Out | Out-Null
 $sources = Join-Path $Root "build\sources.txt"
 Get-ChildItem (Join-Path $Root "src") -Recurse -Filter *.java | ForEach-Object { '"' + ($_.FullName -replace '\\','/') + '"' } | Set-Content $sources
 
-& javac --release $JavaRelease -encoding UTF-8 -cp $cp -d $Out "@$sources"
+# -sourcepath keeps javac from compiling the .java files some library jars ship (GraphicsLib, LazyLib).
+& javac --release $JavaRelease -encoding UTF-8 -sourcepath (Join-Path $Root "src") -cp $cp -d $Out "@$sources"
 if ($LASTEXITCODE -ne 0) { throw "javac failed" }
 New-Item -ItemType Directory -Force (Join-Path $Mod "jars") | Out-Null
 & jar cf (Join-Path $Mod "jars\Superweapons.jar") -C $Out .

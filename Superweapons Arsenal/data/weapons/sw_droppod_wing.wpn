@@ -1,0 +1,33 @@
+{
+	"id":"sw_droppod_wing",
+	"specClass":"projectile",
+	"type":"MISSILE",
+	"size":"MEDIUM",
+	"projectileSpecId":"droppod_capsule",
+
+	# Placeholder sprites (vanilla Typhoon launcher).
+	"turretSprite":"graphics/weapons/typhoon_reaper_launcher_turret_base.png",
+	"hardpointSprite":"graphics/weapons/typhoon_reaper_launcher_hardpoint_base.png",
+
+	"onFireEffect":"data.scripts.weapons.DropPodOnFire",
+	"turretOffsets":[20,0],
+	"turretAngleOffsets":[0],
+	"hardpointOffsets":[20,0],
+	"hardpointAngleOffsets":[0],
+
+	"barrelMode":"ALTERNATING",
+	"animationType":"SMOKE",
+	"renderHints":[RENDER_LOADED_MISSILES],
+	"interruptibleBurst":false,
+	"smokeSpec":{"particleSizeMin":15.0,
+				 "particleSizeRange":15.0,
+				 "cloudParticleCount":4,
+				 "cloudDuration":1.0,
+				 "cloudRadius":10.0,
+				 "blowbackParticleCount":4,
+				 "blowbackDuration":2.0,
+				 "blowbackLength":30.0,
+				 "blowbackSpread":10.0,
+				 "particleColor":[140,140,140,150]},
+	"fireSoundTwo":"hurricane_mirv_fire"
+}

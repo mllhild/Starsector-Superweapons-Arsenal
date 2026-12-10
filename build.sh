@@ -31,7 +31,8 @@ done
 
 rm -rf "$OUT" && mkdir -p "$OUT"
 find "$ROOT/src" -name '*.java' > "$ROOT/build/sources.txt"
-javac --release "$JAVA_RELEASE" -encoding UTF-8 -cp "$CP" -d "$OUT" @"$ROOT/build/sources.txt"
+# -sourcepath keeps javac from compiling the .java files some library jars ship (GraphicsLib, LazyLib).
+javac --release "$JAVA_RELEASE" -encoding UTF-8 -sourcepath "$ROOT/src" -cp "$CP" -d "$OUT" @"$ROOT/build/sources.txt"
 mkdir -p "$MOD/jars"
 jar cf "$MOD/jars/Superweapons.jar" -C "$OUT" .
 echo "Built $MOD/jars/Superweapons.jar"
