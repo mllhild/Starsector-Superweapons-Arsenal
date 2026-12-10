@@ -2,6 +2,8 @@
 	"id":"droppod_frigate_capsule",
 	"specClass":"missile",
 	"missileType":"MISSILE",
+	# Runs when the weapon fires this projectile (onFireEffect only works in the .proj, not the .wpn).
+	"onFireEffect":"data.scripts.weapons.DropPodOnFire",
 	# Carries a frigate; SW_DropPodPlugin unpacks it. Placeholder sprite (vanilla Hurricane MIRV, scaled up).
 	"sprite":"graphics/missiles/missile_MIRV.png",
 	"size":[20,46],

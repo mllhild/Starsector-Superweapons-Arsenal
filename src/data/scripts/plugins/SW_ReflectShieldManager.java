@@ -19,14 +19,22 @@ import java.util.Objects;
 public class SW_ReflectShieldManager extends BaseEveryFrameCombatPlugin {
 	
 	private List <CombatEntityAPI> ReflectedProjectiles = new ArrayList();
+	private float cleanup = 0f;
 	
     @Override
     public void advance(float amount, List events) {
 		CombatEngineAPI engine = Global.getCombatEngine();
 		if (engine.isPaused()) {return;}
+
+		//Forget projectiles that are gone, so the list doesn't grow for the whole battle.
+		cleanup += amount;
+		if (cleanup > 1f){
+			cleanup = 0f;
+			ReflectedProjectiles.removeIf(p -> !engine.isEntityInPlay(p));
+		}
 		
 		for (ShipAPI Ship : Global.getCombatEngine().getShips()){
-			if (Ship.getVariant().hasHullMod("sw_reflective_shield")){
+			if (Ship.getShield() != null && Ship.getVariant().hasHullMod("sw_reflective_shield")){
 				float Radius = Ship.getShield().getRadius();
 				
 				for (DamagingProjectileAPI Projectile : CombatUtils.getProjectilesWithinRange(Ship.getLocation(), Radius * 1.1f)){
@@ -35,7 +43,7 @@ public class SW_ReflectShieldManager extends BaseEveryFrameCombatPlugin {
 																									///////////////////////////////////
 					if (Projectile != null && Projectile.getLocation() != null){					// null						     //
 						if (!ReflectedProjectiles.contains(Projectile) &&							// reflected before			     //
-						Projectile.getSource() != Ship &&											// fired by the reflecting ship  //
+						Projectile.getSource() != null && Projectile.getSource() != Ship &&											// fired by the reflecting ship  //
 						!(Projectile instanceof MissileAPI) &&										// A missile					 //
 						Ship.getShield().isWithinArc(Projectile.getLocation()) &&					// Not within the shield arc     //
 						Projectile.getWeapon() != null &&											// Has no valid base weapon      //

@@ -65,6 +65,6 @@ public class NovaXOnHitEffect implements OnHitEffectPlugin {
 		
 		engine.spawnExplosion(point, ZERO, COLOR1, 400f, 1f);
 		engine.spawnExplosion(point, ZERO, COLOR2, 130f, 0.4f);
-		Global.getSoundPlayer().playSound("Photon_Explode", 1f, 0.75f, point, ZERO);
+		Global.getSoundPlayer().playSound("NovaX_Explode", 1f, 1f, point, ZERO);
     }
 }

@@ -1,6 +1,8 @@
 {
 	"id":"phasemine_pod",
 	"specClass":"missile",
+	# Runs when the weapon fires this projectile (onFireEffect only works in the .proj, not the .wpn).
+	"onFireEffect":"data.scripts.weapons.PhaseMinesOnFire",
 	"missileType":"MISSILE",
 	# Seeds the phase minefield (SW_PhaseMinefieldPlugin). Placeholder sprite (vanilla Hurricane MIRV).
 	"sprite":"graphics/missiles/missile_MIRV.png",

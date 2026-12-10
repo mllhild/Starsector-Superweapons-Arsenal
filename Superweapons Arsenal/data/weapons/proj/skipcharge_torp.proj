@@ -1,6 +1,8 @@
 {
 	"id":"skipcharge_torp",
 	"specClass":"missile",
+	# Runs when the weapon fires this projectile (onFireEffect only works in the .proj, not the .wpn).
+	"onFireEffect":"data.scripts.weapons.SkipchargeOnFire",
 	"missileType":"MISSILE",
 	# Phase skipping is SW_SkipchargePlugin. Placeholder sprite (vanilla Atropos).
 	"sprite":"graphics/missiles/torpedo_guided2.png",

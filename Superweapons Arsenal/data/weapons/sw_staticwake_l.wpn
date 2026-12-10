@@ -10,7 +10,6 @@
 	"turretSprite":"graphics/weapons/squall_turret_base.png",
 	"hardpointSprite":"graphics/weapons/squall_hardpoint_base.png",
 
-	"onFireEffect":"data.scripts.weapons.StaticWakeOnFire",
 	"turretOffsets":[14,8, 14,4, 14,0, 14,-4, 14,-8],
 	"turretAngleOffsets":[0,0,0,0,0],
 	"hardpointOffsets":[26,9, 26,5, 26,1, 26,-3, 26,-7],

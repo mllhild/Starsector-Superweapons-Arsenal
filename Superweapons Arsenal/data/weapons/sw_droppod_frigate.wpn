@@ -9,7 +9,6 @@
 	"turretSprite":"graphics/weapons/hurricane_mirv_launcher_turret_base.png",
 	"hardpointSprite":"graphics/weapons/hurricane_mirv_launcher_hardpoint_base.png",
 
-	"onFireEffect":"data.scripts.weapons.DropPodOnFire",
 	"turretOffsets":[17,0],
 	"turretAngleOffsets":[0],
 	"hardpointOffsets":[23,0],

@@ -146,8 +146,13 @@
 			{"file": "sounds/effects/flash_fire.ogg", "pitch": 1, "volume": 0.9}
 		],
 		
+		# NovaX fires up to 30 missiles a volley, so its sounds are kept much quieter than the others.
 		"NovaX_Fire":[
-			{"file": "sounds/effects/novax_fire.ogg", "pitch": 1, "volume": 1}
+			{"file": "sounds/effects/novax_fire.ogg", "pitch": 1, "volume": 0.3}
+		],
+
+		"NovaX_Explode":[
+			{"file": "sounds/effects/photon_explode.ogg", "pitch": 1.3, "volume": 0.25}
 		],
 		
 		"Annihilator_Charge":[
