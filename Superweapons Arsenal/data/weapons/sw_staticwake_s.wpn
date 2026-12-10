@@ -9,7 +9,6 @@
 	"turretSprite":"graphics/weapons/missile_rack_open_m_3x_turret_base.png",
 	"hardpointSprite":"graphics/weapons/missile_rack_open_m_3x_hardpoint_base.png",
 
-	"onFireEffect":"data.scripts.weapons.StaticWakeOnFire",
 	"turretOffsets":[8,-6, 8,6, 8,0],
 	"turretAngleOffsets":[0,0,0],
 	"hardpointOffsets":[15,-6, 15,6, 15,0],

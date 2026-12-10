@@ -2,6 +2,8 @@
 	"id":"mire_missile",
 	"specClass":"missile",
 	"missileType":"MISSILE",
+	# Runs when the weapon fires this projectile (onFireEffect only works in the .proj, not the .wpn).
+	"onFireEffect":"data.scripts.weapons.MireOnFire",
 	# Bursts into the Mire field (SW_MireField). Placeholder sprite (vanilla Sabot).
 	"sprite":"graphics/missiles/missile_sabot.png",
 	"size":[10,24],

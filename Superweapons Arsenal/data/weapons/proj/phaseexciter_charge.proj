@@ -1,6 +1,8 @@
 {
 	"id":"phaseexciter_charge",
 	"specClass":"projectile",
+	# Runs when the weapon fires this projectile (onFireEffect only works in the .proj, not the .wpn).
+	"onFireEffect":"data.scripts.weapons.PhaseExciterOnFire",
 	# Bursts into the excitation field (SW_PhaseExciterField).
 	"spawnType":"BALLISTIC_AS_BEAM",
 	"collisionClass":"RAY",

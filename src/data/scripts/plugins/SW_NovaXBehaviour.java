@@ -33,7 +33,7 @@ public class SW_NovaXBehaviour extends BaseEveryFrameCombatPlugin {
 		if (engine.isPaused()) {return;}
 		
 		for (MissileAPI Missile : engine.getMissiles()){
-			if (Missile.getWeapon() != null)
+			if (Missile.getWeapon() != null && Missile.getSource() != null && Missile.getWeapon().getSpec() != null)
 			if (Missile.getWeapon().getSpec().hasTag("sw_novax")){
 				
 				Vector2f point = Missile.getLocation();
@@ -45,7 +45,7 @@ public class SW_NovaXBehaviour extends BaseEveryFrameCombatPlugin {
 					
 					//Search for nearby (hostile) Missiles
 					for (MissileAPI Target : CombatUtils.getMissilesWithinRange(point, SEARCH_RANGE))
-						if (Target.getSource().getOriginalOwner() != Missile.getSource().getOriginalOwner() && !Target.getSource().isAlly() && Target.getHitpoints() > 0f)
+						if (Target.getOwner() != Missile.getOwner() && Target.getOwner() != 100 && Target.getHitpoints() > 0f)
 							Empty = false;
 					
 					//Search for nearby (hostile) Fighters
@@ -65,7 +65,7 @@ public class SW_NovaXBehaviour extends BaseEveryFrameCombatPlugin {
 							if (Target.getWeapon() != null){
 							if (!Target.getWeapon().getSpec().hasTag("sw_novax"))
 								engine.applyDamage(Target , point, Damage, DamageType.FRAGMENTATION, 0f, false, false, Missile.getSource(), true);
-							else if (Target.getWeapon().getSpec().hasTag("sw_novax") && !Target.getSource().isAlly() && Target.getSource().getOriginalOwner() != Missile.getSource().getOriginalOwner())
+							else if (Target.getOwner() != Missile.getOwner())
 								engine.applyDamage(Target , point, Damage, DamageType.FRAGMENTATION, 0f, false, false, Missile.getSource(), true);
 							}
 							else{
@@ -112,7 +112,7 @@ public class SW_NovaXBehaviour extends BaseEveryFrameCombatPlugin {
 						//Visuals
 						engine.spawnExplosion(point, ZERO, COLOR1, 400f, 1f);
 						engine.spawnExplosion(point, ZERO, COLOR2, 130f, 0.4f);
-						Global.getSoundPlayer().playSound("Photon_Explode", 1f, 0.75f, point, ZERO);
+						Global.getSoundPlayer().playSound("NovaX_Explode", 1f, 1f, point, ZERO);
 					}
 				}
 			}

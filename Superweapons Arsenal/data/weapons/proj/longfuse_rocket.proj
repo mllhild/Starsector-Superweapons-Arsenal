@@ -2,6 +2,8 @@
 	"id":"longfuse_rocket",
 	"specClass":"missile",
 	"missileType":"ROCKET",
+	# Runs when the weapon fires this projectile (onFireEffect only works in the .proj, not the .wpn).
+	"onFireEffect":"data.scripts.weapons.LongFuseOnFire",
 	# No guidance. Contact damage is 1: an early hit is a dud. The blast is SW_LongFusePlugin. Placeholder sprite (vanilla Reaper).
 	"sprite":"graphics/missiles/missile_torpedo_compact.png",
 	"size":[16,26],

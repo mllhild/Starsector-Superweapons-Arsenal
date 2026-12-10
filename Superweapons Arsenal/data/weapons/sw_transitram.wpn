@@ -11,7 +11,6 @@
 	"hardpointSprite":"graphics/weapons/phase_beam_hardpoint.png",
 	"hardpointGlowSprite":"graphics/weapons/phase_beam_hardpoint_glow.png",
 
-	"onFireEffect":"data.scripts.weapons.TransitRamOnFire",
 	"turretOffsets":[15,0],
 	"turretAngleOffsets":[0],
 	"hardpointOffsets":[23,0],

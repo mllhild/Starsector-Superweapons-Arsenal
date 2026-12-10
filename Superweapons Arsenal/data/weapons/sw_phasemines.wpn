@@ -9,7 +9,6 @@
 	"turretSprite":"graphics/weapons/phase_charge_launcher_turret_base.png",
 	"hardpointSprite":"graphics/weapons/phase_charge_launcher_hardpoint_base.png",
 
-	"onFireEffect":"data.scripts.weapons.PhaseMinesOnFire",
 	"turretOffsets":[10,0],
 	"turretAngleOffsets":[0],
 	"hardpointOffsets":[15,0],

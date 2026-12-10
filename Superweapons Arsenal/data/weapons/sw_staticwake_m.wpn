@@ -9,7 +9,6 @@
 	"turretSprite":"graphics/weapons/launcher_m4_2x_turret_base.png",
 	"hardpointSprite":"graphics/weapons/launcher_m4_2x_hardpoint_base.png",
 
-	"onFireEffect":"data.scripts.weapons.StaticWakeOnFire",
 	"turretOffsets":[5,-8, 5,8],
 	"turretAngleOffsets":[0,0],
 	"hardpointOffsets":[8,-8, 8,8],

@@ -9,16 +9,13 @@ import data.scripts.plugins.SW_DropPodPlugin;
 import data.scripts.plugins.SW_Util;
 
 /**
- * Drop pod launchers. The medium launcher carries a fighter wing, the large one a whole
- * frigate. Which one comes out is rolled from a fixed list of common vanilla designs.
+ * Drop pod launchers. The medium launcher always carries a Talon wing, the large one a
+ * whole frigate rolled from a fixed list of common vanilla designs.
  */
 public class DropPodOnFire implements OnFireEffectPlugin {
 
-    /** Fighter wings for the Squadron Drop Pod. */
-    public static final String[] WINGS = {
-            "talon_wing", "broadsword_wing", "warthog_wing", "thunder_wing", "xyphos_wing",
-            "dagger_wing", "piranha_wing", "gladius_wing", "claw_wing", "wasp_wing",
-    };
+    /** Fighter wing for the Squadron Drop Pod: always Talons. */
+    public static final String[] WINGS = { "talon_wing" };
     /** Frigate variants for the Frigate Drop Capsule. */
     public static final String[] FRIGATES = {
             "lasher_Assault", "wolf_Assault", "hound_Standard", "centurion_Assault", "cerberus_Standard",

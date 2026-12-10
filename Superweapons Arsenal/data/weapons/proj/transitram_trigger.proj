@@ -1,6 +1,8 @@
 {
 	"id":"transitram_trigger",
 	"specClass":"projectile",
+	# Runs when the weapon fires this projectile (onFireEffect only works in the .proj, not the .wpn).
+	"onFireEffect":"data.scripts.weapons.TransitRamOnFire",
 	# Invisible trigger; TransitRamOnFire removes it the moment it is fired.
 	"spawnType":"BALLISTIC_AS_BEAM",
 	"collisionClass":"RAY",

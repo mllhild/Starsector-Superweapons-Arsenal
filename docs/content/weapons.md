@@ -47,9 +47,9 @@ Ideas for rebalancing each weapon and making it more fun and better looking in c
 | [Electromagnetic Railgun](#electromagnetic-railgun) | Syndicate Refit | Large Ballistic | 20 | 1,150 | 3,000 Energy per shot |  | 4,000 per shot | 0.4 |
 | [Hyperpulse Repeater](#hyperpulse-repeater) | Syndicate Refit | Large Energy | 20 | 800 | 200 Energy per shot |  | 180 per shot | 0.4 |
 | [NovaX Defense System](#novax-defense-system) | Syndicate Refit | Large Ballistic (fits Composite slots) | 20 | 1,500 | 1,250 Fragmentation per shot |  | 300 per shot | 0.4 |
-| [Neoferric Octocoil](#neoferric-octocoil) | Syndicate Refit | Large Ballistic | 16 | 1,000 | 250 High Explosive per shot, 16-shot burst |  | 250 per shot | 0.4 |
+| [Neoferric Octocoil](#neoferric-octocoil) | Syndicate Refit | Large Ballistic | 16 | 1,000 | 250 High Explosive per shot, 8-shot burst |  | 250 per shot | 0.4 |
 | [Tenebrous Expulsor](#tenebrous-expulsor) | Syndicate Refit | Large Missile | 11 | 1,500 | 200 Energy per shot |  | none | 0.4 |
-| [Invictus Breaker Torpedo](#invictus-breaker-torpedo) | Syndicate Refit | Large Missile | 15 | 2,000 | 1 Fragmentation per shot |  | none | 0.4 |
+| [Invictus Breaker Torpedo](#invictus-breaker-torpedo) | Syndicate Refit | Medium Missile | 10 | 1,200 | 4,000 High Explosive per shot |  | none | 0.4 |
 | [Deep Bore Cannon](#deep-bore-cannon) | Syndicate Refit | Large Ballistic | 15 | 1,100 | 300 High Explosive per shot |  | 1,200 per shot | 0.4 |
 | [Transit Ram Drive](#transit-ram-drive) | Syndicate Refit | Medium Energy | 10 | 600 | 0 High Explosive per shot |  | 1,500 per shot | 0.4 |
 | [Frigate Drop Capsule](#frigate-drop-capsule) | Syndicate Refit | Large Missile | 15 | 1,500 | 50 Kinetic per shot |  | none | 0.4 |
@@ -408,11 +408,11 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#static-wake-ro
 
 `sw_droppod_wing` · Medium Missile · 8 OP · role: Instant Squadron
 
-A heavy capsule packed with a folded fighter wing, its pilots, and roughly enough fuel and ammunition for one short fight. The pod flies to wherever it is pointed and unfolds its cargo there, which lets a ship with no hangar deck field a squadron for a little while. The wing that comes out is whatever the loading crew had on hand. The pods are not built to be recovered and neither, by design, are the fighters: when the fuel runs low the crews scuttle and leave by lifepod.
+A heavy capsule packed with a folded fighter wing, its pilots, and roughly enough fuel and ammunition for one short fight. The pod flies to wherever it is pointed and unfolds its cargo there, which lets a ship with no hangar deck field a squadron for a little while. The wing inside is always a flight of Talons, cheap enough that nobody minds losing them. The pods are not built to be recovered and neither, by design, are the fighters: when the fuel runs low the crews scuttle and leave by lifepod.
 
 **In-game effect text:**
 
-> Unpacks a fighter wing for your side at the point you aim at, or where the pod hits something. The wing is rolled at random from ten common vanilla designs, from Talons to Daggers.
+> Unpacks a fighter wing for your side at the point you aim at, or where the pod hits something. The wing is always a Talon interceptor wing.
 >
 > The wing lasts **45 seconds**, then its crews scuttle it. If the pod is shot down the wing is lost. One pod regenerates every **45 seconds**.
 
@@ -430,7 +430,7 @@ A heavy capsule packed with a folded fighter wing, its pilots, and roughly enoug
 | Drop rarity | 0.6 |
 | How to get | salvage and tech-mining, no blueprint |
 
-*- Quartermaster, to a captain who asked for Daggers: "You get what's in the pod. The pod gets what's in the warehouse. The warehouse gets what fell off a Hegemony freighter."*
+*- Quartermaster, to a captain who asked for Daggers: "It's a Talon pod. It has always been a Talon pod. Talons fold up small and nobody cries when they don't come back."*
 
 Design ideas for this weapon: [suggestions](design-suggestions.md#squadron-drop-pod).
 
@@ -714,7 +714,7 @@ When Stencor's procurement office was asked whether its quad-mounted mass driver
 
 | Stat | Value |
 |---|---|
-| Damage | 250 High Explosive per shot, 16-shot burst |
+| Damage | 250 High Explosive per shot, 8-shot burst |
 | Range | 1,000 |
 | Flux | 250 per shot |
 | Charge up / cooldown (s) | 0 / 6 |
@@ -761,33 +761,31 @@ Design ideas for this weapon: [suggestions](design-suggestions.md#tenebrous-expu
 
 ### Invictus Breaker Torpedo
 
-`sw_invictusbreaker` · Large Missile · 15 OP · role: Anti-Capital
+`sw_invictusbreaker` · Medium Missile · 10 OP · role: Anti-Capital
 
-Commissioned during the suppression of a mutinous Domain battle group, the Invictus Breaker was designed to do one thing: kill an Invictus. Its warhead is a shaped gravitic collapse charge that reads the plating it strikes and turns that plating's own density against it, so the heavier the armor, the worse the result. Against a shield it finds nothing to read and does nothing at all. When the Invictus class left front-line service the Breaker was retired with it, on the grounds that nothing else in the fleet was big enough to be worth the paperwork. A few crates were never accounted for.
+Commissioned during the suppression of a mutinous Domain battle group, the Invictus Breaker was designed to do one thing: kill an Invictus. Its warhead is a shaped gravitic collapse charge that reads the plating it strikes and turns that plating's own density against it, so the heavier the armor, the worse the result. Against a shield it is only an ordinary torpedo; against plating it leaves a second charge behind that goes off a moment later and guts the hull. When the Invictus class left front-line service the Breaker was retired with it, on the grounds that nothing else in the fleet was big enough to be worth the paperwork. A few crates were never accounted for.
 
 **In-game effect text:**
 
-> Does no damage to shields. On armor it strips up to **60%** of the local armor and deals **5%** of the target's maximum hull as damage. On bare hull it deals **12%** of maximum hull.
+> Hits on armor or hull plant a second charge that goes off after **1 second**, dealing another **2000** High Explosive damage and **50%** of the target's maximum hull.
 >
-> Scaled by hull size: **15%** against frigates, **35%** against destroyers, **70%** against cruisers, full against capitals. Nothing against fighters. Double against an Invictus.
->
-> Every impact on armor or hull leaves a small singularity that drags fighters and missiles in for **2 seconds**.
+> Only one torpedo, which does not reload.
 
 | Stat | Value |
 |---|---|
-| Damage | 1 Fragmentation per shot |
-| Range | 2,000 |
+| Damage | 4,000 High Explosive per shot |
+| Range | 1,200 |
 | Flux | none |
 | Charge up / cooldown (s) | 0 / 5 |
-| Ammo | 4 |
-| Projectile speed | 600 |
-| Turn rate | 5 |
-| AI hints | DO_NOT_CONSERVE |
+| Ammo | 1 |
+| Projectile speed | 300 |
+| Turn rate | 10 |
+| AI hints | STRIKE,DO_NOT_CONSERVE |
 | Base value | 220,000 credits |
 | Drop rarity | 0.4 |
 | How to get | salvage only (not from tech-mining), no blueprint |
 
-*- Procurement memo: "Field trials against frigates have been cancelled. The frigates kept dodging, and on the occasions they didn't, they were mildly inconvenienced."*
+*- Procurement memo: "Field trials against frigates have been cancelled. The frigates kept dodging, and on the occasions they didn't, there was nothing left to evaluate."*
 
 Design ideas for this weapon: [suggestions](design-suggestions.md#invictus-breaker-torpedo).
 
@@ -1348,11 +1346,11 @@ These come from reading `src/` and the data files for version 3.0. They are not 
 - **Autophagic Mass Driver** (new in 3.1): has no ammo regeneration. When the magazine is empty, `AutophagicEveryFrame` refills it and removes a flat 500 hull from the ship. There is no cutoff: if the ship has 500 hull or less left, the reload destroys it. Hull lost this way stays after the battle.
 - **Tenebrous Expulsor** (new in 3.1): each canister is followed by `SW_TenebrousCloudPlugin`. It bursts at the player's cursor, at the AI's target, or on hit, when shot down or when its fuel runs out. The cloud (radius 700, 15 s) applies -30% ballistic and energy weapon range and -50% sight radius to every ship and fighter inside, allies included, and deals 25 energy as soft flux every 0.5 s to ships and missiles inside. Overlapping clouds don't stack.
 - **Idea-note weapons** (new in 3.1, from `docs/ideas/*.txt`; full drafts in [idea-notes-superweapons.md](../ideas/idea-notes-superweapons.md)). Shared code: `SW_BurstTracker` follows a shot until it reaches the aim point (player cursor, or the AI's target), hits something, is shot down or runs out of fuel; `SW_AreaField` turns that into a timed field whose effect applies once per ship however many fields overlap.
-  - **Invictus Breaker Torpedo**: `InvictusBreakerOnHit`. Contact damage is 1, so shields take nothing. Armor hit (impact cell above 15% armor): strips 60% x size multiplier of the max cell armor in a 5x5 block (75% on the inner ring, 50% on the outer), then 5% of max hull x size multiplier as HE. Bare hull: 12% of max hull x size multiplier as HE. Size multiplier: fighter 0, frigate 0.15, destroyer 0.35, cruiser 0.7, capital 1, doubled for any hull id containing "invictus". Every armor or hull hit spawns `SW_MiniSingularityPlugin` (radius 400, 2 s, pulls fighters and missiles only, no damage).
+  - **Invictus Breaker Torpedo**: `InvictusBreakerOnHit` + `SW_InvictusBreakerBlast`. A Reaper-style rocket (4,000 HE, Reaper explosion, 1,000 hitpoints, 75% of the Reaper's speed, same range). A hit on armor or hull (not shields) plants a charge at the impact point that rides along with the ship; after 1 s it deals 2,000 HE there, then takes 50% of the ship's maximum hull straight off its hull (through `applyDamage` if that is lethal, so the kill counts).
   - **Static Wake Rocket Pod / Rack / Battery**: `StaticWakeOnFire` + `SW_StaticWakePlugin`. Pulse every 0.2 s, radius 130 / 200 / 300, each target hit at most once per rocket. Missiles: 40 / 60 / 80 frag and `flameOut()`. Fighters: EMP arc for the same frag plus 150 / 250 / 350 EMP, and a forced engine flameout. Ships: 3 s of x0.5 weapon turn rate and x2 recoil (refreshes, doesn't stack). Enemies only.
   - **Deep Bore Cannon**: `DeepBoreOnHit`. Hull or armor hit: 250 HE every 50 units along the flight line while the point is inside the target's bounds, up to 14. Shield hit: 600 HE at the first point of the hull behind the shield along the flight line.
   - **Transit Ram Drive**: `TransitRamOnFire` + `SW_TransitRamPlugin`. 1 s dash at top speed + 500 along the ship's facing, collision off. On contact it marches along the line in 20-unit steps to the first point where the ship fits without overlapping any ship (max 4,000 units) and teleports there. Enemy damage per ship: sqrt(mass) x speed / 10 HE, ignores shields. Self damage 20% of the total, at the bow, ignores shields. Collision comes back once the ship no longer overlaps anything (2 s at most).
-  - **Squadron Drop Pod / Frigate Drop Capsule**: `DropPodOnFire` + `SW_DropPodPlugin`. Spawns with `CombatFleetManagerAPI.spawnShipOrWing` with deployment messages suppressed; the cargo is tagged `sw_drop_pod_temp`, jitters in its last 5 s and is removed with `removeEntity` after 45 s (wing) or 60 s (frigate, 60% CR). Lists of wing and variant ids are in `DropPodOnFire`.
+  - **Squadron Drop Pod / Frigate Drop Capsule**: `DropPodOnFire` + `SW_DropPodPlugin`. Spawns with `CombatFleetManagerAPI.spawnShipOrWing` with deployment messages suppressed; the cargo is tagged `sw_drop_pod_temp`, jitters in its last 5 s and is removed with `removeEntity` after 45 s (wing) or 60 s (frigate, 60% CR). The wing is always `talon_wing`; the frigate variant list is in `DropPodOnFire`.
   - **Accretion Driver**: `AccretionEveryFrame` rescales each slug's damage every frame to listed damage x (0.25 + 1.75 x distance flown / 2,000). Distance is from the spawn point, so it keeps rising past 2,000 with range bonuses.
   - **Long Fuse Siege Rocket**: `LongFuseOnFire` + `SW_LongFusePlugin`. Fuse = distance to aim point, clamped to 500..weapon range. At the fuse distance it spawns a damaging explosion (5,000 HE in 250, 1,500 at 500, `PROJECTILE_FF`, can hit the launcher). Hit early: "Dud". Shot down or out of fuel: nothing.
   - **Fanblade Flak Missile**: `FanbladeOnFire` + `SW_FanbladePlugin`. Proximity fuse 300 units inside the cone. Cone 700 long, ±30°. 150 frag once to each enemy ship (nearest bounds point), enemy missile, and fighter of either side.

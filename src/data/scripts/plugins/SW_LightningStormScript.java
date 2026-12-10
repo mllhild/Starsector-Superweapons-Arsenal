@@ -75,6 +75,12 @@ public class SW_LightningStormScript extends BaseEveryFrameCombatPlugin {
     }
 	
     @Override
+    public void init(CombatEngineAPI engine) {
+        //Storms from a previous battle must not carry over.
+        STORMS.clear();
+    }
+
+    @Override
     public void advance(float amount, List events) {
 		CombatEngineAPI engine = Global.getCombatEngine();
 		if (engine.isPaused()) {return;}

@@ -9,7 +9,6 @@
 	"turretSprite":"graphics/weapons/pilum_lrm_launcher_turret_base.png",
 	"hardpointSprite":"graphics/weapons/pilum_lrm_launcher_hardpoint_base.png",
 
-	"onFireEffect":"data.scripts.weapons.FanbladeOnFire",
 	"turretOffsets":[15,-6, 15,0, 15,6],
 	"turretAngleOffsets":[0,0,0],
 	"hardpointOffsets":[20,-6, 20,0, 20,6],

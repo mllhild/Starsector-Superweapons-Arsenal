@@ -1,4 +1,18 @@
 {
+	# Combat plugins that watch every battle. Classes in a jar are not picked up from
+	# data/scripts/plugins on their own, so each one has to be listed here.
+	"plugins":{
+		"SW_BFGBehaviour":"data.scripts.plugins.SW_BFGBehaviour",
+		"SW_BlackHolePlugin":"data.scripts.plugins.SW_BlackHolePlugin",
+		"SW_ClusterDetonator":"data.scripts.plugins.SW_ClusterDetonator",
+		"SW_LightningStormScript":"data.scripts.plugins.SW_LightningStormScript",
+		"SW_NovaXBehaviour":"data.scripts.plugins.SW_NovaXBehaviour",
+		"SW_PhotonTrackerPlugin":"data.scripts.plugins.SW_PhotonTrackerPlugin",
+		"SW_PiercingProjectileBehaviour":"data.scripts.plugins.SW_PiercingProjectileBehaviour",
+		"SW_PositronTrackerPlugin":"data.scripts.plugins.SW_PositronTrackerPlugin",
+		"SW_ReflectShieldManager":"data.scripts.plugins.SW_ReflectShieldManager",
+	},
+
 	"designTypeColors":{
 		"Secret Service Relic":[118,52,241,255],  #0.2_rarity, tech-mining
 		"Syndicate Refit":[242,140,64,255],       #0.4_rarity, no tech-mining

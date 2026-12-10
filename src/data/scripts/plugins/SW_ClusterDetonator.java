@@ -141,7 +141,7 @@ public class SW_ClusterDetonator extends BaseEveryFrameCombatPlugin {
 	
 		for(MissileAPI Nova : engine.getMissiles()){
 			if (Nova.getWeapon() != null && Nova.getWeapon().getSpec() != null)
-			if (Nova.getHitpoints() > 0f && Nova.getWeapon().getSpec().hasTag("supernova") && Nova.getElapsed() > 1f){
+			if (Nova.getSource() != null && Nova.getHitpoints() > 0f && Nova.getWeapon().getSpec().hasTag("supernova") && Nova.getElapsed() > 1f){
 				
 				Vector2f point2 = Nova.getLocation();
 				boolean Empty = true;

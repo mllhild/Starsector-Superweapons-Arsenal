@@ -1,6 +1,8 @@
 {
 	"id":"staticwake_rocket",
 	"specClass":"missile",
+	# Runs when the weapon fires this projectile (onFireEffect only works in the .proj, not the .wpn).
+	"onFireEffect":"data.scripts.weapons.StaticWakeOnFire",
 	"missileType":"ROCKET",
 	# Unguided. The static wake is SW_StaticWakePlugin. Placeholder sprite (vanilla Squall).
 	"sprite":"graphics/missiles/missile_squall.png",
