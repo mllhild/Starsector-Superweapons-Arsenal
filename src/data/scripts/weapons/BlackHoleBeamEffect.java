@@ -11,7 +11,7 @@ import com.fs.starfarer.api.combat.WeaponAPI;
 import com.fs.starfarer.api.combat.BeamAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import org.lazywizard.lazylib.MathUtils;
-import data.scripts.util.MagicRender;
+import org.magiclib.util.MagicRender;
 import com.fs.starfarer.api.combat.*;
 import com.fs.starfarer.api.Global;
 

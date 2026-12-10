@@ -17,7 +17,9 @@ $Core = Join-Path $StarsectorDir "starsector-core"
 if (-not (Test-Path (Join-Path $Core "starfarer.api.jar"))) { throw "starfarer.api.jar not found in $Core" }
 
 $jars = @(Get-ChildItem (Join-Path $Core "*.jar")) +
-        @(Get-ChildItem (Join-Path $StarsectorDir "mods\*\jars\*.jar") | Where-Object { $_.Name -ne "Superweapons.jar" })
+        @(foreach ($lib in "LazyLib", "MagicLib", "GraphicsLib") { Get-ChildItem (Join-Path $StarsectorDir "mods\$lib\jars\*.jar") })
+# Only the game and the three declared dependencies, so the build cannot pick up
+# a class from some other installed mod that players will not have.
 $cp = ($jars | ForEach-Object { $_.FullName }) -join ";"
 
 if (Test-Path $Out) { Remove-Item $Out -Recurse -Force }

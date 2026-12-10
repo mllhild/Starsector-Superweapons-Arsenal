@@ -3,6 +3,11 @@
 Newest first. Add entries under **Unreleased** in the same pull request as the change; see [docs/releasing.md](docs/releasing.md#keeping-the-changelog) for the rules.
 
 ## Unreleased (3.1, planned)
+- Starsector 0.98.5a: checked against 0.98.5a-RC9 with LazyLib, MagicLib 1.5.6 and GraphicsLib 1.12.1. `gameVersion` is now `0.98.5a-RC9`; the mod loads to the main menu with no errors of its own.
+- Fixed a crash on game load: the Titanium's animated glow needs two frames, but `graphics/ships/sw_titanium_glow_01.png` had been moved out to `docs/art/unused-sprites`. It is back in the mod.
+- Epsilon Fleet bounty: portrait path pointed at a file that does not exist (`sw_epsilon_ai.png`); it now uses `sw_epsilon.png`.
+- Moved four imports off MagicLib's deprecated `data.scripts.util.MagicRender` / `MagicFakeBeam` to `org.magiclib.util`.
+- Build scripts compile against the game plus LazyLib, MagicLib and GraphicsLib only, so a class from some other installed mod cannot sneak into the build. `build.sh` now works from Git Bash on Windows.
 - Bring back the original (2.5b) sprites and expand the weapon roster.
 - Rarity tiers cut from six to three (#12): Rare and Ultra Rare are now **Restricted** (drop rarity 0.6, tech-mining), Exceptional and Mythic are now **Syndicate Refit** (0.4, no tech-mining), Legendary and the old Syndicate Refit are now **Secret Service Relic** (0.2, tech-mining). The old Legendary and Syndicate Refit weapons can now come from tech-mining; the old Exceptional and Mythic ones no longer can.
 - Weapon OP cut to two thirds, rounded up, with a hard cap of 30 OP (#13). The XC-T61 Cluster Torpedo (50 OP) would have come out at 34, so it sits at the 30 cap.
