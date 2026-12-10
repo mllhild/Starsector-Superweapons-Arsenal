@@ -39,7 +39,7 @@ FACTION_NAMES = {
     "high_priority_targets": "High Priority Targets",
 }
 
-TIER_ORDER = ["Rare", "Ultra Rare", "Exceptional", "Mythic", "Legendary", "Syndicate Refit"]
+TIER_ORDER = ["Restricted", "Syndicate Refit", "Secret Service Relic"]
 
 
 # ---------------------------------------------------------------- readers

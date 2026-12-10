@@ -21,7 +21,7 @@ A [Starsector](https://fractalsoftworks.com/) mod that adds a set of rare, power
 
 ## What's in the mod
 
-More than 20 weapons and 3 hullmods, grouped in five rarity tiers (Rare, Ultra Rare, Exceptional, Mythic, Legendary) plus Syndicate Refit pieces. Each tier has its own design-type color in the codex. Five unique bounties (with Vayra's Sector, see [Requirements](#requirements)) put several of the weapons on named enemy flagships.
+More than 20 weapons and 3 hullmods, grouped in three rarity tiers: Restricted, Syndicate Refit and Secret Service Relic. Each tier has its own design-type color in the codex. Five unique bounties (with Vayra's Sector, see [Requirements](#requirements)) put several of the weapons on named enemy flagships.
 
 The full list, with stats and how each weapon behaves, is in [docs/content/](docs/content/).
 
@@ -69,7 +69,7 @@ Optional:
 ## How to get the weapons
 
 - **Exploration:** weapon caches, mining stations and research stations in the outer systems.
-- **Tech-mining:** ruins can yield every weapon except the Syndicate and Legendary ones. Vast Ruins are the best bet.
+- **Tech-mining:** ruins can yield Restricted and Secret Service Relic weapons, but not Syndicate Refit ones. Vast Ruins are the best bet.
 - **Bounties (needs Vayra's Sector):** unique bounty fleets with superweapon flagships. Beat them for a chance to recover the weapons.
 - **Not available:** shops, blueprints, and faction fleets. None of the weapons can be learned.
 - Tip: the [Slightly Better Techmining](https://www.patreon.com/posts/0-98a-mod-125459046) mod makes tech-mining finds more common.

@@ -1,14 +1,11 @@
 {
 	"designTypeColors":{
-		"Legendary":[118,52,241,255],     #0.25_rarity
-		"Mythic":[242,140,64,255],     	  #0.3_rarity
-		"Exceptional":[64,242,150,255],	  #0.4_rarity
-		"Ultra Rare":[244,231,30,255],	  #0.5_rarity
-		"Rare":[24,182,229,255],          #0.6_rarity
+		"Secret Service Relic":[118,52,241,255],  #0.2_rarity, tech-mining
+		"Syndicate Refit":[242,140,64,255],       #0.4_rarity, no tech-mining
+		"Restricted":[24,182,229,255],           #0.6_rarity, tech-mining
 		
 		"Unique Modification":[140,140,255,255],
 		
-		"Syndicate Refit":[150,150,150,255],
 		"Syndicate":[150,150,150,255],
 		},
 		

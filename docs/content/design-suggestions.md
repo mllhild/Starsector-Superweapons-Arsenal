@@ -2,6 +2,8 @@
 
 Ideas for making each weapon more fun to use, better balanced and better looking in combat. Apart from the [bug fixes](#bugs-fixed-for-31) and the three new weapons added for 3.1 (Autophagic Mass Driver, Neoferric Octocoil, Tenebrous Expulsor), nothing here is implemented: these are proposals for 3.1 and later, written from the 3.0 data files and the Java scripts in `src/`. Each weapon's entry in [Weapons](weapons.md) links to its section here.
 
+> **Note:** this review was written before the 3.1 tier rename ([#12](https://github.com/mllhild/Starsector-Superweapons-Arsenal/issues/12)) and OP cut ([#13](https://github.com/mllhild/Starsector-Superweapons-Arsenal/issues/13)). The section headings and OP figures below use the old tiers (Rare, Ultra Rare, Exceptional, Mythic, Legendary, Syndicate Refit) and old OP values. Current tiers and OP are in [Weapons](weapons.md).
+
 The suggestions follow three rules for the mod:
 
 1. **Ordnance points are a poor balancing lever.** A 45 or 50 OP weapon mostly makes a ship worse at everything else, which isn't fun. Cost should come from how the weapon plays instead.
