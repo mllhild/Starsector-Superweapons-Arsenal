@@ -11,15 +11,21 @@ public final class SW_Util {
     private SW_Util() {}
 
     /**
-     * Where the firing ship wants a shot to end up: the mouse cursor when the player is flying
-     * the ship by hand, otherwise the ship's current target. Null if neither is known.
+     * Where the firing ship wants a shot to end up. A ship flown by hand (no ship AI) aims at
+     * the mouse cursor. An AI ship aims at its current ship target, or failing that at its
+     * "mouse target", which the game also keeps up to date for AI ships (see ShipAPI).
+     * Null if none of these is known.
+     *
+     * The old version only used the cursor when isUIAutopilotOn() was false, which is not the
+     * same as "the player is flying": the cursor was ignored and Long Fuse rockets always went
+     * off at full range.
      */
     public static Vector2f aimPoint(CombatEngineAPI engine, ShipAPI ship) {
         if (ship == null) return null;
-        if (ship == engine.getPlayerShip() && !engine.isUIAutopilotOn() && ship.getMouseTarget() != null) {
-            return new Vector2f(ship.getMouseTarget());
-        }
+        boolean manual = ship == engine.getPlayerShip() && ship.getShipAI() == null;
+        if (manual && ship.getMouseTarget() != null) return new Vector2f(ship.getMouseTarget());
         if (ship.getShipTarget() != null) return new Vector2f(ship.getShipTarget().getLocation());
+        if (ship.getMouseTarget() != null) return new Vector2f(ship.getMouseTarget());
         return null;
     }
 

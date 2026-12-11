@@ -2,6 +2,7 @@ package data.scripts.plugins;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
+import com.fs.starfarer.api.combat.DamageType;
 import com.fs.starfarer.api.combat.DamagingProjectileAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipSystemAPI;
@@ -20,7 +21,8 @@ import org.lwjgl.util.vector.Vector2f;
  *
  * A mine goes off when any phased ship (any side) comes within TRIGGER_RANGE. Then every
  * phase-capable ship within BLAST_RADIUS (phased or not, any side) is knocked out of phase
- * and overloaded for OVERLOAD_TIME seconds. Mines expire after LIFETIME seconds.
+ * and overloaded for OVERLOAD_TIME seconds, and takes DAMAGE energy damage that ignores
+ * shields. Mines expire after LIFETIME seconds.
  * A mine that goes off can set off its neighbours in the same way only if a phased ship is
  * near them too: there is no chain reaction.
  */
@@ -32,6 +34,9 @@ public class SW_PhaseMinefieldPlugin extends SW_BurstTracker {
     public static final float BLAST_RADIUS = 350f;
     public static final float OVERLOAD_TIME = 4f;
     public static final float LIFETIME = 60f;
+    /** Energy damage to every phase ship caught in a blast. It ignores shields. */
+    public static final float DAMAGE = 1500f;
+    public static final float EMP_DAMAGE = 1500f;
 
     private static final Color MINE = new Color(170, 110, 255, 255);
     private static final Color ALERT = new Color(255, 90, 200, 255);
@@ -102,8 +107,13 @@ public class SW_PhaseMinefieldPlugin extends SW_BurstTracker {
         for (ShipAPI s : CombatUtils.getShipsWithinRange(m, BLAST_RADIUS)) {
             if (!SW_Util.isLive(s) || !isPhaseShip(s)) continue;
             ShipSystemAPI cloak = s.getPhaseCloak();
-            if (cloak != null && cloak.isActive()) cloak.deactivate();
+            if (cloak != null && (cloak.isActive() || s.isPhased())) {
+                // Straight to cooldown, so the ship is out of phase this frame instead of fading out.
+                cloak.deactivate();
+                cloak.forceState(ShipSystemAPI.SystemState.COOLDOWN, 0f);
+            }
             s.getFluxTracker().forceOverload(OVERLOAD_TIME);
+            engine.applyDamage(s, s.getLocation(), DAMAGE, DamageType.ENERGY, EMP_DAMAGE, true, false, source, true);
             engine.spawnEmpArcVisual(m, null, s.getLocation(), s, 15f, ALERT, Color.WHITE);
         }
         engine.spawnExplosion(m, new Vector2f(), ALERT, BLAST_RADIUS, 0.7f);

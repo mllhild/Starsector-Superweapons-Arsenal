@@ -1,7 +1,7 @@
 {
 	"id":"supernova_charge",
 	"specClass":"missile",	
-	"missileType":"MISSILE",
+	"missileType":"ROCKET", # unguided: flies straight until it splits
 	"onHitEffect":"data.scripts.weapons.SupernovaOnHit",
 	
 	"sprite":"graphics/missiles/sw_supernova.png",
@@ -15,8 +15,8 @@
 	"explosionColor":[220,180,20,145],
 	
 	"explosionRadius":500, # purely visual
-	"engineSpec":{"turnAcc":200,
-				  "turnRate":200,
+	"engineSpec":{"turnAcc":0,
+				  "turnRate":0,
 				  "acc":150,
 				  "dec":150},
 	"engineSlots":[{"id":"ES1",

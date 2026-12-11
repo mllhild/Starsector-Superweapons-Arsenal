@@ -34,16 +34,27 @@ public class SW_SkipchargePlugin extends BaseEveryFrameCombatPlugin {
 
     private final MissileAPI missile;
     private final ShipAPI source;
+    private final float phasedTime;
+    private final float realTime;
+    private final float internalDamage;
     private final CollisionClass realCollision;
     private boolean phased = false;
     private float timer = 0f;
     private float fx = 0f;
 
     public SW_SkipchargePlugin(MissileAPI missile, ShipAPI source) {
+        this(missile, source, PHASED_TIME, REAL_TIME, INTERNAL_DAMAGE);
+    }
+
+    /** Same skipping with other timings and internal damage (the Phase Reaper uses this). */
+    public SW_SkipchargePlugin(MissileAPI missile, ShipAPI source, float phasedTime, float realTime, float internalDamage) {
         this.missile = missile;
         this.source = source;
+        this.phasedTime = phasedTime;
+        this.realTime = realTime;
+        this.internalDamage = internalDamage;
         this.realCollision = missile.getCollisionClass();
-        this.timer = -FIRST_PHASE_DELAY + REAL_TIME;
+        this.timer = -FIRST_PHASE_DELAY + realTime;
     }
 
     @Override
@@ -62,14 +73,14 @@ public class SW_SkipchargePlugin extends BaseEveryFrameCombatPlugin {
                 fx = 0f;
                 engine.addHitParticle(missile.getLocation(), new Vector2f(), 30f, 0.5f, 0.2f, PHASE);
             }
-            if (timer >= PHASED_TIME) {
+            if (timer >= phasedTime) {
                 timer = 0f;
                 phased = false;
                 missile.setCollisionClass(realCollision);
                 missile.setSpriteAlphaOverride(1f);
                 if (checkInternal(engine)) return;
             }
-        } else if (timer >= REAL_TIME) {
+        } else if (timer >= realTime) {
             timer = 0f;
             phased = true;
             missile.setCollisionClass(CollisionClass.NONE);
@@ -84,7 +95,7 @@ public class SW_SkipchargePlugin extends BaseEveryFrameCombatPlugin {
         for (ShipAPI s : CombatUtils.getShipsWithinRange(at, 50f)) {
             if (s.getOwner() == missile.getOwner() || s.isFighter() || !SW_Util.isLive(s) || s.isPhased()) continue;
             if (!CollisionUtils.isPointWithinBounds(at, s)) continue;
-            engine.applyDamage(s, at, INTERNAL_DAMAGE, DamageType.HIGH_EXPLOSIVE, 0f, true, false, source, true);
+            engine.applyDamage(s, at, internalDamage, DamageType.HIGH_EXPLOSIVE, 0f, true, false, source, true);
             engine.spawnExplosion(at, s.getVelocity(), BLAST, 220f, 0.9f);
             engine.addFloatingText(at, "Internal detonation", 26f, BLAST, s, 0.5f, 1.5f);
             Global.getSoundPlayer().playSound("Photon_Explode", 1.1f, 1f, at, s.getVelocity());

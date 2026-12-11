@@ -17,8 +17,6 @@ sw_bfg
 sw_lightspear
 sw_hyperpulse
 sw_lightsplinter
-sw_clustermine_fast
-sw_clustermine_slow
 sw_flash
 sw_novax
 sw_annihilator
@@ -44,4 +42,6 @@ sw_fanblade
 sw_phaseexciter
 sw_phasemines
 sw_skipcharge
+sw_phasereaper
+sw_recoilhellbore
 sw_mire

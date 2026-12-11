@@ -3,6 +3,16 @@
 Newest first. Add entries under **Unreleased** in the same pull request as the change; see [docs/releasing.md](docs/releasing.md#keeping-the-changelog) for the rules.
 
 ## Unreleased (3.1, planned)
+- Fixes and changes from #18:
+  - Long Fuse, drop pods, Mire, Phase Exciter and Phase Mine Layer now use your cursor as the aim point when you fly the ship yourself. They used to ignore it, so the Long Fuse always went off at full range.
+  - Phase Mine Layer: the blast now also deals 1,500 energy and 1,500 EMP damage (ignoring shields) to every phase ship it catches, and forces the cloak straight to cooldown.
+  - XC-T61 Cluster Torpedo: its mines are now the vanilla heavy mines that the Doom and the star fortresses lay (stats and look), and they drift slowly towards the nearest enemy ship. The old Cluster Mine sub-munitions are gone.
+  - XC-T45 Supernova Launcher: the charge is unguided and slower (450 instead of 750); it arms after 1.7 s instead of 1 s and flies 10 s instead of 6, so the distances stay the same.
+  - Neoferric Octocoil: recoil is 50% stronger.
+  - New: Neoferric Recoil Hellbore (large ballistic, Syndicate Refit): a vanilla Hellbore Cannon whose every shot carries the recoil of a whole Octocoil burst.
+  - New: Phase Reaper Torpedo (small missile, Syndicate Refit): a Reaper that skips in and out of phase as it flies; if it rematerializes inside a hull it detonates there, ignoring shields.
+  - Autophagic Mass Driver: 600 damage per shot (was 300), 1 s between shots (was 0.5), 20-round magazine (was 30).
+  - Deep Bore Cannon: the bore now eats its way through the hull at 200 units per second instead of all at once.
 - Fixed (#16): most secondary effects never ran.
   - The combat plugins in `data/scripts/plugins` (Cluster Torpedo mines and Supernova split, NovaX proximity burst, BFG shocks, Black Hole pull, Lightning Storm, Light Spear / Railgun / Z950 Flash piercing damage, Photon and Positron debuffs, Reflective Shield) are compiled into the jar, and the game only picks them up from there if `data/config/settings.json` lists them under `plugins`. They are listed now.
   - `onFireEffect` was set in the `.wpn` files, where the game ignores it; it only works in the `.proj`. Moved for the drop pods, Fanblade, Long Fuse, Mire, Phase Exciter, Phase Mine Layer, Skipcharge, Static Wake and Transit Ram.
