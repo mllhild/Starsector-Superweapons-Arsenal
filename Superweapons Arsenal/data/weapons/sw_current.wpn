@@ -1,0 +1,27 @@
+{
+	"specClass":"beam",
+	"id":"sw_current",
+	"type":"ENERGY",
+	"size":"LARGE",
+	# Push/pull cone (CurrentEveryFrame).
+	"everyFrameEffect":"data.scripts.weapons.CurrentEveryFrame",
+	# Placeholder sprites (vanilla Abyssal Glare).
+	"turretSprite":"graphics/weapons/abyssal_glare_turret_base.png",
+	"turretGlowSprite":"graphics/weapons/abyssal_glare_turret_glow.png",
+	"hardpointSprite":"graphics/weapons/abyssal_glare_hardpoint_base.png",
+	"hardpointGlowSprite":"graphics/weapons/abyssal_glare_hardpoint_glow.png",
+	"turretOffsets":[0, 0],
+	"turretAngleOffsets":[0],
+	"hardpointOffsets":[0, 0],
+	"hardpointAngleOffsets":[0],
+	"fringeColor":[40,200,200,200],
+	"coreColor":[20,40,40,255],
+	"darkCore":true,
+	"glowColor":[60,220,220,255],
+	"width":60.0,
+	"textureType":ROUGH,
+	"textureScrollSpeed":-160.0,
+	"pixelsPerTexel":5.0,
+	"pierceSet":[PROJECTILE_FF,PROJECTILE_NO_FF,PROJECTILE_FIGHTER,MISSILE_FF,MISSILE_NO_FF],
+	"fireSoundTwo":"abyssal_glare_loop",
+}

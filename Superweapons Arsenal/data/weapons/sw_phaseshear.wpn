@@ -1,0 +1,26 @@
+{
+	"specClass":"beam",
+	"id":"sw_phaseshear",
+	"type":"ENERGY",
+	"size":"LARGE",
+	# Shield bleed-through, hard flux and the off-shield penalty are PhaseShearBeamEffect.
+	"beamEffect":"data.scripts.weapons.PhaseShearBeamEffect",
+	# Placeholder sprites (vanilla High Intensity Laser).
+	"turretSprite":"graphics/weapons/hil_turret_base.png",
+	"turretGlowSprite":"graphics/weapons/hil_turret_glow.png",
+	"hardpointSprite":"graphics/weapons/hil_hardpoint_base.png",
+	"hardpointGlowSprite":"graphics/weapons/hil_hardpoint_glow.png",
+	"turretOffsets":[32, 0],
+	"turretAngleOffsets":[0],
+	"hardpointOffsets":[40, 0],
+	"hardpointAngleOffsets":[0],
+	"fringeColor":[170,60,255,255],
+	"coreColor":[255,230,255,255],
+	"glowColor":[200,120,255,255],
+	"width":26.0,
+	"textureType":ROUGH,
+	"textureScrollSpeed":96.0,
+	"pixelsPerTexel":5.0,
+	"pierceSet":[PROJECTILE_FF,PROJECTILE_NO_FF,PROJECTILE_FIGHTER,MISSILE_FF,MISSILE_NO_FF],
+	"fireSoundTwo":"phase_beam_loop",
+}

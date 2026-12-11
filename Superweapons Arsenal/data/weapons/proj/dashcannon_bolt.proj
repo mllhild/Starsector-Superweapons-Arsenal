@@ -1,0 +1,21 @@
+{
+	"id":"dashcannon_bolt",
+	"specClass":"projectile",
+	# Forced lunge and phase jam (DashCannonOnHit); also hits phased ships (DashCannonOnFire).
+	"onHitEffect":"data.scripts.weapons.DashCannonOnHit",
+	"onFireEffect":"data.scripts.weapons.DashCannonOnFire",
+	"spawnType":"BALLISTIC_AS_BEAM",
+	"collisionClass":"RAY",
+	"collisionClassByFighter":"RAY_FIGHTER",
+	"length":60.0,
+	"width":12,
+	"fadeTime":0.3,
+	"fringeColor":[170,70,255,255],
+	"coreColor":[255,240,255,255],
+	"glowColor":[170,70,255,100],
+	"glowRadius":45,
+	"hitGlowRadius":90,
+	"textureScrollSpeed":64.0,
+	"pixelsPerTexel":5.0,
+	"bulletSprite":"graphics/missiles/shell_gauss_cannon.png"
+}

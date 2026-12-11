@@ -1,0 +1,18 @@
+{
+	"id":"rebound_slug",
+	"specClass":"projectile",
+	# Ricochets off shields (ReboundOnHit).
+	"onHitEffect":"data.scripts.weapons.ReboundOnHit",
+	"spawnType":"BALLISTIC",
+	"collisionClass":"PROJECTILE_FF",
+	"collisionClassByFighter":"PROJECTILE_FIGHTER",
+	"length":40.0,
+	"hitGlowRadius":50,
+	"width":8.0,
+	"fadeTime":0.2,
+	"fringeColor":[180,220,255,225],
+	"coreColor":[240,250,255,200],
+	"textureScrollSpeed":64.0,
+	"pixelsPerTexel":5.0,
+	"bulletSprite":"graphics/missiles/shell_gauss_cannon.png"
+}

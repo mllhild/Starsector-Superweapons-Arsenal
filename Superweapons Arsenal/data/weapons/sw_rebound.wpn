@@ -1,0 +1,28 @@
+{
+	"id":"sw_rebound",
+	"specClass":"projectile",
+	"type":"BALLISTIC",
+	"size":"MEDIUM",
+	"projectileSpecId":"rebound_slug",
+	# Placeholder sprites (vanilla Heavy Mauler).
+	"turretSprite":"graphics/weapons/assault_chaingun_turret_base.png",
+	"turretGunSprite":"graphics/weapons/assault_chaingun_turret_recoil.png",
+	"hardpointSprite":"graphics/weapons/assault_chaingun_hardpoint_base.png",
+	"hardpointGunSprite":"graphics/weapons/assault_chaingun_hardpoint_recoil.png",
+	"visualRecoil":8.0,
+	"renderHints":[RENDER_BARREL_BELOW],
+	"turretOffsets":[16, 0],
+	"turretAngleOffsets":[0],
+	"hardpointOffsets":[26, 0],
+	"hardpointAngleOffsets":[0],
+	"barrelMode":"ALTERNATING",
+	"animationType":"MUZZLE_FLASH",
+	"muzzleFlashSpec":{"length":30.0,
+					   "spread":20,
+					   "particleSizeMin":10.0,
+					   "particleSizeRange":20.0,
+					   "particleDuration":0.12,
+					   "particleCount":15,
+					   "particleColor":[200,230,255,200]},
+	"fireSoundTwo":"heavy_mauler_fire"
+}

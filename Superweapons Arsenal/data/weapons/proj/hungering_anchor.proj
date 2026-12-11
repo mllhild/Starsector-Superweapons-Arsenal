@@ -1,0 +1,43 @@
+{
+	"id":"hungering_anchor",
+	"specClass":"missile",
+	"missileType":"MISSILE",
+	# Bursts into the pulling rift (HungeringAnchorOnFire / SW_HungeringAnchor).
+	"onFireEffect":"data.scripts.weapons.HungeringAnchorOnFire",
+	# Placeholder sprite (vanilla Rift Torpedo).
+	"sprite":"graphics/missiles/rift_torpedo.png",
+	"size":[14,16],
+	"center":[7,8],
+	"collisionRadius":14,
+	"collisionClass":"MISSILE_NO_FF",
+	"explosionColor":[255,60,90,255],
+	"explosionRadius":120,
+	"glowColor":[255,60,80,75],
+	"glowRadius":110,
+	"flameoutTime":0.5,
+	"noEngineGlowTime":0.3,
+	"fadeTime":0.3,
+	"engineSpec":{"turnAcc":200,
+				  "turnRate":60,
+				  "maxSpeed":250,
+				  "acc":300,
+				  "dec":200},
+	"engineSlots":[{"id":"ES1",
+					"loc":[0, 0],
+					"style":"CUSTOM",
+					"styleSpec":{
+						"mode":"QUAD_STRIP",
+						"engineColor":[255,80,100,0],
+						"contrailDuration":1,
+						"contrailWidthMult":1,
+						"contrailWidthAddedFractionAtEnd":2,
+						"contrailMinSeg":5,
+						"contrailMaxSpeedMult":0.5f,
+						"contrailAngularVelocityMult":0.5f,
+						"contrailColor":[255,60,90,60],
+						"type":"GLOW"
+					},
+					"width":10,
+					"length":50,
+					"angle":180.0}]
+}
