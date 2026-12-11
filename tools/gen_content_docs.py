@@ -26,8 +26,6 @@ DOCS = ROOT / "docs" / "content"
 # Weapons that exist only as sub-munitions or decoration. They have no OP cost,
 # can't be mounted by the player, and are documented under their parent weapon.
 SUPPORT_PARENT = {
-    "sw_clustermine_fast": "sw_clustertorpedo",
-    "sw_clustermine_slow": "sw_clustertorpedo",
     "sw_lightsplinter": "sw_lightspear",
     "sw_phalanx_single": "sw_supernova",
     "sw_titanium_glow": "sw_titanium",

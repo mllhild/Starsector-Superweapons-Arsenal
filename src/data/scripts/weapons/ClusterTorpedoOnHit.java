@@ -7,6 +7,7 @@ import com.fs.starfarer.api.combat.DamageType;
 import com.fs.starfarer.api.combat.DamagingProjectileAPI;
 import com.fs.starfarer.api.combat.OnHitEffectPlugin;
 import java.awt.Color;
+import data.scripts.plugins.SW_ClusterMines;
 import com.fs.starfarer.api.loading.DamagingExplosionSpec;
 import com.fs.starfarer.api.combat.CollisionClass;
 import org.lwjgl.util.vector.Vector2f;
@@ -17,7 +18,6 @@ public class ClusterTorpedoOnHit implements OnHitEffectPlugin {
     private static final Color COLOR1 = new Color(115, 100, 235, 70);
     private static final Color COLOR2 = new Color(130, 120, 230, 145);
     private static final Vector2f ZERO = new Vector2f();
-	private float Angle = 18f;
 
     public void onHit(DamagingProjectileAPI projectile,
             CombatEntityAPI target,
@@ -65,20 +65,6 @@ public class ClusterTorpedoOnHit implements OnHitEffectPlugin {
         Global.getSoundPlayer().playSound("Photon_Explode", 1f, 1f, point, ZERO);
 			
 		
-		for (float i = 1f; i <= 18f; i++){
-			
-			if (i < 10f)
-				if (i == 2f || i == 5f || i == 8f || i == 11f || i == 14f || i == 17f)
-					engine.spawnProjectile(projectile.getSource(), null, "sw_clustermine_slow", point , i* Angle, null);
-				else
-					engine.spawnProjectile(projectile.getSource(), null, "sw_clustermine_fast", point , i* Angle, null);
-			else
-				if (i == 2f || i == 5f || i == 8f || i == 11f || i == 14f || i == 17f)
-					engine.spawnProjectile(projectile.getSource(), null, "sw_clustermine_slow", point , i* Angle + Angle, null);
-				else
-					engine.spawnProjectile(projectile.getSource(), null, "sw_clustermine_fast", point , i* Angle + Angle, null);
-			
-			Global.getSoundPlayer().playSound("Photon_Fire", 1f, 1f, point, ZERO);
-		}
+		SW_ClusterMines.spawn(engine, projectile.getSource(), point);
     }
 }

@@ -24,15 +24,29 @@ import org.lwjgl.util.vector.Vector2f;
 public class OctocoilEveryFrame implements EveryFrameWeaponEffectPlugin {
 
     /** Impulse per shell. Speed change per shell = IMPULSE_PER_SHOT / ship mass. */
-    public static final float IMPULSE_PER_SHOT = 12000f;
+    public static final float IMPULSE_PER_SHOT = 18000f;
     /** Cap on the spin a single shell can add, in degrees per second. */
-    public static final float MAX_SPIN_PER_SHOT = 6f;
+    public static final float MAX_SPIN_PER_SHOT = 9f;
     /** Turn rate and turn acceleration multiplier while the burst is firing. */
     public static final float TURN_MULT_WHILE_FIRING = 0.5f;
 
     private static final Color KICK_COLOR = new Color(255, 170, 90, 255);
 
+    private final float impulsePerShot;
+    private final float maxSpinPerShot;
+    private final String idPrefix;
     private final Set<DamagingProjectileAPI> seen = new HashSet<>();
+
+    public OctocoilEveryFrame() {
+        this(IMPULSE_PER_SHOT, MAX_SPIN_PER_SHOT, "sw_octocoil_");
+    }
+
+    /** For variants that kick harder or softer per shot (see RecoilHellboreEveryFrame). */
+    protected OctocoilEveryFrame(float impulsePerShot, float maxSpinPerShot, String idPrefix) {
+        this.impulsePerShot = impulsePerShot;
+        this.maxSpinPerShot = maxSpinPerShot;
+        this.idPrefix = idPrefix;
+    }
     private String modId = null;
     private boolean turnModified = false;
 
@@ -44,7 +58,7 @@ public class OctocoilEveryFrame implements EveryFrameWeaponEffectPlugin {
 
         if (modId == null) {
             String slot = weapon.getSlot() != null ? weapon.getSlot().getId() : Integer.toHexString(System.identityHashCode(weapon));
-            modId = "sw_octocoil_" + slot;
+            modId = idPrefix + slot;
         }
 
         // Halve turning while the burst is going off.
@@ -81,18 +95,18 @@ public class OctocoilEveryFrame implements EveryFrameWeaponEffectPlugin {
         float dy = (float) Math.sin(rad);
 
         // Linear kick, opposite to where the barrel points.
-        float dv = IMPULSE_PER_SHOT / mass;
+        float dv = impulsePerShot / mass;
         Vector2f vel = ship.getVelocity();
         vel.x += dx * dv;
         vel.y += dy * dv;
 
         // Spin from an off-centre mount: torque = r x F, inertia ~ 0.5 * m * R^2.
         Vector2f r = Vector2f.sub(weapon.getLocation(), ship.getLocation(), null);
-        float torque = (r.x * dy - r.y * dx) * IMPULSE_PER_SHOT;
+        float torque = (r.x * dy - r.y * dx) * impulsePerShot;
         float radius = Math.max(ship.getCollisionRadius(), 30f);
         float inertia = 0.5f * mass * radius * radius;
         float spin = (float) Math.toDegrees(torque / inertia);
-        spin = Math.max(-MAX_SPIN_PER_SHOT, Math.min(MAX_SPIN_PER_SHOT, spin));
+        spin = Math.max(-maxSpinPerShot, Math.min(maxSpinPerShot, spin));
         ship.setAngularVelocity(ship.getAngularVelocity() + spin);
 
         // Small puff of exhaust at the breech, blown backwards.
