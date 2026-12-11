@@ -1,0 +1,27 @@
+{
+	"id":"sw_riftwake",
+	"specClass":"projectile",
+	"type":"ENERGY",
+	"size":"SMALL",
+	"projectileSpecId":"riftwake_bolt",
+	# Placeholder sprites (vanilla Ion Cannon).
+	"turretSprite":"graphics/weapons/ion_cannon_turret_base.png",
+	"turretGlowSprite":"graphics/weapons/ion_cannon_turret_glow.png",
+	"hardpointSprite":"graphics/weapons/ion_cannon_hardpoint_base.png",
+	"hardpointGlowSprite":"graphics/weapons/ion_cannon_hardpoint_glow.png",
+	"turretOffsets":[10, 0],
+	"turretAngleOffsets":[0],
+	"hardpointOffsets":[18, 0],
+	"hardpointAngleOffsets":[0],
+	"glowColor":[200,40,90,255],
+	"barrelMode":"ALTERNATING",
+	"animationType":"GLOW_AND_FLASH",
+	"muzzleFlashSpec":{"length":25.0,
+					   "spread":10.0,
+					   "particleSizeMin":10.0,
+					   "particleSizeRange":10.0,
+					   "particleDuration":0.15,
+					   "particleCount":8,
+					   "particleColor":[200,40,90,255]},
+	"fireSoundTwo":"ion_cannon_fire"
+}

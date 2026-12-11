@@ -1,0 +1,28 @@
+{
+	"specClass":"beam",
+	"id":"sw_tether",
+	"type":"ENERGY",
+	"size":"MEDIUM",
+	# Pull and slow (TetherBeamEffect).
+	"beamEffect":"data.scripts.weapons.TetherBeamEffect",
+	# Placeholder sprites (vanilla Rift Beam).
+	"turretSprite":"graphics/weapons/rift_beam_turret_base.png",
+	"turretGlowSprite":"graphics/weapons/rift_beam_turret_glow.png",
+	"hardpointSprite":"graphics/weapons/rift_beam_hardpoint_base.png",
+	"hardpointGlowSprite":"graphics/weapons/rift_beam_hardpoint_glow.png",
+	"turretOffsets":[15, 0],
+	"turretAngleOffsets":[0],
+	"hardpointOffsets":[23, 0],
+	"hardpointAngleOffsets":[0],
+	"fringeColor":[150,10,40,255],
+	"coreColor":[40,0,10,255],
+	"darkCore":true,
+	"coreWidthMult":0.6,
+	"glowColor":[200,40,70,255],
+	"width":18.0,
+	"textureType":ROUGH,
+	"textureScrollSpeed":-80.0,
+	"pixelsPerTexel":5.0,
+	"pierceSet":[PROJECTILE_FF,PROJECTILE_NO_FF,PROJECTILE_FIGHTER,MISSILE_FF,MISSILE_NO_FF],
+	"fireSoundTwo":"riftbeam_loop",
+}

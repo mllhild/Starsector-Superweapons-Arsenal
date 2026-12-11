@@ -1,0 +1,41 @@
+{
+	"id":"decoy_missile",
+	"specClass":"missile",
+	"missileType":"MISSILE",
+	# Flies its own path, draws enemy missiles and looks like the firing ship (DecoyOnFire / SW_DecoyPlugin).
+	"onFireEffect":"data.scripts.weapons.DecoyOnFire",
+	# Placeholder sprite (vanilla Harpoon).
+	"sprite":"graphics/missiles/missile_harpoon.png",
+	"size":[10,22],
+	"center":[5,12],
+	"collisionRadius":14,
+	"collisionClass":"MISSILE_NO_FF",
+	"explosionColor":[150,200,255,255],
+	"explosionRadius":80,
+	"flameoutTime":1,
+	"noEngineGlowTime":0.5,
+	"fadeTime":0.5,
+	"engineSpec":{"turnAcc":300,
+				  "turnRate":120,
+				  "maxSpeed":500,
+				  "acc":600,
+				  "dec":400},
+	"engineSlots":[{"id":"ES1",
+					"loc":[-12, 0],
+					"style":"CUSTOM",
+					"styleSpec":{
+						"mode":"QUAD_STRIP",
+						"engineColor":[150,200,255,255],
+						"contrailDuration":1,
+						"contrailWidthMult":1,
+						"contrailWidthAddedFractionAtEnd":2,
+						"contrailMinSeg":5,
+						"contrailMaxSpeedMult":0.5f,
+						"contrailAngularVelocityMult":0.5f,
+						"contrailColor":[100,140,200,120],
+						"type":"SMOKE"
+					},
+					"width":7,
+					"length":35,
+					"angle":180.0}]
+}

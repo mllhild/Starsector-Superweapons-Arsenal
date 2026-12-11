@@ -1,12 +1,12 @@
 # Weapons
 
-Superweapons Arsenal adds 41 mountable weapons. Most are **large**; the 3.1 additions also bring small and medium ones (the Static Wake family, drop pods, Phase Exciter, Phase Mine Layer, Skipcharge Torpedo, Mire Field Missile, Fanblade, Transit Ram) and the Xatrix Tesla Coil is medium. All are stronger than vanilla weapons of the same size at their job, which is the point of the mod. They are grouped into rarity tiers; the tier is shown in game as the weapon's design type, with its own color.
+Superweapons Arsenal adds 55 mountable weapons. Most are **large**; the 3.1 additions also bring small and medium ones (the Static Wake family, drop pods, Phase Exciter, Phase Mine Layer, Skipcharge Torpedo, Mire Field Missile, Fanblade, Transit Ram, and the December 2026 prototypes such as the Thermal Lance, Rift Wake Projector and Mirror-Image Decoy) and the Xatrix Tesla Coil is medium. All are stronger than vanilla weapons of the same size at their job, which is the point of the mod. They are grouped into rarity tiers; the tier is shown in game as the weapon's design type, with its own color.
 
 | Tier | Drop rarity | Tech-mining | Count |
 |---|---|---|---|
-| Restricted | 0.6 | yes | 16 |
-| Syndicate Refit | 0.4 | no | 17 |
-| Secret Service Relic | 0.2 | yes | 8 |
+| Restricted | 0.6 | yes | 23 |
+| Syndicate Refit | 0.4 | no | 23 |
+| Secret Service Relic | 0.2 | yes | 9 |
 
 Lower drop rarity means the weapon shows up less often in random salvage. See [How to obtain](obtaining.md) for where to find them.
 
@@ -42,6 +42,13 @@ Ideas for rebalancing each weapon and making it more fun and better looking in c
 | [Fanblade Flak Missile](#fanblade-flak-missile) | Restricted | Medium Missile | 6 | 1,400 | 150 Fragmentation per shot |  | none | 0.6 |
 | [Phase Exciter](#phase-exciter) | Restricted | Medium Energy | 7 | 1,500 | 50 Energy per shot |  | 300 per shot | 0.6 |
 | [Mire Field Missile](#mire-field-missile) | Restricted | Medium Missile | 7 | 1,500 | 50 Kinetic per shot |  | none | 0.6 |
+| [Flux Bleed Autocannon](#flux-bleed-autocannon) | Restricted | Medium Ballistic | 8 | 700 | 35 Kinetic per shot |  | 45 per shot | 0.6 |
+| [Gravitic Anchor Projector](#gravitic-anchor-projector) | Restricted | Medium Energy | 8 | 900 | 150 Energy per shot |  | 250 per shot | 0.6 |
+| [Thermal Lance](#thermal-lance) | Restricted | Small Energy | 5 | 350 | 250 Energy DPS (beam) |  | 300 per second | 0.6 |
+| [Thermal Lance Array](#thermal-lance-array) | Restricted | Medium Energy | 9 | 450 | 500 Energy DPS (beam) |  | 600 per second | 0.6 |
+| [Mirror-Image Decoy Launcher](#mirror-image-decoy-launcher) | Restricted | Small Missile | 4 | 1,500 | 1 Fragmentation per shot |  | none | 0.6 |
+| [Rebound Driver](#rebound-driver) | Restricted | Medium Ballistic | 9 | 800 | 180 Kinetic per shot |  | 180 per shot | 0.6 |
+| [Rift Wake Projector](#rift-wake-projector) | Restricted | Small Energy | 5 | 900 | 30 Energy per shot |  | 120 per shot | 0.6 |
 | [Light Spear Accelerator](#light-spear-accelerator) | Syndicate Refit | Large Ballistic (fits Hybrid slots) | 27 | 1,100 | 3,000 Energy per shot |  | 6,000 per shot | 0.4 |
 | [Devastator Lance](#devastator-lance) | Syndicate Refit | Large Energy | 24 | 1,100 | 3,122.5 Energy DPS (beam) |  | 3,750 per second | 0.4 |
 | [Electromagnetic Railgun](#electromagnetic-railgun) | Syndicate Refit | Large Ballistic | 20 | 1,150 | 3,000 Energy per shot |  | 4,000 per shot | 0.4 |
@@ -61,6 +68,12 @@ Ideas for rebalancing each weapon and making it more fun and better looking in c
 | [Phalanx Particle Cannon](#phalanx-particle-cannon) | Syndicate Refit | Large Energy | 27 | 1,000 | 3,300 Energy per shot, 2-shot burst |  | 4,500 per shot | 0.4 |
 | [Plasma Storm](#plasma-storm) | Syndicate Refit | Large Energy | 30 | 1,440 | 1,430 Energy per shot, 12-shot burst |  | 1,430 per shot | 0.4 |
 | [BFG-Ultra](#bfg-ultra) | Syndicate Refit | Large Energy | 27 | 1,250 | 12,000 Energy per shot |  | 15,000 per shot | 0.4 |
+| [Phase Shear Lance](#phase-shear-lance) | Syndicate Refit | Large Energy | 16 | 900 | 700 Energy DPS (beam) |  | 1,400 per second | 0.4 |
+| [Abyssal Tether](#abyssal-tether) | Syndicate Refit | Medium Energy | 10 | 800 | 100 Energy DPS (beam) |  | 350 per second | 0.4 |
+| [Convulsive Pulse Cannon](#convulsive-pulse-cannon) | Syndicate Refit | Medium Ballistic | 8 | 900 | 200 Kinetic per shot |  | 300 per shot | 0.4 |
+| [Hungering Anchor](#hungering-anchor) | Syndicate Refit | Large Missile | 14 | 1,800 | 200 Energy per shot |  | none | 0.4 |
+| [Phase-Shear Dash Cannon](#phase-shear-dash-cannon) | Syndicate Refit | Medium Energy | 10 | 900 | 500 Energy per shot |  | 600 per shot | 0.4 |
+| [Abyssal Current Projector](#abyssal-current-projector) | Syndicate Refit | Large Energy | 14 | 700 | 150 Energy DPS (beam) |  | 700 per second | 0.4 |
 | [GR-890 Black Hole Generator](#gr-890-black-hole-generator) | Secret Service Relic | Large Energy | 30 | 1,000 | 2,412.7 Energy DPS (beam) |  | 3,000 per second | 0.2 |
 | [XC-T45 Supernova Launcher](#xc-t45-supernova-launcher) | Secret Service Relic | Large Energy (fits Synergy slots) | 30 | 1,600 | 16,500 Energy per shot |  | none | 0.2 |
 | [WM-70 Reflective Shield](#wm-70-reflective-shield) | Secret Service Relic | Large Energy (fits Hybrid slots) | 20 | 0 | 10 Energy DPS (beam) |  | none | 0.2 |
@@ -69,6 +82,7 @@ Ideas for rebalancing each weapon and making it more fun and better looking in c
 | [Positron Lens](#positron-lens) | Secret Service Relic | Large Energy (fits Hybrid slots) | 26 | 1,150 | 1,750 Energy per shot |  | 5,000 per shot | 0.2 |
 | [Z950 Flash](#z950-flash) | Secret Service Relic | Large Energy (fits Hybrid slots) | 27 | 1,250 | 1,000 Energy per shot |  | 5,000 per shot | 0.2 |
 | [Annihilator Hyperlance](#annihilator-hyperlance) | Secret Service Relic | Large Energy | 27 | 1,100 | 2,720 Energy DPS (beam) | 375 | 3,500 per second | 0.2 |
+| [Carrion Cascade Torpedo](#carrion-cascade-torpedo) | Secret Service Relic | Large Missile | 18 | 2,000 | 2,500 Fragmentation per shot |  | none | 0.2 |
 
 ## Restricted
 
@@ -551,6 +565,199 @@ The Mire warhead releases a cloud of charged particulates that cling to engine p
 *- Mercenary saying: "First you fire the Mire. Then you fire everything else."*
 
 Design ideas for this weapon: [suggestions](design-suggestions.md#mire-field-missile).
+
+### Flux Bleed Autocannon
+
+`sw_fluxbleed` · Medium Ballistic · 8 OP · role: Flux Pressure
+
+An autocannon whose shells carry a crude induction lattice. On contact with a shield the lattice locks part of the field's soft flux in place, so the emitters cannot shed it while the shield stays up. The shells themselves are light and the gun runs hot for what it hits, but a target under sustained fire finds its flux climbing far faster than its shield should allow.
+
+**In-game effect text:**
+
+> Every shell that hits a shield turns up to **60** of the target's soft flux into hard flux, which can't be dissipated while the shield is up.
+
+| Stat | Value |
+|---|---|
+| Damage | 35 Kinetic per shot |
+| Range | 700 |
+| Flux | 45 per shot |
+| Charge up / cooldown (s) | 0 / 0.17 |
+| Projectile speed | 900 |
+| Turn rate | 25 |
+| Spread (min / max) | 0 / 8 |
+| Base value | 90,000 credits |
+| Drop rarity | 0.6 |
+| How to get | salvage and tech-mining, no blueprint |
+
+*- Gunnery sergeant, ISS Small Mercies: "It doesn't kill them. It makes everything else kill them."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#flux-bleed-autocannon).
+
+### Gravitic Anchor Projector
+
+`sw_anchor` · Medium Energy · 8 OP · role: Movement Control
+
+The Gravitic Anchor fires a slow, dense bolt of compressed graviton field that unpacks on impact into a short-lived well. Ships caught in it find their drives fighting the local geometry: they turn like barges, accelerate like stations, and present a steadier target to every kinetic and high explosive gun in range. The well does not care whose ship it holds.
+
+**In-game effect text:**
+
+> Opens a **300**-unit gravitic anchor where the bolt hits, or where it runs out of range. The anchor lasts **6 seconds**.
+>
+> Every ship and fighter inside, friend or foe, has **-70%** acceleration, **-60%** turn rate and **-20%** top speed, and takes **20%** more kinetic and high explosive damage. One charge regenerates every **12 seconds**.
+
+| Stat | Value |
+|---|---|
+| Damage | 150 Energy per shot |
+| Range | 900 |
+| Flux | 250 per shot |
+| Charge up / cooldown (s) | 0 / 2 |
+| Ammo | 3 |
+| Projectile speed | 450 |
+| Turn rate | 15 |
+| Base value | 100,000 credits |
+| Drop rarity | 0.6 |
+| How to get | salvage and tech-mining, no blueprint |
+
+*- Fleet doctrine note: "Anchor first. Then everything with a barrel."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#gravitic-anchor-projector).
+
+### Thermal Lance
+
+`sw_thermallance_s` · Small Energy · 5 OP · role: Close Assault
+
+A short focal-length lance that pours heat into a hull faster than its radiators can shed it. A ship under the beam runs hot: its shield emitters lose efficiency and its weapons cost more flux to fire. The lance itself runs hot too, and its reach is pitiful. It is a weapon for captains who intend to be very close.
+
+**In-game effect text:**
+
+> Builds heat on the ship it touches: **3** stacks per second, up to **20**. Each stack adds **1.5%** shield damage taken and **1.5%** flux cost to all of that ship's weapons.
+>
+> Heat fades by **3** stacks per second once no thermal beam has touched the ship for **1.5 seconds**. Small and medium Thermal Lances heat the same ship together.
+
+| Stat | Value |
+|---|---|
+| Damage | 250 Energy DPS (beam) |
+| Range | 350 |
+| Flux | 300 per second |
+| Charge up / cooldown (s) | 0.1 / 0.1 |
+| Turn rate | 30 |
+| Base value | 60,000 credits |
+| Drop rarity | 0.6 |
+| How to get | salvage and tech-mining, no blueprint |
+
+*- Safety placard, Thermal Lance mount: "Do not fire at targets you cannot see the windows of. You will not hit them."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#thermal-lance).
+
+### Thermal Lance Array
+
+`sw_thermallance_m` · Medium Energy · 9 OP · role: Close Assault
+
+A paired array of short focal-length lances. Its reach is still poor, but at knife-fighting range it cooks shield emitters and weapon capacitors alike, and every thermal lance on the same target adds to the heat.
+
+**In-game effect text:**
+
+> Builds heat on the ship it touches: **6** stacks per second, up to **20**. Each stack adds **1.5%** shield damage taken and **1.5%** flux cost to all of that ship's weapons.
+>
+> Heat fades by **3** stacks per second once no thermal beam has touched the ship for **1.5 seconds**. Small and medium Thermal Lances heat the same ship together.
+
+| Stat | Value |
+|---|---|
+| Damage | 500 Energy DPS (beam) |
+| Range | 450 |
+| Flux | 600 per second |
+| Charge up / cooldown (s) | 0.1 / 0.1 |
+| Turn rate | 20 |
+| Base value | 110,000 credits |
+| Drop rarity | 0.6 |
+| How to get | salvage and tech-mining, no blueprint |
+
+*- Safety placard, Thermal Lance mount: "Do not fire at targets you cannot see the windows of. You will not hit them."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#thermal-lance-array).
+
+### Mirror-Image Decoy Launcher
+
+`sw_decoy` · Small Missile · 4 OP · role: Missile Decoy
+
+The decoy carries a sensor emitter tuned to the launching ship's own signature, and a holographic shell that paints a faint copy of the hull around it. Missile seekers, which are not paid to think, frequently believe it. Point defense, which is not paid to think either, shoots at it. It does no damage. It is not supposed to.
+
+**In-game effect text:**
+
+> Launches a decoy that flies ahead, then keeps pace with your ship, looking like a faint copy of it. Every enemy guided missile that comes within **1,200** units of it has a **60%** chance to switch its target to the decoy.
+>
+> The decoy has **800** hit points, draws point defense fire, and does no damage. It lasts **10 seconds**. One decoy regenerates every **40 seconds**.
+
+| Stat | Value |
+|---|---|
+| Damage | 1 Fragmentation per shot |
+| Range | 1,500 |
+| Flux | none |
+| Charge up / cooldown (s) | 0 / 5 |
+| Ammo | 2 |
+| Projectile speed | 500 |
+| Turn rate | 20 |
+| AI hints | DO_NOT_CONSERVE |
+| Base value | 50,000 credits |
+| Drop rarity | 0.6 |
+| How to get | salvage and tech-mining, no blueprint |
+
+*- Missile technician's notes: "Load two. The first one is for their missiles. The second one is for when they figure out the first one."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#mirror-image-decoy-launcher).
+
+### Rebound Driver
+
+`sw_rebound` · Medium Ballistic · 9 OP · role: Ricochet
+
+The Rebound Driver fires a dense, spin-stabilised slug with a deformable cap. Against armor it behaves like any other mass driver round. Against a shield the cap flattens, the slug skips off the field like a stone off water, and keeps going. Where it goes next is a matter of angles, and gunners who understand angles can make one round do the work of three. Gunners who don't sometimes hit their own escorts.
+
+**In-game effect text:**
+
+> Slugs that hit a shield ricochet off it at the mirror angle instead of being destroyed, up to **3** times, keeping **70%** of their damage each time. A ricochet bends toward any ship within **20 degrees** of its new heading, friend or foe.
+
+| Stat | Value |
+|---|---|
+| Damage | 180 Kinetic per shot |
+| Range | 800 |
+| Flux | 180 per shot |
+| Charge up / cooldown (s) | 0 / 0.6 |
+| Projectile speed | 1,000 |
+| Turn rate | 20 |
+| Spread (min / max) | 0 / 3 |
+| Base value | 110,000 credits |
+| Drop rarity | 0.6 |
+| How to get | salvage and tech-mining, no blueprint |
+
+*- Fleet range officer: "Aim at the shield you can see. Hit the shield you can't."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#rebound-driver).
+
+### Rift Wake Projector
+
+`sw_riftwake` · Small Energy · 5 OP · role: Area Slow
+
+A small bolt that drags a seam of abyssal space behind it as it flies. The seam lingers for a few seconds, and anything that passes through it finds its engines grasping at nothing. It does almost no damage. Laid across an enemy's approach, it does not need to.
+
+**In-game effect text:**
+
+> The bolt leaves a wake along its whole path that lasts **6 seconds**. Every ship and fighter in the wake, friend or foe, has **-50%** top speed and **-70%** acceleration.
+
+| Stat | Value |
+|---|---|
+| Damage | 30 Energy per shot |
+| Range | 900 |
+| Flux | 120 per shot |
+| Charge up / cooldown (s) | 0 / 2.5 |
+| Projectile speed | 900 |
+| Turn rate | 30 |
+| Base value | 55,000 credits |
+| Drop rarity | 0.6 |
+| How to get | salvage and tech-mining, no blueprint |
+
+*- Pirate captain's advice: "Draw a line. Make them cross it."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#rift-wake-projector).
 
 ## Syndicate Refit
 
@@ -1123,6 +1330,173 @@ A terrifying Radioactive weapon that crushes all in it's path, while slow, the P
 
 Design ideas for this weapon: [suggestions](design-suggestions.md#bfg-ultra).
 
+### Phase Shear Lance
+
+`sw_phaseshear` · Large Energy · 16 OP · role: Shield Breaker
+
+A lance built around a phase coil that was never meant to be pointed at anyone. Where the beam meets a shield, part of it slips sideways through phase space and arrives on the far side, still hot, still burning, and entirely unconcerned with the shield's opinion. The rest of the beam stays in realspace and turns the shield's own field against it, loading the emitters with flux they cannot bleed off. Against bare plating the phase coil loses its grip and the lance becomes an expensive, slow-turning laser.
+
+**In-game effect text:**
+
+> Against a raised shield the beam deals hard flux, and **40%** of its damage per second also bleeds through the shield as energy damage to armor and hull.
+>
+> Against armor, hull, unshielded ships and stations it deals only **30%** of its damage.
+>
+> Armor still reduces the bleed-through, so it hurts lightly armored shield tanks most.
+
+| Stat | Value |
+|---|---|
+| Damage | 700 Energy DPS (beam) |
+| Range | 900 |
+| Flux | 1,400 per second |
+| Charge up / cooldown (s) | 0.3 / 0.3 |
+| Turn rate | 5 |
+| Base value | 190,000 credits |
+| Drop rarity | 0.4 |
+| How to get | salvage only (not from tech-mining), no blueprint |
+
+*- Tri-Tachyon field memo: "Point it at the bubble, not the ship. The bubble is the ship's problem. The ship is yours."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#phase-shear-lance).
+
+### Abyssal Tether
+
+`sw_tether` · Medium Energy · 10 OP · role: Grapple
+
+Recovered tissue from a Shrouded Tendril, held in a containment lattice and fed just enough flux to keep it hungry. When it touches a hull it holds on and pulls, and whatever it holds slows down to be pulled. The tendril does not distinguish between the ship it is attached to and the ship it is attached from, so the lighter of the two moves.
+
+**In-game effect text:**
+
+> While the beam holds a ship, friend or foe, it pulls that ship toward you and cuts its top speed and turn rate by **40%**. You are pulled toward it with **35%** of the force, so a light ship tethering a heavy one is dragged in instead.
+>
+> Heavier ships resist the pull. Stations and modules are slowed but never moved.
+
+| Stat | Value |
+|---|---|
+| Damage | 100 Energy DPS (beam) |
+| Range | 800 |
+| Flux | 350 per second |
+| Charge up / cooldown (s) | 0.2 / 0.3 |
+| Turn rate | 15 |
+| Base value | 130,000 credits |
+| Drop rarity | 0.4 |
+| How to get | salvage only (not from tech-mining), no blueprint |
+
+*- Deck officer, ISS Long Patience: "We tethered a Dominator. The Dominator did not move. We did."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#abyssal-tether).
+
+### Convulsive Pulse Cannon
+
+`sw_convulsive` · Medium Ballistic · 8 OP · role: Displacement
+
+When a Shrouded Tendril lunges, space around it convulses. The Convulsive Pulse packs a fraction of that convulsion into a shell. The damage is incidental. The ship that takes the hit is thrown, hard, along the line of the shot, and its engines seize for a moment before they can fight the motion. Into a friend's broadside, out of a formation, or past the point where it could do anything useful.
+
+**In-game effect text:**
+
+> Throws the ship it hits along the line of the shot: **500** speed to a frigate, **350** to a destroyer, **220** to a cruiser, **120** to a capital, half on shields. For **1 second** the ship can't use its engines to stop. Works on allies too; no effect on stations.
+
+| Stat | Value |
+|---|---|
+| Damage | 200 Kinetic per shot |
+| Range | 900 |
+| Flux | 300 per shot |
+| Charge up / cooldown (s) | 0 / 6 |
+| Projectile speed | 600 |
+| Turn rate | 15 |
+| Base value | 120,000 credits |
+| Drop rarity | 0.4 |
+| How to get | salvage only (not from tech-mining), no blueprint |
+
+*- Gunnery manual, unofficial annotation: "Check what is behind the target. Then check again."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#convulsive-pulse-cannon).
+
+### Hungering Anchor
+
+`sw_hungeringanchor` · Large Missile · 14 OP · role: Area Pull
+
+A slow, heavy missile that carries a cultured rift in a containment shell. When the shell fails, the rift opens and begins to feed. Everything nearby is drawn toward it, friend and foe and fighter alike, and anything that drifts close enough to the center is eaten a little at a time. Some of what it eats finds its way back to the launching ship. Nobody has asked the rift where the rest goes.
+
+**In-game effect text:**
+
+> Bursts into an abyssal rift at the point you aim at, on impact, or when shot down. For **8 seconds** it pulls every ship and fighter within **900** units toward its center, friend or foe. Light ships are pulled hardest.
+>
+> Ships within **300** units of the center take **150** energy and **75** EMP damage per second, ignoring shields. Your ship is repaired by **20%** of the damage dealt to enemy ships. One missile regenerates every **45 seconds**.
+
+| Stat | Value |
+|---|---|
+| Damage | 200 Energy per shot |
+| Range | 1,800 |
+| Flux | none |
+| Charge up / cooldown (s) | 0 / 5 |
+| Ammo | 3 |
+| Projectile speed | 250 |
+| Turn rate | 10 |
+| AI hints | DO_NOT_CONSERVE |
+| Base value | 200,000 credits |
+| Drop rarity | 0.4 |
+| How to get | salvage only (not from tech-mining), no blueprint |
+
+*- Survivor's account: "We were half a grid away. Then we weren't."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#hungering-anchor).
+
+### Phase-Shear Dash Cannon
+
+`sw_dashcannon` · Medium Energy · 10 OP · role: Displacement
+
+The Dash Cannon fires a bolt charged with sheared phase energy. A ship that takes the hit has its drive field yanked forward in a single uncontrolled lunge, wherever the ship happens to be pointing, and its helm locks until the field settles. The bolt also refuses to pass through phased ships, which is to say that it finds them in phase space and drags them back out.
+
+**In-game effect text:**
+
+> The ship it hits lunges uncontrollably along its own facing, from **450** speed for a frigate to **150** for a capital, and can't steer or throttle for **1 second**. Each hit has a **25%** chance to jam a phase cloak for **3 seconds**.
+>
+> The bolt also hits **phased ships**, which are knocked out of phase and always jammed.
+
+| Stat | Value |
+|---|---|
+| Damage | 500 Energy per shot |
+| Range | 900 |
+| Flux | 600 per shot |
+| Charge up / cooldown (s) | 1 / 7 |
+| Projectile speed | 1,100 |
+| Turn rate | 15 |
+| Base value | 125,000 credits |
+| Drop rarity | 0.4 |
+| How to get | salvage only (not from tech-mining), no blueprint |
+
+*- Tri-Tachyon phase pilot: "It doesn't matter where you go. It matters where you were facing."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#phase-shear-dash-cannon).
+
+### Abyssal Current Projector
+
+`sw_current` · Large Energy · 14 OP · role: Crowd Control
+
+A wide projector that sets up a standing current in local space, flowing toward a point partway along its beam. Ships beyond that point are drawn in; ships inside it are thrown back out. Small craft are tossed about like leaves. Capitals barely notice, which is the only reason anyone was willing to test it near one.
+
+**In-game effect text:**
+
+> While firing, every ship and fighter in a **50-degree** cone along the beam, friend or foe, is moved toward a point **55%** of the way out: pulled in from beyond it, pushed out from inside it. Fighters and frigates are flung; capitals barely drift.
+>
+> Stations and modules are not moved.
+
+| Stat | Value |
+|---|---|
+| Damage | 150 Energy DPS (beam) |
+| Range | 700 |
+| Flux | 700 per second |
+| Charge up / cooldown (s) | 0.3 / 0.3 |
+| Turn rate | 10 |
+| Base value | 180,000 credits |
+| Drop rarity | 0.4 |
+| How to get | salvage only (not from tech-mining), no blueprint |
+
+*- Abyssal survey log: "We followed the current. It followed us back."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#abyssal-current-projector).
+
 ## Secret Service Relic
 
 ### GR-890 Black Hole Generator
@@ -1378,6 +1752,37 @@ By reverse engineering the Tachyon and Devastator Lance the Syndicate have combi
 
 Design ideas for this weapon: [suggestions](design-suggestions.md#annihilator-hyperlance).
 
+### Carrion Cascade Torpedo
+
+`sw_carrion` · Large Missile · 18 OP · role: Kill Cascade
+
+Recovered from a Threat fabrication hull, the Carrion Cascade is less a torpedo than a seed. Its fragmentation warhead is ordinary enough. What it leaves inside a dead ship is not: a tangle of thread-like fabricators that strip the wreck for feedstock and, a moment later, burst out of it as a swarm of hunter-killers. The swarm does not distinguish between sides. It distinguishes only between near and far, and it is always closer to someone.
+
+**In-game effect text:**
+
+> If a torpedo hit destroys a ship, the wreck ruptures after **1.5 seconds** and launches one swarm missile per **1,500** of that ship's maximum hull (at least **3**, at most **12**), each dealing **300** fragmentation damage.
+>
+> Swarm missiles erupt in every direction and each hunts the nearest ship roughly ahead of it, friend or foe. A kill by a swarm missile ruptures once more, with half as many.
+
+| Stat | Value |
+|---|---|
+| Damage | 2,500 Fragmentation per shot |
+| Range | 2,000 |
+| Flux | none |
+| Charge up / cooldown (s) | 0 / 6 |
+| Ammo | 4 |
+| Projectile speed | 350 |
+| Turn rate | 10 |
+| AI hints | STRIKE,DO_NOT_CONSERVE |
+| Base value | 260,000 credits |
+| Drop rarity | 0.2 |
+| How to get | salvage and tech-mining, no blueprint |
+| Spawns | `sw_carrion_spawn` |
+
+*- Hegemony incident report: "Kill confirmed. Second kill confirmed. Third kill was the escort. Ours."*
+
+Design ideas for this weapon: [suggestions](design-suggestions.md#carrion-cascade-torpedo).
+
 ## Support weapons
 
 These have no OP cost and can't be mounted. Scripts spawn them as sub-munitions or decoration.
@@ -1386,6 +1791,7 @@ These have no OP cost and can't be mounted. Scripts spawn them as sub-munitions 
 |---|---|---|---|---|
 | `sw_lightsplinter` | Light Splinter Accelerator | `sw_lightspear` | 1,500 | 2,000 |
 | `sw_phalanx_single` | Phalanx (single) | `sw_supernova` | 3,300 | 2,500 |
+| `sw_carrion_spawn` | Carrion Swarm | `sw_carrion` | 300 | 1,500 |
 | `sw_titanium_glow` | Titanium Glow | `sw_titanium` | - | 1 |
 
 <!-- END GENERATED: weapons -->

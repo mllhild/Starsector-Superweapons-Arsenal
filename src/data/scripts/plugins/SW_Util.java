@@ -2,6 +2,7 @@ package data.scripts.plugins;
 
 import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
+import com.fs.starfarer.api.combat.ShipAPI.HullSize;
 import java.util.Map;
 import org.lwjgl.util.vector.Vector2f;
 
@@ -50,5 +51,36 @@ public final class SW_Util {
     public static Vector2f dir(float angleDeg) {
         double r = Math.toRadians(angleDeg);
         return new Vector2f((float) Math.cos(r), (float) Math.sin(r));
+    }
+
+    /**
+     * True for a ship that movement weapons may shove around: alive, not a station and not
+     * a module bolted to one (modules would tear away from their parent).
+     */
+    public static boolean isMovable(ShipAPI s) {
+        return isLive(s) && !s.isStation() && !s.isStationModule() && s.getParentStation() == null;
+    }
+
+    /** Pick a value by hull size: fighter, frigate, destroyer, cruiser, capital. */
+    public static float bySize(ShipAPI s, float fighter, float frigate, float destroyer, float cruiser, float capital) {
+        HullSize h = s.getHullSize();
+        if (h == HullSize.FIGHTER || s.isFighter()) return fighter;
+        if (h == HullSize.FRIGATE) return frigate;
+        if (h == HullSize.DESTROYER) return destroyer;
+        if (h == HullSize.CRUISER) return cruiser;
+        return capital;
+    }
+
+    /**
+     * Accelerate a ship along dir (any length) by force / mass for this frame, never more
+     * than maxAccel units per second squared. Heavy ships barely move, light ones fly.
+     */
+    public static void pull(ShipAPI s, Vector2f dir, float force, float maxAccel, float amount) {
+        float len = dir.length();
+        if (len <= 0.001f) return;
+        float accel = Math.min(maxAccel, force / Math.max(s.getMass(), 10f));
+        float k = accel * amount / len;
+        s.getVelocity().x += dir.x * k;
+        s.getVelocity().y += dir.y * k;
     }
 }

@@ -1,0 +1,20 @@
+{
+	"id":"riftwake_bolt",
+	"specClass":"projectile",
+	# Leaves a trail of slowing wake (RiftWakeOnFire / SW_RiftWakeManager).
+	"onFireEffect":"data.scripts.weapons.RiftWakeOnFire",
+	"spawnType":"BALLISTIC_AS_BEAM",
+	"collisionClass":"RAY",
+	"collisionClassByFighter":"RAY_FIGHTER",
+	"length":50.0,
+	"width":14,
+	"fadeTime":0.2,
+	"fringeColor":[180,20,70,255],
+	"coreColor":[255,210,230,230],
+	"glowColor":[180,20,70,120],
+	"glowRadius":30,
+	"hitGlowRadius":40,
+	"textureScrollSpeed":64.0,
+	"pixelsPerTexel":5.0,
+	"textureType":"ROUGH"
+}

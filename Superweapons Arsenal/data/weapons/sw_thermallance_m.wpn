@@ -1,0 +1,27 @@
+{
+	"specClass":"beam",
+	"id":"sw_thermallance_m",
+	"type":"ENERGY",
+	"size":"MEDIUM",
+	# Heat stacks on the target (ThermalLanceBeamEffect / SW_HeatManager).
+	"beamEffect":"data.scripts.weapons.ThermalLanceBeamEffect",
+	# Placeholder sprites (vanilla Phase Lance).
+	"turretSprite":"graphics/weapons/phase_beam_turret.png",
+	"turretGlowSprite":"graphics/weapons/phase_beam_turret_glow.png",
+	"hardpointSprite":"graphics/weapons/phase_beam_hardpoint.png",
+	"hardpointGlowSprite":"graphics/weapons/phase_beam_hardpoint_glow.png",
+	"turretOffsets":[15, 0],
+	"turretAngleOffsets":[0],
+	"hardpointOffsets":[23, 0],
+	"hardpointAngleOffsets":[0],
+	"fringeColor":[255,90,20,255],
+	"coreColor":[255,240,200,255],
+	"glowColor":[255,140,60,255],
+	"width":20.0,
+	"textureType":ROUGH,
+	"textureScrollSpeed":120.0,
+	"pixelsPerTexel":5.0,
+	"pierceSet":[PROJECTILE_FF,PROJECTILE_NO_FF,PROJECTILE_FIGHTER,MISSILE_FF,MISSILE_NO_FF],
+	"fireSoundOne":"laser_intro",
+	"fireSoundTwo":"phase_beam_loop",
+}

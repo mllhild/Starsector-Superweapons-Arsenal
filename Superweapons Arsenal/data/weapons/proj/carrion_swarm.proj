@@ -1,0 +1,45 @@
+{
+	"id":"carrion_swarm",
+	"specClass":"missile",
+	"missileType":"MISSILE",
+	# Kills by the swarm can rupture once more (CarrionOnHit). Steered by SW_CarrionSpawnAI.
+	"onHitEffect":"data.scripts.weapons.CarrionOnHit",
+	# Like a Threat fragment: no sprite, only the glowing engine.
+	"sprite":"graphics/fx/empty.png",
+	"size":[16,16],
+	"center":[8,8],
+	"collisionRadius":10,
+	# Hits every side: the swarm is indiscriminate.
+	"collisionClass":"MISSILE_FF",
+	"explosionColor":[255,230,80,255],
+	"explosionRadius":70,
+	"useHitGlowWhenDestroyed":true,
+	"dudProbabilityOnFlameout":0,
+	"armingTime":0,
+	"flameoutTime":0.5,
+	"noEngineGlowTime":0.5,
+	"fadeTime":0.5,
+	"engineSpec":{"turnAcc":600,
+				  "turnRate":160,
+				  "maxSpeed":550,
+				  "acc":900,
+				  "dec":300},
+	"engineSlots":[{"id":"ES1",
+					"loc":[0, 0],
+					"style":"CUSTOM",
+					"styleSpec":{
+						"mode":"QUAD_STRIP",
+						"engineColor":[255,230,80,255],
+						"contrailDuration":1,
+						"contrailWidthMult":1,
+						"contrailWidthAddedFractionAtEnd":2,
+						"contrailMinSeg":5,
+						"contrailMaxSpeedMult":0.5f,
+						"contrailAngularVelocityMult":0.5f,
+						"contrailColor":[155,155,70,80],
+						"type":"GLOW"
+					},
+					"width":10,
+					"length":50,
+					"angle":180.0}]
+}

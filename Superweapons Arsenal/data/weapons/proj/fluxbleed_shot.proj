@@ -1,0 +1,18 @@
+{
+	"id":"fluxbleed_shot",
+	"specClass":"projectile",
+	# Shield hits turn soft flux into hard flux (FluxBleedOnHit).
+	"onHitEffect":"data.scripts.weapons.FluxBleedOnHit",
+	"spawnType":"BALLISTIC",
+	"collisionClass":"PROJECTILE_FF",
+	"collisionClassByFighter":"PROJECTILE_FIGHTER",
+	"length":30.0,
+	"hitGlowRadius":30,
+	"width":5.0,
+	"fadeTime":0.2,
+	"fringeColor":[255,150,70,235],
+	"coreColor":[255,220,180,200],
+	"textureScrollSpeed":64.0,
+	"pixelsPerTexel":5.0,
+	"bulletSprite":"graphics/missiles/shell_large_yellow.png"
+}

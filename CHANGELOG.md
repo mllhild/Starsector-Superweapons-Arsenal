@@ -3,6 +3,10 @@
 Newest first. Add entries under **Unreleased** in the same pull request as the change; see [docs/releasing.md](docs/releasing.md#keeping-the-changelog) for the rules.
 
 ## Unreleased (3.1, planned)
+- New prototype weapons from the December 2026 brainstorm (details and descriptions in [docs/ideas/brainstorm-2026-12-prototypes.md](docs/ideas/brainstorm-2026-12-prototypes.md)). Numbers are first guesses for testing; sprites and sounds are borrowed from vanilla.
+  - Restricted: Flux Bleed Autocannon (medium ballistic), Gravitic Anchor Projector (medium energy), Thermal Lance and Thermal Lance Array (small and medium energy beams), Mirror-Image Decoy Launcher (small missile), Rebound Driver (medium ballistic), Rift Wake Projector (small energy).
+  - Syndicate Refit: Phase Shear Lance (large energy beam), Abyssal Tether (medium energy beam), Convulsive Pulse Cannon (medium ballistic), Hungering Anchor (large missile), Phase-Shear Dash Cannon (medium energy), Abyssal Current Projector (large energy beam).
+  - Secret Service Relic: Carrion Cascade Torpedo (large missile).
 - Fixes and changes from #18:
   - Long Fuse, drop pods, Mire, Phase Exciter and Phase Mine Layer now use your cursor as the aim point when you fly the ship yourself. They used to ignore it, so the Long Fuse always went off at full range.
   - Phase Mine Layer: the blast now also deals 1,500 energy and 1,500 EMP damage (ignoring shields) to every phase ship it catches, and forces the cloak straight to cooldown.

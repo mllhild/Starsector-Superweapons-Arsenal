@@ -28,6 +28,7 @@ DOCS = ROOT / "docs" / "content"
 SUPPORT_PARENT = {
     "sw_lightsplinter": "sw_lightspear",
     "sw_phalanx_single": "sw_supernova",
+    "sw_carrion_spawn": "sw_carrion",
     "sw_titanium_glow": "sw_titanium",
 }
 
