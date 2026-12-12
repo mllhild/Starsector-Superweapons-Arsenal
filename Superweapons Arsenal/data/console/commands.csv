@@ -1,0 +1,4 @@
+command,class,tags,syntax,help
+sw_AllWeapons,data.console.commands.SW_AllWeapons,"superweapons,cheat,campaign",sw_allweapons [optionalAmount],"Adds 20 (or the given amount) of every Superweapons Arsenal weapon to your fleet's cargo. Built-in system weapons are skipped."
+sw_AllShips,data.console.commands.SW_AllShips,"superweapons,cheat,campaign",sw_allships,"Adds one of every Superweapons Arsenal ship to your fleet, fitted with its default loadout."
+sw_AllVariants,data.console.commands.SW_AllVariants,"superweapons,cheat,campaign",sw_allvariants,"Adds one ship of every fully fitted variant from Superweapons Arsenal (including its loadouts on vanilla hulls) to your fleet."

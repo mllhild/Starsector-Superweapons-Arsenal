@@ -75,6 +75,16 @@ Optional:
 - **Not available:** shops, blueprints, and faction fleets. None of the weapons can be learned.
 - Tip: the [Slightly Better Techmining](https://www.patreon.com/posts/0-98a-mod-125459046) mod makes tech-mining finds more common.
 
+## Console commands (testing)
+
+With the [Console Commands](https://fractalsoftworks.com/forum/index.php?topic=4106.0) mod enabled, three extra commands are available in the campaign (they do nothing and need nothing when Console Commands is not installed):
+
+- `sw_AllWeapons [amount]`: adds 20 (or `amount`) of every Superweapons Arsenal weapon to your fleet's cargo.
+- `sw_AllShips`: adds every Superweapons Arsenal ship to your fleet with its default loadout.
+- `sw_AllVariants`: adds one ship of every fitted variant the mod ships, including its loadouts on vanilla hulls.
+
+The lists are read from the game at runtime, so new weapons, hulls and variants show up without editing the commands.
+
 ## Credits and permissions
 
 | Who | Versions | What |
@@ -94,6 +104,7 @@ Original description by Mira:
 | Path | What it is |
 |---|---|
 | `Superweapons Arsenal/` | The mod itself, exactly as it goes into the game's `mods` folder (`mod_info.json`, `data/`, `graphics/`, `sounds/`, `jars/`) |
+| `Superweapons Arsenal/data/console/` | Console Commands commands (`commands.csv` plus loose `.java` scripts the console compiles itself; keep them out of `data/scripts` and in plain Java 1.4 style, since the game's Janino 2.7 has no generics) |
 | `src/` | Java sources for the weapon effects, plugins and hullmods. Not loaded by the game; compiled into `jars/Superweapons.jar` |
 | `build.sh`, `build.ps1` | Compile `src/` into the jar |
 | `tools/` | Helper scripts, such as `gen_content_docs.py`, which regenerates the stat tables in `docs/content/` from the data files |
