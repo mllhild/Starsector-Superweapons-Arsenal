@@ -3,6 +3,7 @@
 Newest first. Add entries under **Unreleased** in the same pull request as the change; see [docs/releasing.md](docs/releasing.md#keeping-the-changelog) for the rules.
 
 ## Unreleased (3.1, planned)
+- Console Commands support: `sw_AllWeapons [amount]`, `sw_AllShips` and `sw_AllVariants` add every Superweapons weapon (20 each by default), ship (default loadout) or fitted variant to the player fleet. Campaign only; the lists are built at runtime from the mod's own data. Optional: nothing changes without Console Commands.
 - New prototype weapons from the December 2026 brainstorm (details and descriptions in [docs/ideas/brainstorm-2026-12-prototypes.md](docs/ideas/brainstorm-2026-12-prototypes.md)). Numbers are first guesses for testing; sprites and sounds are borrowed from vanilla.
   - Restricted: Flux Bleed Autocannon (medium ballistic), Gravitic Anchor Projector (medium energy), Thermal Lance and Thermal Lance Array (small and medium energy beams), Mirror-Image Decoy Launcher (small missile), Rebound Driver (medium ballistic), Rift Wake Projector (small energy).
   - Syndicate Refit: Phase Shear Lance (large energy beam), Abyssal Tether (medium energy beam), Convulsive Pulse Cannon (medium ballistic), Hungering Anchor (large missile), Phase-Shear Dash Cannon (medium energy), Abyssal Current Projector (large energy beam).
