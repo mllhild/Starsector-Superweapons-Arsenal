@@ -13,8 +13,8 @@ import org.lazywizard.lazylib.VectorUtils;
 import org.lwjgl.util.vector.Vector2f;
 
 /**
- * Swarm missile from a Carrion Cascade rupture. Indiscriminate: it hunts the nearest ship of
- * any side, preferring one within CONE degrees of the direction it erupted in, so a swarm
+ * Carrion torpedo copy from a Carrion Cascade rupture. It hunts the nearest enemy ship of
+ * its side, preferring one within CONE degrees of the direction it erupted in, so a swarm
  * fans out instead of piling onto one target. For BOOST_TIME seconds it turns BOOST_MULT
  * times faster than normal.
  */
@@ -45,7 +45,8 @@ public class SW_CarrionSpawnAI implements MissileAIPlugin, GuidedMissileAI {
     }
 
     private boolean valid(ShipAPI s) {
-        return SW_Util.isLive(s) && s != wreck && !s.isFighter() && !s.isPhased();
+        return SW_Util.isLive(s) && s != wreck && !s.isFighter() && !s.isPhased()
+                && s.getOwner() != missile.getOwner() && s.getOwner() != 100;
     }
 
     private ShipAPI pick(boolean preferCone) {

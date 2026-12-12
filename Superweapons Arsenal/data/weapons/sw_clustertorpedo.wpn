@@ -9,7 +9,6 @@
 	
     "hardpointSprite":"graphics/weapons/sw_cluster_turret.png",
 	
-	"everyFrameEffect":"data.scripts.weapons.ClusterTorpedoEveryFrame",
 	
     "hardpointOffsets": [
 		23,0,

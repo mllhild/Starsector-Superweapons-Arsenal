@@ -1,0 +1,29 @@
+{
+	"id":"sw_skimmer_core",
+	"specClass":"projectile",
+	"type":"ENERGY",
+	"size":"LARGE",
+	"projectileSpecId":"skimmer_trigger",
+
+	# Placeholder sprites (vanilla Tachyon Lance). The weapon is only a trigger: the projectile is removed at once.
+	"turretSprite":"graphics/weapons/tachyon_lance_turret_base.png",
+	"turretGlowSprite":"graphics/weapons/tachyon_lance_turret_glow.png",
+	"hardpointSprite":"graphics/weapons/tachyon_lance_hardpoint_base.png",
+	"hardpointGlowSprite":"graphics/weapons/tachyon_lance_hardpoint_glow.png",
+
+	"turretOffsets":[20,0],
+	"turretAngleOffsets":[0],
+	"hardpointOffsets":[30,0],
+	"hardpointAngleOffsets":[0],
+
+	"glowColor":[100,165,255,255],
+	"barrelMode":"ALTERNATING",
+	"animationType":"GLOW_AND_FLASH",
+	"muzzleFlashSpec":{"length":40.0,
+					   "spread":10.0,
+					   "particleSizeMin":10.0,
+					   "particleSizeRange":15.0,
+					   "particleDuration":0.15,
+					   "particleCount":12,
+					   "particleColor":[100,165,255,255]}
+}

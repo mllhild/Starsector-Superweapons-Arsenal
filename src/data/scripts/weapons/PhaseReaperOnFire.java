@@ -15,8 +15,8 @@ import data.scripts.plugins.SW_SkipchargePlugin;
  */
 public class PhaseReaperOnFire implements OnFireEffectPlugin {
 
-    public static final float PHASED_TIME = 0.6f;
-    public static final float REAL_TIME = 0.4f;
+    public static final float PHASED_TIME = 1f;
+    public static final float REAL_TIME = 1f;
 
     @Override
     public void onFire(DamagingProjectileAPI proj, WeaponAPI weapon, CombatEngineAPI engine) {

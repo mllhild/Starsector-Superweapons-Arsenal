@@ -3,6 +3,23 @@
 Newest first. Add entries under **Unreleased** in the same pull request as the change; see [docs/releasing.md](docs/releasing.md#keeping-the-changelog) for the rules.
 
 ## Unreleased (3.1, planned)
+- Fixes and changes from #22 (numbers are first guesses for testing):
+  - Fixed: adding the Phase Mine Layer crashed the game (its tooltip had more placeholders than values).
+  - Fixed: XC-T61 Cluster Torpedo ammo was pinned to 1, so Expanded Missile Racks and Missile Specialization did nothing. It now drops a 2 x 3 rectangle of mines every 500 units of flight (3 batches); the mines keep some of the torpedo's momentum. A hit on a ship drops no mines and instead deals double damage in 1.5 times the radius.
+  - Fixed: the Transit Ram Drive snapped to the far side of the first ship it met. It now keeps flying through until it reaches open space where it fits, so it can cross a whole cluster of ships.
+  - New: Refitted Phase Skimmer Drive (large energy, Syndicate Refit, 2 charges) and Phase Skimmer Drive Core Gun (large energy, Secret Service Relic, 3 charges): skim the ship 450 units like a Phase Skimmer, along its movement or along the gun's aim. Every use turns all soft flux into hard flux and can knock out the ship's own weapons and engines.
+  - New: Fanblade Flak Torpedo (medium missile, Restricted, 600 damage, bigger cone). The Fanblade missile now deals 300.
+  - Frigate Drop Capsule is now the Derelict Drop Capsule and always drops a Domain Picket drone. New: Remnant Drop Capsule (large missile, Syndicate Refit) drops a Glimmer for 90 seconds.
+  - Rift Wake Projector is now a slow, unguided, tough torpedo: Rift Wake Torpedo Rack (small, 4) and Rift Wake Torpedo Launcher (medium, 12), range 1,000. The wake starts clear of your ship, the torpedo glows while laying it, and a ship hit gets a wake patch and a 1,000 EMP burst from every side.
+  - Static Wake rockets: slower (450), and they now leave a short blue slowing wake that zaps enemies with weaker EMP.
+  - Skipcharge Torpedo is now a medium Reaper launcher (Typhoon frame, 6 unguided Reapers). Skipcharge and Phase Reaper skip 1 s phased / 1 s real, and the torpedo glows bright when phased and dim when not.
+  - Mire Field: bright rim on the edge and a green tint on slowed ships.
+  - Rebound Driver is now the Rebound Railgun: large, 1,200 range, 600 kinetic rail slug.
+  - Neoferric Octocoil and Recoil Hellbore shells shove the ship they hit with half their recoil.
+  - Carrion Cascade: 5,000 damage, 400 hitpoints. Kills release one full copy of the torpedo per 1,000 max hull, uncapped, and kills by copies cascade the same way; wrecks over 10,000 hull release them in waves of 10.
+  - Hungering Anchor: double damage, 40% healing, brighter and redder.
+  - XC-T45 Supernova: no proximity fuse or arming time, explodes on impact or at max range; slower charge and shards; a shockwave that slowly spreads to 5,000 units dealing energy and EMP damage; 1 round; stations take 50%.
+  - Phase Exciter: hum and purple lightning, and phased ships inside are 40% slower.
 - Console Commands support: `sw_AllWeapons [amount]`, `sw_AllShips` and `sw_AllVariants` add every Superweapons weapon (20 each by default), ship (default loadout) or fitted variant to the player fleet. Campaign only; the lists are built at runtime from the mod's own data. Optional: nothing changes without Console Commands.
 - New prototype weapons from the December 2026 brainstorm (details and descriptions in [docs/ideas/brainstorm-2026-12-prototypes.md](docs/ideas/brainstorm-2026-12-prototypes.md)). Numbers are first guesses for testing; sprites and sounds are borrowed from vanilla.
   - Restricted: Flux Bleed Autocannon (medium ballistic), Gravitic Anchor Projector (medium energy), Thermal Lance and Thermal Lance Array (small and medium energy beams), Mirror-Image Decoy Launcher (small missile), Rebound Driver (medium ballistic), Rift Wake Projector (small energy).

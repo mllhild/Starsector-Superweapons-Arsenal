@@ -10,8 +10,8 @@ import data.scripts.plugins.SW_CarrionCascade;
 import org.lwjgl.util.vector.Vector2f;
 
 /**
- * Carrion Cascade (primary torpedo and the swarm missiles it spawns): when a hit on a ship
- * kills it, the wreck ruptures and releases a new swarm (SW_CarrionCascade).
+ * Carrion Cascade (the torpedo and every copy of it a wreck releases): when a hit on a ship
+ * kills it, the wreck ruptures and releases a new swarm of copies (SW_CarrionCascade).
  */
 public class CarrionOnHit implements OnHitEffectPlugin {
 
@@ -22,7 +22,6 @@ public class CarrionOnHit implements OnHitEffectPlugin {
         ShipAPI ship = (ShipAPI) target;
         if (ship.isFighter() || ship.isStation() || ship.isStationModule()) return;
         int gen = SW_CarrionCascade.generationOf(proj);
-        if (gen >= SW_CarrionCascade.MAX_GENERATION) return;
-        engine.addPlugin(new SW_CarrionCascade(proj.getSource(), ship, gen + 1));
+        engine.addPlugin(new SW_CarrionCascade(proj.getSource(), ship, gen + 1, proj.getDamageAmount()));
     }
 }

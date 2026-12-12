@@ -5,28 +5,27 @@
 	"size":"MEDIUM",
 	"projectileSpecId":"skipcharge_torp",
 
-	# Placeholder sprites (vanilla Breach pod).
-	"turretSprite":"graphics/weapons/breach_srm_pod_turret.png",
-	"hardpointSprite":"graphics/weapons/breach_srm_pod_hardpoint.png",
+	# A medium Reaper launcher: placeholder sprites from the vanilla Typhoon Reaper Launcher.
+	"turretSprite":"graphics/weapons/typhoon_reaper_launcher_turret_base.png",
+	"hardpointSprite":"graphics/weapons/typhoon_reaper_launcher_hardpoint_base.png",
+	"hardpointOffsets":[20, 0],
+	"turretOffsets":[20, 0],
+	"hardpointAngleOffsets":[0],
+	"turretAngleOffsets":[0],
 
-	"turretOffsets":[9,-10, 11,-5, 13,0, 11,5, 9,10],
-	"turretAngleOffsets":[0,0,0,0,0],
-	"hardpointOffsets":[9,-10, 11,-5, 13,0, 11,5, 9,10],
-	"hardpointAngleOffsets":[0,0,0,0,0],
-
-	"barrelMode":"ALTERNATING",
+	"barrelMode":"LINKED",
 	"animationType":"SMOKE",
-	"renderHints":[RENDER_LOADED_MISSILES],
 	"interruptibleBurst":false,
-	"smokeSpec":{"particleSizeMin":15.0,
-				 "particleSizeRange":15.0,
-				 "cloudParticleCount":4,
-				 "cloudDuration":1.0,
+	"displayArcRadius":1000,
+	"smokeSpec":{"particleSizeMin":10.0,
+				 "particleSizeRange":12.0,
+				 "cloudParticleCount":10,
+				 "cloudDuration":2.5,
 				 "cloudRadius":10.0,
-				 "blowbackParticleCount":4,
+				 "blowbackParticleCount":8,
 				 "blowbackDuration":2.0,
-				 "blowbackLength":30.0,
+				 "blowbackLength":18.0,
 				 "blowbackSpread":10.0,
 				 "particleColor":[150,110,200,120]},
-	"fireSoundTwo":"atropos_fire"
+	"fireSoundTwo":"reaper_fire"
 }

@@ -1,6 +1,8 @@
 {
 	"id":"octocoil_shell",
 	"specClass":"projectile",
+	# Shoves what it hits with half the recoil impulse (RecoilPushOnHit).
+	"onHitEffect":"data.scripts.weapons.RecoilPushOnHit",
 	"spawnType":"BALLISTIC",
 	"collisionClass":"PROJECTILE_FF",
 	"collisionClassByFighter":"PROJECTILE_FIGHTER",
