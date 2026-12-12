@@ -25,6 +25,6 @@
 					   "particleDuration":0.75,
 					   "particleCount":60,
 					   "particleColor":[255,140,70,245]},
-	"projectileSpecId":"hellbore_shot",
+	"projectileSpecId":"recoilhellbore_shot",
 	"fireSoundTwo":"hellbore_fire"
 }

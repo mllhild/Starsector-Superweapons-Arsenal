@@ -9,32 +9,36 @@ import data.scripts.plugins.SW_DropPodPlugin;
 import data.scripts.plugins.SW_Util;
 
 /**
- * Drop pod launchers. The medium launcher always carries a Talon wing, the large one a
- * whole frigate rolled from a fixed list of common vanilla designs.
+ * Drop pod launchers. The Squadron Drop Pod always carries a Talon wing, the Derelict Drop
+ * Capsule a Domain Explorarium Picket drone, and the Remnant Drop Capsule a Glimmer.
  */
 public class DropPodOnFire implements OnFireEffectPlugin {
 
     /** Fighter wing for the Squadron Drop Pod: always Talons. */
     public static final String[] WINGS = { "talon_wing" };
-    /** Frigate variants for the Frigate Drop Capsule. */
-    public static final String[] FRIGATES = {
-            "lasher_Assault", "wolf_Assault", "hound_Standard", "centurion_Assault", "cerberus_Standard",
-            "kite_Interceptor", "vigilance_Standard", "brawler_Assault", "tempest_Attack", "scarab_Experimental",
-            "monitor_Escort", "omen_PD",
-    };
+    /** Derelict Drop Capsule (weapon id kept as sw_droppod_frigate for old saves): a Picket. */
+    public static final String DERELICT = "picket_Assault";
+    /** Remnant Drop Capsule: a Glimmer. */
+    public static final String REMNANT = "glimmer_Assault";
 
     public static final float WING_LIFETIME = 45f;
     public static final float FRIGATE_LIFETIME = 60f;
+    public static final float REMNANT_LIFETIME = 90f;
     /** Combat readiness the dropped frigates start with. */
     public static final float FRIGATE_CR = 0.6f;
 
     @Override
     public void onFire(DamagingProjectileAPI proj, WeaponAPI weapon, CombatEngineAPI engine) {
         ShipAPI ship = weapon.getShip();
-        boolean frigate = weapon.getSize() == WeaponAPI.WeaponSize.LARGE;
-        String[] pool = frigate ? FRIGATES : WINGS;
-        String id = pool[(int) (Math.random() * pool.length)];
-        engine.addPlugin(new SW_DropPodPlugin(proj, ship, SW_Util.aimPoint(engine, ship), id,
-                frigate ? FRIGATE_LIFETIME : WING_LIFETIME, frigate ? FRIGATE_CR : -1f));
+        String id;
+        float life, cr;
+        if ("sw_droppod_remnant".equals(weapon.getId())) {
+            id = REMNANT; life = REMNANT_LIFETIME; cr = FRIGATE_CR;
+        } else if ("sw_droppod_frigate".equals(weapon.getId())) {
+            id = DERELICT; life = FRIGATE_LIFETIME; cr = FRIGATE_CR;
+        } else {
+            id = WINGS[(int) (Math.random() * WINGS.length)]; life = WING_LIFETIME; cr = -1f;
+        }
+        engine.addPlugin(new SW_DropPodPlugin(proj, ship, SW_Util.aimPoint(engine, ship), id, life, cr));
     }
 }

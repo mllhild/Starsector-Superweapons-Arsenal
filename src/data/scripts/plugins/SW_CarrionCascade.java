@@ -15,26 +15,30 @@ import org.lwjgl.util.vector.Vector2f;
  * Carrion Cascade rupture.
  *
  * Watches a ship that was just hit. If it dies within KILL_WINDOW seconds the hit counts as
- * the killing blow: after RUPTURE_DELAY the wreck bursts and launches swarm missiles in
- * evenly spread directions. Each one prefers the nearest ship (any side) roughly in its
- * launch direction and turns hard for the first seconds (SW_CarrionSpawnAI).
+ * the killing blow: after RUPTURE_DELAY the wreck bursts and launches copies of the Carrion
+ * torpedo (same weapon, same stats, the same damage as the torpedo that made the kill) in
+ * evenly spread directions. Each one prefers the nearest enemy roughly in its launch
+ * direction and turns hard for the first seconds (SW_CarrionSpawnAI).
  *
- * Count: maxHull / HULL_PER_MISSILE, between MIN and MAX, for a kill by the torpedo
- * (generation 1). A kill by a swarm missile (generation 2) releases half as many, and
- * swarm missiles born from that do not rupture again.
+ * Count: one copy per HULL_PER_MISSILE of the wreck's max hull, at least MIN_MISSILES, no
+ * upper limit. A kill by a copy ruptures exactly like a kill by the original, so the
+ * cascade can keep going as long as it keeps killing. Wrecks over WAVE_HULL max hull let
+ * their copies out in waves of WAVE_SIZE, WAVE_INTERVAL seconds apart.
  */
 public class SW_CarrionCascade extends BaseEveryFrameCombatPlugin {
 
-    public static final String SPAWN_WEAPON = "sw_carrion_spawn";
+    /** The copies are the torpedo itself. (sw_carrion_spawn is no longer used.) */
+    public static final String SPAWN_WEAPON = "sw_carrion";
     public static final String GEN_KEY = "sw_carrion_gen";
     public static final String BURST_KEY = "sw_carrion_burst";
-    public static final int MAX_GENERATION = 2;
 
     public static final float KILL_WINDOW = 0.35f;
     public static final float RUPTURE_DELAY = 1.5f;
-    public static final float HULL_PER_MISSILE = 1500f;
+    public static final float HULL_PER_MISSILE = 1000f;
     public static final int MIN_MISSILES = 3;
-    public static final int MAX_MISSILES = 12;
+    public static final float WAVE_HULL = 10000f;
+    public static final int WAVE_SIZE = 10;
+    public static final float WAVE_INTERVAL = 0.6f;
 
     private static final Color THREAD = new Color(255, 230, 90, 255);
     private static final Color ROT = new Color(140, 110, 40, 200);
@@ -42,14 +46,20 @@ public class SW_CarrionCascade extends BaseEveryFrameCombatPlugin {
     private final ShipAPI source;
     private final ShipAPI victim;
     private final int generation;
+    private final float damage;
     private float t = 0f;
     private boolean killed = false;
     private float fx = 0f;
+    private int total = -1;
+    private int released = 0;
+    private float waveTimer = 0f;
+    private float offset = 0f;
 
-    public SW_CarrionCascade(ShipAPI source, ShipAPI victim, int generation) {
+    public SW_CarrionCascade(ShipAPI source, ShipAPI victim, int generation, float damage) {
         this.source = source;
         this.victim = victim;
         this.generation = generation;
+        this.damage = damage;
     }
 
     public static int generationOf(DamagingProjectileAPI proj) {
@@ -57,11 +67,9 @@ public class SW_CarrionCascade extends BaseEveryFrameCombatPlugin {
         return g instanceof Integer ? (Integer) g : 0;
     }
 
-    public static int missilesFor(ShipAPI ship, int generation) {
+    public static int missilesFor(ShipAPI ship) {
         int n = Math.round(ship.getMaxHitpoints() / HULL_PER_MISSILE);
-        n = Math.max(MIN_MISSILES, Math.min(MAX_MISSILES, n));
-        if (generation > 1) n = (n + 1) / 2;
-        return n;
+        return Math.max(MIN_MISSILES, n);
     }
 
     @Override
@@ -98,19 +106,30 @@ public class SW_CarrionCascade extends BaseEveryFrameCombatPlugin {
         }
         if (t < RUPTURE_DELAY) return;
 
-        rupture(engine, loc, r);
-        engine.removePlugin(this);
+        if (total < 0) {
+            total = missilesFor(victim);
+            offset = (float) Math.random() * 360f;
+            engine.spawnExplosion(loc, new Vector2f(victim.getVelocity()), THREAD, r * 1.2f, 0.8f);
+            Global.getSoundPlayer().playSound("mine_explosion", 1f, 1f, loc, new Vector2f());
+            waveTimer = WAVE_INTERVAL; // first wave right away
+        }
+        boolean waves = victim.getMaxHitpoints() > WAVE_HULL;
+        waveTimer += amount;
+        if (waveTimer >= WAVE_INTERVAL) {
+            waveTimer = 0f;
+            int n = waves ? Math.min(WAVE_SIZE, total - released) : total - released;
+            release(engine, loc, r, n);
+        }
+        if (released >= total) engine.removePlugin(this);
     }
 
-    private void rupture(CombatEngineAPI engine, Vector2f loc, float r) {
-        int n = missilesFor(victim, generation);
-        engine.spawnExplosion(loc, new Vector2f(victim.getVelocity()), THREAD, r * 1.2f, 0.8f);
-        Global.getSoundPlayer().playSound("mine_explosion", 1f, 1f, loc, new Vector2f());
-
-        float offset = (float) Math.random() * 360f;
+    private void release(CombatEngineAPI engine, Vector2f loc, float r, int n) {
         int owner = source != null ? source.getOwner() : victim.getOriginalOwner();
-        for (int i = 0; i < n; i++) {
-            float angle = offset + i * 360f / n + MathUtils.getRandomNumberInRange(-8f, 8f);
+        for (int k = 0; k < n; k++) {
+            int i = released++;
+            // Spread every copy evenly around the wreck, and stagger the waves.
+            float angle = offset + i * 360f / Math.min(total, WAVE_SIZE) + (i / WAVE_SIZE) * 17f
+                    + MathUtils.getRandomNumberInRange(-8f, 8f);
             Vector2f dir = SW_Util.dir(angle);
             Vector2f p = new Vector2f(loc.x + dir.x * r * 0.5f, loc.y + dir.y * r * 0.5f);
             Vector2f vel = new Vector2f(victim.getVelocity().x + dir.x * 150f, victim.getVelocity().y + dir.y * 150f);
@@ -118,8 +137,10 @@ public class SW_CarrionCascade extends BaseEveryFrameCombatPlugin {
             if (!(o instanceof MissileAPI)) continue;
             MissileAPI m = (MissileAPI) o;
             m.setOwner(owner);
+            m.setDamageAmount(damage);
             m.setCustomData(GEN_KEY, generation);
             m.setMissileAI(new SW_CarrionSpawnAI(m, angle, victim));
         }
+        if (n > 0) Global.getSoundPlayer().playSound("seeker_fragment_fire", 0.8f, 1f, loc, new Vector2f());
     }
 }

@@ -1,8 +1,10 @@
 {
 	"id":"supernova_charge",
 	"specClass":"missile",	
-	"missileType":"ROCKET", # unguided: flies straight until it splits
+	"missileType":"ROCKET", # unguided: flies straight until it detonates
 	"onHitEffect":"data.scripts.weapons.SupernovaOnHit",
+	# No proximity fuse: detonates on impact, when shot down or at max range (SW_SupernovaPlugin).
+	"onFireEffect":"data.scripts.weapons.SupernovaOnFire",
 	
 	"sprite":"graphics/missiles/sw_supernova.png",
 	"size":[1,1],	

@@ -29,7 +29,11 @@ public class SW_MireField extends SW_AreaField {
     private static final String KEY = "sw_mire_field";
     private static final Color MUD = new Color(90, 140, 90, 255);
 
+    private static final Color RIM = new Color(150, 230, 120, 255);
+    private static final Color SLOWED = new Color(120, 200, 90, 90);
+
     private float fx = 0f;
+    private float rim = 0f;
 
     public SW_MireField(DamagingProjectileAPI proj, ShipAPI source, Vector2f aim) {
         super(proj, source, aim);
@@ -65,6 +69,8 @@ public class SW_MireField extends SW_AreaField {
 
     @Override
     protected void whileInside(CombatEngineAPI engine, ShipAPI s, float amount) {
+        // Tint everything that is stuck in the mire so it's obvious who is slowed.
+        s.setJitterUnder(this, SLOWED, 1f, 3, s.getCollisionRadius() * 0.1f + 4f);
         ShipSystemAPI sys = s.getSystem();
         if (!isMovementSystem(sys)) return;
         s.blockCommandForOneFrame(ShipCommand.USE_SYSTEM);
@@ -85,12 +91,26 @@ public class SW_MireField extends SW_AreaField {
 
     @Override
     protected void draw(CombatEngineAPI engine, float amount, float fade) {
+        // Murky fill.
         fx += amount;
-        while (fx > 0.07f) {
-            fx -= 0.07f;
+        while (fx > 0.05f) {
+            fx -= 0.05f;
             Vector2f p = MathUtils.getRandomPointInCircle(center, RADIUS * 0.9f);
-            engine.addNebulaParticle(p, MathUtils.getRandomPointInCircle(new Vector2f(), 10f), 180f, 1.4f, 0.2f, 0.4f, 2f,
-                    new Color(60, 100, 60, (int) (70 * fade)));
+            engine.addNebulaParticle(p, MathUtils.getRandomPointInCircle(new Vector2f(), 10f), 200f, 1.4f, 0.2f, 0.4f, 2f,
+                    new Color(70, 120, 60, (int) (100 * fade)));
+            if (Math.random() < 0.4) {
+                engine.addNegativeNebulaParticle(MathUtils.getRandomPointInCircle(center, RADIUS * 0.8f), new Vector2f(),
+                        160f, 1.3f, 0.2f, 0.4f, 1.5f, new Color(120, 60, 140, (int) (50 * fade)));
+            }
+        }
+        // Bright rim so the edge of the slow area is easy to read.
+        rim += amount;
+        while (rim > 0.02f) {
+            rim -= 0.02f;
+            Vector2f p = MathUtils.getPointOnCircumference(center, RADIUS, (float) Math.random() * 360f);
+            Vector2f drift = Vector2f.sub(center, p, null);
+            drift.scale(0.03f);
+            engine.addSmoothParticle(p, drift, MathUtils.getRandomNumberInRange(25f, 45f), 0.8f * fade, 1f, RIM);
         }
     }
 }

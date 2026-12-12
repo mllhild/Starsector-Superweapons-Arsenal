@@ -24,24 +24,43 @@ import org.lwjgl.util.vector.Vector2f;
  * inside the cone, or when it runs out of fuel. Everything in the cone takes
  * CONE_DAMAGE fragmentation damage once: enemy missiles, enemy ships, and fighters of
  * BOTH sides (the fragments don't check transponders).
+ *
+ * The Fanblade Flak Torpedo uses the same plugin with a longer, wider, harder-hitting cone
+ * (the TORP_ constants).
  */
 public class SW_FanbladePlugin extends SW_BurstTracker {
 
     public static final float CONE_RANGE = 700f;
     public static final float CONE_HALF_ANGLE = 30f;
     public static final float FUSE_RANGE = 300f;
-    public static final float CONE_DAMAGE = 150f;
+    public static final float CONE_DAMAGE = 300f;
+
+    public static final float TORP_CONE_RANGE = 900f;
+    public static final float TORP_CONE_HALF_ANGLE = 40f;
+    public static final float TORP_FUSE_RANGE = 350f;
+    public static final float TORP_CONE_DAMAGE = 600f;
+
+    private final float coneRange, halfAngle, fuseRange, damage;
 
     private static final Color SPARK = new Color(255, 210, 140, 255);
 
     public SW_FanbladePlugin(DamagingProjectileAPI proj, ShipAPI source) {
+        this(proj, source, CONE_RANGE, CONE_HALF_ANGLE, FUSE_RANGE, CONE_DAMAGE);
+    }
+
+    public SW_FanbladePlugin(DamagingProjectileAPI proj, ShipAPI source, float coneRange, float halfAngle,
+                             float fuseRange, float damage) {
         super(proj, source, null);
+        this.coneRange = coneRange;
+        this.halfAngle = halfAngle;
+        this.fuseRange = fuseRange;
+        this.damage = damage;
     }
 
     private boolean inCone(Vector2f origin, float facing, Vector2f p, float range) {
         if (MathUtils.getDistance(origin, p) > range) return false;
         float angle = VectorUtils.getAngle(origin, p);
-        return Math.abs(MathUtils.getShortestRotation(facing, angle)) <= CONE_HALF_ANGLE;
+        return Math.abs(MathUtils.getShortestRotation(facing, angle)) <= halfAngle;
     }
 
     @Override
@@ -50,15 +69,15 @@ public class SW_FanbladePlugin extends SW_BurstTracker {
         float facing = proj.getFacing();
         int side = proj.getOwner();
         boolean trigger = false;
-        for (ShipAPI s : CombatUtils.getShipsWithinRange(at, FUSE_RANGE)) {
-            if (s.getOwner() != side && SW_Util.isLive(s) && !s.isPhased() && inCone(at, facing, s.getLocation(), FUSE_RANGE + s.getCollisionRadius())) {
+        for (ShipAPI s : CombatUtils.getShipsWithinRange(at, fuseRange)) {
+            if (s.getOwner() != side && SW_Util.isLive(s) && !s.isPhased() && inCone(at, facing, s.getLocation(), fuseRange + s.getCollisionRadius())) {
                 trigger = true;
                 break;
             }
         }
         if (!trigger) {
-            for (MissileAPI m : CombatUtils.getMissilesWithinRange(at, FUSE_RANGE)) {
-                if (m.getOwner() != side && inCone(at, facing, m.getLocation(), FUSE_RANGE)) {
+            for (MissileAPI m : CombatUtils.getMissilesWithinRange(at, fuseRange)) {
+                if (m.getOwner() != side && inCone(at, facing, m.getLocation(), fuseRange)) {
                     trigger = true;
                     break;
                 }
@@ -77,28 +96,28 @@ public class SW_FanbladePlugin extends SW_BurstTracker {
         float facing = lastFacing;
 
         List<CombatEntityAPI> hit = new ArrayList<>();
-        for (ShipAPI s : CombatUtils.getShipsWithinRange(loc, CONE_RANGE)) {
+        for (ShipAPI s : CombatUtils.getShipsWithinRange(loc, coneRange)) {
             if (!SW_Util.isLive(s) || s.isPhased()) continue;
             if (s.isFighter()) {
-                if (inCone(loc, facing, s.getLocation(), CONE_RANGE)) hit.add(s);
+                if (inCone(loc, facing, s.getLocation(), coneRange)) hit.add(s);
             } else if (s.getOwner() != side) {
                 Vector2f near = CollisionUtils.getNearestPointOnBounds(loc, s);
-                if (inCone(loc, facing, near, CONE_RANGE)) hit.add(s);
+                if (inCone(loc, facing, near, coneRange)) hit.add(s);
             }
         }
-        for (MissileAPI m : CombatUtils.getMissilesWithinRange(loc, CONE_RANGE)) {
-            if (m != proj && m.getOwner() != side && inCone(loc, facing, m.getLocation(), CONE_RANGE)) hit.add(m);
+        for (MissileAPI m : CombatUtils.getMissilesWithinRange(loc, coneRange)) {
+            if (m != proj && m.getOwner() != side && inCone(loc, facing, m.getLocation(), coneRange)) hit.add(m);
         }
         for (CombatEntityAPI e : hit) {
             Vector2f p = e instanceof ShipAPI && !((ShipAPI) e).isFighter()
                     ? CollisionUtils.getNearestPointOnBounds(loc, e) : e.getLocation();
-            engine.applyDamage(e, p, CONE_DAMAGE, DamageType.FRAGMENTATION, 0f, false, false, source, true);
+            engine.applyDamage(e, p, damage, DamageType.FRAGMENTATION, 0f, false, false, source, true);
         }
 
         for (int i = 0; i < 60; i++) {
-            float a = facing + MathUtils.getRandomNumberInRange(-CONE_HALF_ANGLE, CONE_HALF_ANGLE);
+            float a = facing + MathUtils.getRandomNumberInRange(-halfAngle, halfAngle);
             Vector2f v = SW_Util.dir(a);
-            v.scale(MathUtils.getRandomNumberInRange(CONE_RANGE * 0.8f, CONE_RANGE * 2f));
+            v.scale(MathUtils.getRandomNumberInRange(coneRange * 0.8f, coneRange * 2f));
             engine.addHitParticle(loc, v, MathUtils.getRandomNumberInRange(4f, 9f), 1f, 0.45f, SPARK);
         }
         engine.spawnExplosion(loc, new Vector2f(), SPARK, 60f, 0.4f);

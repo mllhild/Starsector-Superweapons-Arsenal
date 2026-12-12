@@ -21,6 +21,11 @@ import com.fs.starfarer.api.combat.listeners.ApplyDamageResultAPI;
 import org.lazywizard.lazylib.MathUtils;
 import org.lwjgl.util.vector.Vector2f;
 
+/**
+ * XC-T45 Supernova charge hitting something. The splash is shared with SW_SupernovaPlugin,
+ * which also handles the detonation at the end of the charge's flight, the slow shards and
+ * the expanding shockwave.
+ */
 public class SupernovaOnHit implements OnHitEffectPlugin {
 
     private static final float SPLASH_RANGE = 350f;
@@ -29,96 +34,69 @@ public class SupernovaOnHit implements OnHitEffectPlugin {
     private static final Vector2f ZERO = new Vector2f();
 
 
+    @Override
     public void onHit(DamagingProjectileAPI projectile,
             CombatEntityAPI target,
             Vector2f point,
             boolean shieldHit,
-            ApplyDamageResultAPI damageResult, 
+            ApplyDamageResultAPI damageResult,
             CombatEngineAPI engine)
 	{
-        if (target == null || point == null) {
+        if (target == null || point == null || target instanceof MissileAPI) {
             return;
         }
-		List<ShipAPI> SPLASH_TARGETS = new ArrayList<>();
-		List<MissileAPI> SPLASH_MISSILES = new ArrayList<>();
-		float DAMAGE = projectile.getDamageAmount();
-           
-		if (!(target instanceof MissileAPI)){
-			for (ShipAPI Starget : CombatUtils.getShipsWithinRange(point, SPLASH_RANGE))
-				if (Starget != target)
-					SPLASH_TARGETS.add(Starget);
-		
-			for (MissileAPI Missile : CombatUtils.getMissilesWithinRange(point, SPLASH_RANGE))
-				if (Missile.getWeapon() != null){
-					if (Missile.getWeapon().getSpec() != null)
-						if(!Missile.getWeapon().getSpec().hasTag("supernova"))
-							SPLASH_MISSILES.add(Missile);
-				}
-				else
-					SPLASH_MISSILES.add(Missile);
-		
-			for (CombatEntityAPI Missile : SPLASH_MISSILES)
-				engine.applyDamage(Missile , point, DAMAGE, DamageType.ENERGY, 0f, false, false, projectile.getSource(), true);
-		
-			for (ShipAPI Starget : SPLASH_TARGETS){
-				for (int i = 0; i < 5; i++){
-					if (!Starget.isStationModule()){
-						engine.spawnEmpArc(projectile.getSource(), point, Starget, Starget,
-							DamageType.ENERGY,
-							DAMAGE /5f,
-							0f, // emp 
-							100000f, // max range 
-							"Phalanx_Explode",
-							0f, // thickness
-							COLOR1,
-							COLOR1.brighter());
-					}
-					else{
-						engine.spawnEmpArc(projectile.getSource(), point, Starget, Starget,
-							DamageType.ENERGY,
-							DAMAGE /15f,
-							0f, // emp 
-							100000f, // max range 
-							"Phalanx_Explode",
-							0f, // thickness
-							COLOR1,
-							COLOR1.brighter());
-					}
-				}
-			}
-			
-			RippleDistortion ripple = new RippleDistortion(point, ZERO);
-					ripple.setSize(1000f);
-					ripple.setIntensity(200f);
-					ripple.setFrameRate(30f);
-					ripple.fadeInSize(0.8f);
-					ripple.fadeOutIntensity(0.5f);
-					
-			engine.spawnExplosion(point, ZERO, COLOR1, 1000f, 1.5f);
-			engine.spawnExplosion(point, ZERO, COLOR2, 650f, 0.7f);
-			Global.getSoundPlayer().playSound("Phalanx_Explode", 1f, 1f, point, ZERO);
-			DistortionShader.addDistortion(ripple);
-			
-			for (int i = 0; i < 6; i++){
-				
-				float Offset = 300f;
-				float RotationAmount = 60 * i + (float) Math.random() * 25f;
-				
-				Vector2f Loc = new Vector2f(point.x + Offset, point.y);
-				Loc = VectorUtils.rotateAroundPivot(Loc, point, RotationAmount, Loc);
-				
-				Vector2f targetOffset = MathUtils.getRandomPointOnCircumference(Loc, 130f);
-				
-				engine.spawnEmpArc(projectile.getSource(), Loc , null, new SimpleEntity(targetOffset), 
-					DamageType.ENERGY, 
-					0f,
-					0f, 
-					100000f,
-					null,
-					50f,
-					COLOR2,
-					COLOR2.brighter());
-				}
-		}
+		splash(engine, projectile.getSource(), point, projectile.getDamageAmount(), target);
+		data.scripts.plugins.SW_SupernovaPlugin.markHit(projectile);
     }
+
+	/**
+	 * The charge's splash: every other ship within SPLASH_RANGE takes the charge's damage as five
+	 * energy arcs (stations and station modules half of it), every missile in range (other than
+	 * Supernova charges) takes it outright. directTarget is the ship the charge hit, if any.
+	 */
+	public static void splash(CombatEngineAPI engine, ShipAPI source, Vector2f point, float DAMAGE, CombatEntityAPI directTarget) {
+		for (MissileAPI Missile : CombatUtils.getMissilesWithinRange(point, SPLASH_RANGE)) {
+			if (Missile.getWeapon() != null && Missile.getWeapon().getSpec() != null
+					&& Missile.getWeapon().getSpec().hasTag("supernova")) continue;
+			engine.applyDamage(Missile, point, DAMAGE, DamageType.ENERGY, 0f, false, false, source, true);
+		}
+
+		for (ShipAPI Starget : CombatUtils.getShipsWithinRange(point, SPLASH_RANGE)) {
+			if (Starget == directTarget) continue;
+			float perArc = DAMAGE / 5f;
+			if (Starget.isStation() || Starget.isStationModule()) perArc *= data.scripts.plugins.SW_SupernovaPlugin.STATION_DAMAGE_MULT;
+			for (int i = 0; i < 5; i++){
+				engine.spawnEmpArc(source, point, Starget, Starget,
+					DamageType.ENERGY,
+					perArc,
+					0f, // emp
+					100000f, // max range
+					"Phalanx_Explode",
+					0f, // thickness
+					COLOR1,
+					COLOR1.brighter());
+			}
+		}
+
+		RippleDistortion ripple = new RippleDistortion(point, ZERO);
+		ripple.setSize(1000f);
+		ripple.setIntensity(200f);
+		ripple.setFrameRate(30f);
+		ripple.fadeInSize(0.8f);
+		ripple.fadeOutIntensity(0.5f);
+
+		engine.spawnExplosion(point, ZERO, COLOR1, 1000f, 1.5f);
+		engine.spawnExplosion(point, ZERO, COLOR2, 650f, 0.7f);
+		Global.getSoundPlayer().playSound("Phalanx_Explode", 1f, 1f, point, ZERO);
+		DistortionShader.addDistortion(ripple);
+
+		for (int i = 0; i < 6; i++){
+			float RotationAmount = 60 * i + (float) Math.random() * 25f;
+			Vector2f Loc = new Vector2f(point.x + 300f, point.y);
+			Loc = VectorUtils.rotateAroundPivot(Loc, point, RotationAmount, Loc);
+			Vector2f targetOffset = MathUtils.getRandomPointOnCircumference(Loc, 130f);
+			engine.spawnEmpArc(source, Loc , null, new SimpleEntity(targetOffset),
+				DamageType.ENERGY, 0f, 0f, 100000f, null, 50f, COLOR2, COLOR2.brighter());
+		}
+	}
 }

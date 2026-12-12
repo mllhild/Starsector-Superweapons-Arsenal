@@ -4,7 +4,6 @@
 	"plugins":{
 		"SW_BFGBehaviour":"data.scripts.plugins.SW_BFGBehaviour",
 		"SW_BlackHolePlugin":"data.scripts.plugins.SW_BlackHolePlugin",
-		"SW_ClusterDetonator":"data.scripts.plugins.SW_ClusterDetonator",
 		"SW_LightningStormScript":"data.scripts.plugins.SW_LightningStormScript",
 		"SW_NovaXBehaviour":"data.scripts.plugins.SW_NovaXBehaviour",
 		"SW_PhotonTrackerPlugin":"data.scripts.plugins.SW_PhotonTrackerPlugin",

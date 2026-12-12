@@ -4,6 +4,8 @@
     "missileType":"ROCKET",
     "sprite":"graphics/missiles/sw_cluster_torpedo.png",
 	"onHitEffect":"data.scripts.weapons.ClusterTorpedoOnHit",
+	# Drops its mine batches in flight (ClusterTorpedoOnFire).
+	"onFireEffect":"data.scripts.weapons.ClusterTorpedoOnFire",
     "size":[20,41],
     "center":[10,23],
     "collisionRadius":30,

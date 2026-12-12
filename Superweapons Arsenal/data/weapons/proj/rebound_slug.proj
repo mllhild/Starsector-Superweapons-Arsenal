@@ -1,18 +1,20 @@
 {
 	"id":"rebound_slug",
 	"specClass":"projectile",
-	# Ricochets off shields (ReboundOnHit).
+	# Railgun slug that ricochets off shields (ReboundOnHit).
 	"onHitEffect":"data.scripts.weapons.ReboundOnHit",
-	"spawnType":"BALLISTIC",
-	"collisionClass":"PROJECTILE_FF",
-	"collisionClassByFighter":"PROJECTILE_FIGHTER",
-	"length":40.0,
-	"hitGlowRadius":50,
-	"width":8.0,
+	"spawnType":"BALLISTIC_AS_BEAM",
+	"collisionClass":"RAY",
+	"collisionClassByFighter":"RAY_FIGHTER",
+	"length":120.0,
+	"width":10,
 	"fadeTime":0.2,
-	"fringeColor":[180,220,255,225],
-	"coreColor":[240,250,255,200],
+	"fringeColor":[150,200,255,255],
+	"coreColor":[240,250,255,240],
+	"glowColor":[150,200,255,120],
+	"glowRadius":35,
+	"hitGlowRadius":70,
 	"textureScrollSpeed":64.0,
 	"pixelsPerTexel":5.0,
-	"bulletSprite":"graphics/missiles/shell_gauss_cannon.png"
+	"textureType":"SMOOTH"
 }

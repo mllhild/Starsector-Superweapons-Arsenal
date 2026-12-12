@@ -1,0 +1,43 @@
+{
+	"id":"riftwake_torp",
+	"specClass":"missile",
+	"missileType":"ROCKET",
+	# Unguided. Lays a slowing wake once clear of the launcher and glows while it does
+	# (RiftWakeOnFire / SW_RiftWakeManager). A ship hit gets a wake patch and an EMP burst (RiftWakeOnHit).
+	"onFireEffect":"data.scripts.weapons.RiftWakeOnFire",
+	"onHitEffect":"data.scripts.weapons.RiftWakeOnHit",
+	# Placeholder sprite (vanilla compact torpedo).
+	"sprite":"graphics/missiles/missile_torpedo_compact.png",
+	"size":[14,23],
+	"center":[7,11],
+	"collisionRadius":18,
+	"collisionClass":"MISSILE_NO_FF",
+	"explosionColor":[200,40,90,255],
+	"explosionRadius":120,
+	"flameoutTime":1,
+	"noEngineGlowTime":0.5,
+	"fadeTime":0.5,
+	"engineSpec":{"turnAcc":0,
+				  "turnRate":0,
+				  "acc":300,
+				  "dec":0},
+	"engineSlots":[{"id":"ES1",
+					"loc":[-11, 0],
+					"style":"CUSTOM",
+					"styleSpec":{
+						"mode":"QUAD_STRIP",
+						"engineColor":[255,60,110,255],
+						"contrailDuration":2,
+						"contrailWidthMult":1.5,
+						"contrailWidthAddedFractionAtEnd":1,
+						"contrailMinSeg":5,
+						"contrailMaxSpeedMult":0f,
+						"contrailAngularVelocityMult":0.5f,
+						"contrailColor":[180,20,70,70],
+						"glowSizeMult":2,
+						"type":"GLOW"
+					},
+					"width":10.0,
+					"length":50.0,
+					"angle":180.0}]
+}

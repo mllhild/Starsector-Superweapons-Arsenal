@@ -14,22 +14,30 @@ import org.lazywizard.lazylib.combat.CombatUtils;
 import org.lwjgl.util.vector.Vector2f;
 
 /**
- * Skipcharge torpedo. It skips in and out of phase space while it flies: PHASED_TIME
+ * Skipcharge torpedo (and Phase Reaper). It skips in and out of phase space while it flies: PHASED_TIME
  * seconds phased (it can't hit or be hit, and passes through ships and shields), then
  * REAL_TIME seconds in normal space (it can hit and be shot down like any torpedo).
  *
  * If it drops back into normal space while inside an enemy hull, it detonates there for
  * INTERNAL_DAMAGE high explosive damage that ignores shields. Big ships have a lot of
  * inside to land in; small ships are usually skipped straight over.
+ *
+ * So you can tell the two states apart: phased, the torpedo is faded, shimmers and burns a
+ * bright violet; in normal space it is solid with a dim, muted flame. Each switch flashes.
  */
 public class SW_SkipchargePlugin extends BaseEveryFrameCombatPlugin {
 
     public static final float FIRST_PHASE_DELAY = 0.3f;
-    public static final float PHASED_TIME = 0.5f;
-    public static final float REAL_TIME = 0.35f;
-    public static final float INTERNAL_DAMAGE = 3000f;
+    public static final float PHASED_TIME = 1f;
+    public static final float REAL_TIME = 1f;
+    public static final float INTERNAL_DAMAGE = 4000f;
 
     private static final Color PHASE = new Color(160, 120, 255, 255);
+    private static final Color PHASE_FLAME = new Color(220, 170, 255, 255);
+    private static final Color PHASE_TRAIL = new Color(200, 140, 255, 150);
+    private static final Color REAL_FLAME = new Color(110, 70, 150, 255);
+    private static final Color REAL_TRAIL = new Color(70, 50, 90, 60);
+    private static final Color PHASE_JITTER = new Color(190, 140, 255, 110);
     private static final Color BLAST = new Color(255, 150, 255, 255);
 
     private final MissileAPI missile;
@@ -68,24 +76,33 @@ public class SW_SkipchargePlugin extends BaseEveryFrameCombatPlugin {
 
         timer += amount;
         if (phased) {
+            missile.getEngineController().fadeToOtherColor(this, PHASE_FLAME, PHASE_TRAIL, 1f, 1f);
+            missile.getEngineController().extendFlame(this, 0.5f, 0.5f, 0.5f);
+            missile.setJitter(this, PHASE_JITTER, 1f, 4, 6f);
             fx += amount;
-            if (fx > 0.05f) {
+            if (fx > 0.04f) {
                 fx = 0f;
-                engine.addHitParticle(missile.getLocation(), new Vector2f(), 30f, 0.5f, 0.2f, PHASE);
+                engine.addHitParticle(missile.getLocation(), missile.getVelocity(), 45f, 0.9f, 0.15f, PHASE);
             }
             if (timer >= phasedTime) {
                 timer = 0f;
                 phased = false;
                 missile.setCollisionClass(realCollision);
                 missile.setSpriteAlphaOverride(1f);
+                engine.addHitParticle(missile.getLocation(), missile.getVelocity(), 90f, 1f, 0.2f, REAL_FLAME);
+                Global.getSoundPlayer().playSound("system_phase_cloak_deactivate", 1.8f, 0.3f, missile.getLocation(), missile.getVelocity());
                 if (checkInternal(engine)) return;
             }
-        } else if (timer >= realTime) {
-            timer = 0f;
-            phased = true;
-            missile.setCollisionClass(CollisionClass.NONE);
-            missile.setSpriteAlphaOverride(0.3f);
-            Global.getSoundPlayer().playSound("system_phase_cloak_activate", 1.8f, 0.3f, missile.getLocation(), missile.getVelocity());
+        } else {
+            missile.getEngineController().fadeToOtherColor(this, REAL_FLAME, REAL_TRAIL, 1f, 1f);
+            if (timer >= realTime) {
+                timer = 0f;
+                phased = true;
+                missile.setCollisionClass(CollisionClass.NONE);
+                missile.setSpriteAlphaOverride(0.3f);
+                engine.addHitParticle(missile.getLocation(), missile.getVelocity(), 120f, 1f, 0.25f, PHASE_FLAME);
+                Global.getSoundPlayer().playSound("system_phase_cloak_activate", 1.8f, 0.3f, missile.getLocation(), missile.getVelocity());
+            }
         }
     }
 
