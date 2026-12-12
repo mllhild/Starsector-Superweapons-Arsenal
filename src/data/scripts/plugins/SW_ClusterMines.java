@@ -40,9 +40,9 @@ public class SW_ClusterMines extends BaseEveryFrameCombatPlugin {
     public static final float DRIFT_ACCEL = 30f;
 
     public static final int BATCH_ROWS = 2;
-    public static final int BATCH_COLS = 3;
+    public static final int BATCH_COLS = 6;
     public static final float ROW_SPACING = 260f;
-    public static final float COL_SPACING = 320f;
+    public static final float COL_SPACING = 300f;
     public static final float MOMENTUM = 0.35f;
 
     private final List<MissileAPI> mines = new ArrayList<>();

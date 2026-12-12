@@ -34,7 +34,7 @@ public class SW_CarrionCascade extends BaseEveryFrameCombatPlugin {
 
     public static final float KILL_WINDOW = 0.35f;
     public static final float RUPTURE_DELAY = 1.5f;
-    public static final float HULL_PER_MISSILE = 1000f;
+    public static final float HULL_PER_MISSILE = 500f;
     public static final int MIN_MISSILES = 3;
     public static final float WAVE_HULL = 10000f;
     public static final int WAVE_SIZE = 10;

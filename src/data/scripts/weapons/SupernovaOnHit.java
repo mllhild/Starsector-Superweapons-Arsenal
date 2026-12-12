@@ -22,15 +22,15 @@ import org.lazywizard.lazylib.MathUtils;
 import org.lwjgl.util.vector.Vector2f;
 
 /**
- * XC-T45 Supernova charge hitting something. The splash is shared with SW_SupernovaPlugin,
+ * Dweller's Star (formerly XC-T45 Supernova) charge hitting something. The splash is shared with SW_SupernovaPlugin,
  * which also handles the detonation at the end of the charge's flight, the slow shards and
  * the expanding shockwave.
  */
 public class SupernovaOnHit implements OnHitEffectPlugin {
 
     private static final float SPLASH_RANGE = 350f;
-		    private static final Color COLOR1 = new Color(220, 120, 40, 70);
-    private static final Color COLOR2 = new Color(255, 180, 60, 125);
+		    private static final Color COLOR1 = new Color(200, 20, 50, 70);
+    private static final Color COLOR2 = new Color(255, 60, 80, 125);
     private static final Vector2f ZERO = new Vector2f();
 
 
@@ -65,6 +65,9 @@ public class SupernovaOnHit implements OnHitEffectPlugin {
 			if (Starget == directTarget) continue;
 			float perArc = DAMAGE / 5f;
 			if (Starget.isStation() || Starget.isStationModule()) perArc *= data.scripts.plugins.SW_SupernovaPlugin.STATION_DAMAGE_MULT;
+			// Shrouded Dwellers are fed instead of hurt; the firing ship is repaired by part of the damage to enemies.
+			perArc = data.scripts.plugins.SW_SupernovaPlugin.feed(source, Starget, perArc * 5f) / 5f;
+			if (perArc <= 0f) continue;
 			for (int i = 0; i < 5; i++){
 				engine.spawnEmpArc(source, point, Starget, Starget,
 					DamageType.ENERGY,

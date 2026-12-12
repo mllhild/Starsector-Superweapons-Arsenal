@@ -16,9 +16,11 @@ import org.lazywizard.lazylib.MathUtils;
 import org.lwjgl.util.vector.Vector2f;
 
 /**
- * XC-T61 Cluster Torpedo in flight. Every BATCH_DISTANCE units it flies it drops one
- * rectangular batch of heavy mines (SW_ClusterMines.spawnBatch), BATCHES batches in all.
- * If it runs out of flight time it detonates where it is (radius 400, full damage).
+ * XC-T61 Cluster Torpedo in flight. After FIRST_DROP units it drops one rectangular batch
+ * of heavy mines (SW_ClusterMines.spawnBatch), then another every BATCH_DISTANCE units,
+ * BATCHES batches in all (at 1,000 / 1,500 / 2,000). At the end of its range (the weapon's
+ * range) or flight time it drops any batch still due and detonates where it is (radius 400,
+ * full damage).
  * A hit on a ship is ClusterTorpedoOnHit: a bigger, double-damage blast and no mines.
  *
  * Replaces the old ClusterTorpedoEveryFrame, which forced the launcher's max ammo to 1
@@ -27,7 +29,9 @@ import org.lwjgl.util.vector.Vector2f;
  */
 public class ClusterTorpedoOnFire implements OnFireEffectPlugin {
 
+    public static final float FIRST_DROP = 1000f;
     public static final float BATCH_DISTANCE = 500f;
+    public static final float DEFAULT_RANGE = 2000f;
     public static final int BATCHES = 3;
     public static final float BLAST_RADIUS = 400f;
     public static final float BLAST_CORE = 250f;
@@ -37,7 +41,8 @@ public class ClusterTorpedoOnFire implements OnFireEffectPlugin {
 
     @Override
     public void onFire(DamagingProjectileAPI proj, WeaponAPI weapon, CombatEngineAPI engine) {
-        engine.addPlugin(new Flight(proj, weapon.getShip()));
+        float range = weapon != null && weapon.getRange() > 0f ? weapon.getRange() : DEFAULT_RANGE;
+        engine.addPlugin(new Flight(proj, weapon != null ? weapon.getShip() : proj.getSource(), range));
     }
 
     /** Damaging blast with the torpedo's look; also used by the on-hit effect. */
@@ -55,15 +60,17 @@ public class ClusterTorpedoOnFire implements OnFireEffectPlugin {
     private static class Flight extends BaseEveryFrameCombatPlugin {
         private final DamagingProjectileAPI proj;
         private final ShipAPI source;
+        private final float range;
         private final Vector2f last;
         private final Vector2f lastVel;
         private float lastFacing;
         private float travelled = 0f;
         private int dropped = 0;
 
-        Flight(DamagingProjectileAPI proj, ShipAPI source) {
+        Flight(DamagingProjectileAPI proj, ShipAPI source, float range) {
             this.proj = proj;
             this.source = source;
+            this.range = range;
             this.last = new Vector2f(proj.getLocation());
             this.lastVel = new Vector2f(proj.getVelocity());
             this.lastFacing = proj.getFacing();
@@ -81,9 +88,7 @@ public class ClusterTorpedoOnFire implements OnFireEffectPlugin {
             }
             boolean inPlay = engine.isEntityInPlay(proj);
             if (!inPlay || proj.isFading() || proj.isExpired()) {
-                blast(engine, source, new Vector2f(last), proj.getDamageAmount(), BLAST_RADIUS, BLAST_CORE);
-                if (inPlay) engine.removeEntity(proj);
-                engine.removePlugin(this);
+                finish(engine, inPlay);
                 return;
             }
 
@@ -92,10 +97,22 @@ public class ClusterTorpedoOnFire implements OnFireEffectPlugin {
             last.set(now);
             lastVel.set(proj.getVelocity());
             lastFacing = proj.getFacing();
-            while (dropped < BATCHES && travelled >= BATCH_DISTANCE * (dropped + 1)) {
+            while (dropped < BATCHES && travelled >= FIRST_DROP + BATCH_DISTANCE * dropped) {
                 dropped++;
                 SW_ClusterMines.spawnBatch(engine, source, new Vector2f(now), lastFacing, lastVel);
             }
+            if (travelled >= range) finish(engine, true);
+        }
+
+        /** End of range or flight: drop a batch that is (nearly) due, then detonate. */
+        private void finish(CombatEngineAPI engine, boolean inPlay) {
+            while (dropped < BATCHES && travelled >= FIRST_DROP + BATCH_DISTANCE * (dropped - 0.5f)) {
+                dropped++;
+                SW_ClusterMines.spawnBatch(engine, source, new Vector2f(last), lastFacing, lastVel);
+            }
+            blast(engine, source, new Vector2f(last), proj.getDamageAmount(), BLAST_RADIUS, BLAST_CORE);
+            if (inPlay) engine.removeEntity(proj);
+            engine.removePlugin(this);
         }
     }
 }

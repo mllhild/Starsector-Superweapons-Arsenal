@@ -6,7 +6,7 @@ import com.fs.starfarer.api.combat.OnFireEffectPlugin;
 import com.fs.starfarer.api.combat.WeaponAPI;
 import data.scripts.plugins.SW_SupernovaPlugin;
 
-/** XC-T45 Supernova Launcher: hands each charge to SW_SupernovaPlugin. */
+/** Dweller's Star (formerly XC-T45 Supernova Launcher): hands each charge to SW_SupernovaPlugin. */
 public class SupernovaOnFire implements OnFireEffectPlugin {
 
     @Override

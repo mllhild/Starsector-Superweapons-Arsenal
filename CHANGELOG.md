@@ -3,6 +3,16 @@
 Newest first. Add entries under **Unreleased** in the same pull request as the change; see [docs/releasing.md](docs/releasing.md#keeping-the-changelog) for the rules.
 
 ## Unreleased (3.1, planned)
+- Fixes and changes from #24 (numbers are first guesses for testing):
+  - XC-T45 Supernova Launcher is now the **Dweller's Star** (same id, saves keep it): a captive Shrouded Dweller fragment with the Hungering Anchor's look and a roiling Dweller shroud that swells and pulses as it flies. It leaves the launcher at 700 and slows to 120 at max range, and pulls nearby ships toward it. The blast leaves a 1,000-unit field dealing 500 energy damage per second to enemies for 10 seconds. Your ship is repaired by 10% of all damage it deals to enemies, and Shrouded Dweller ships take no damage from it and are repaired instead.
+  - Fixed: the Transit Ram Drive could stop inside another ship's shield and get stuck. It now keeps going until it is clear of shields too (theirs and its own). The extra speed now shrinks with hull size (500 / 250 / 167 / 125 from frigate to capital), and it needs 20 seconds between dashes, with a charge back every 30 seconds.
+  - Fixed: the Phase Skimmer Drives could land the ship inside another ship or wreck. They now land at the farthest free spot along the line: past the obstacle if 450 units is enough, in front of it otherwise.
+  - Fixed: Carrion Cascade copies hit the wreck they came out of. Carrion Cascade now hits for 500 high explosive and then bursts into a 7,500 fragmentation blast, turns much faster (and copies turn even faster for longer), and wrecks release one copy per 500 max hull.
+  - XC-T61 Cluster Torpedo: range 2,000; the first batch drops at 1,000 units and then every 500 (still 3 batches), and each batch is 12 mines spread much wider across the path.
+  - Electromagnetic Railgun: 1,000 damage per shot, and it deals 60% of it every 150 units across a target.
+  - Static Wake rockets zap within 250 / 320 / 420 units (was 130 / 200 / 300). Rift Wake trail is 50% wider.
+  - Hungering Anchor: 100% healing.
+  - Deep Bore Cannon and Autophagic Mass Driver are now retrofitted Threat weapons ("Threat Retrofit"), with vanilla Threat art and sounds and new descriptions.
 - Fixes and changes from #22 (numbers are first guesses for testing):
   - Fixed: adding the Phase Mine Layer crashed the game (its tooltip had more placeholders than values).
   - Fixed: XC-T61 Cluster Torpedo ammo was pinned to 1, so Expanded Missile Racks and Missile Specialization did nothing. It now drops a 2 x 3 rectangle of mines every 500 units of flight (3 batches); the mines keep some of the torpedo's momentum. A hit on a ship drops no mines and instead deals double damage in 1.5 times the radius.

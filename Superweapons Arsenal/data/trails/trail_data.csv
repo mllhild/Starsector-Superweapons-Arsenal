@@ -30,9 +30,9 @@ sw_flash_helix,tachyon_charge,Trail_Doublehelix,10,0,0,1,200,700,"[200,225,255]"
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,
 sw_nova_trail1,novax_shrapnel,Trail_Fuzzy,10,0,0.1,1.2,12,15,"[225,105,45]","[120,120,120]",0.3,300,400,10,0,0,TRUE,FALSE,TRUE,20,40,0.3,0,0,250,TRUE,FALSE
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,
-sw_supernova_trail1,supernova_charge,Trail_Core,10,0,1,1.5,50,0,"[200,200,200]","[200,200,200]",0.9,100,0,0,0,0,TRUE,FALSE,TRUE,0,0,0,0,0,0,FALSE,FALSE
-sw_supernova_trail2,supernova_charge,Trail_Surge,10,0,1,1.5,110,0,"[230,120,20]","[200,180,20]",1,150,-300,0,0,0,TRUE,FALSE,TRUE,0,0,0,0,0,0,FALSE,FALSE
-sw_supernova_trail3,supernova_charge,Trail_Ring,10,0,1,1.5,100,15,"[230,200,170]","[230,200,170]",1,200,-80,0,0,0,TRUE,FALSE,TRUE,0,0,0,0,0,0,FALSE,FALSE
+sw_supernova_trail1,supernova_charge,Trail_Core,10,0,1,1.5,50,0,"[255,200,210]","[255,200,210]",0.9,100,0,0,0,0,TRUE,FALSE,TRUE,0,0,0,0,0,0,FALSE,FALSE
+sw_supernova_trail2,supernova_charge,Trail_Surge,10,0,1,1.5,110,0,"[200,20,50]","[120,10,40]",1,150,-300,0,0,0,TRUE,FALSE,TRUE,0,0,0,0,0,0,FALSE,FALSE
+sw_supernova_trail3,supernova_charge,Trail_Ring,10,0,1,1.5,100,15,"[255,90,110]","[255,90,110]",1,200,-80,0,0,0,TRUE,FALSE,TRUE,0,0,0,0,0,0,FALSE,FALSE
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,
 sw_light_storm_trail1,electric_sphere,Trail_Zappy,4,0,0,2,120,0,"[200,200,240]","[110,120,250]",1,315,200,5,0,1,TRUE,TRUE,TRUE,5,5,0,0,0,0,TRUE,FALSE
 sw_light_storm_trail2,electric_sphere,Trail_Zappy,4,0,0,2,60,0,"[200,200,200]","[180,180,200]",1,315,200,5,0,1,TRUE,TRUE,TRUE,5,5,0,0,0,0,TRUE,FALSE
