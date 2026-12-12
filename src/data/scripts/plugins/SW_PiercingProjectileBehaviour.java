@@ -19,7 +19,7 @@ import java.util.Map;
  * Damage for piercing projectiles (Electromagnetic Railgun, Light Spear shards, Z950 Flash).
  *
  * Damage is dealt by distance travelled, not per frame: a projectile deals 100% of its current
- * damage for every DAMAGE_DISTANCE units it travels, in ticks spaced at least TICK_DISTANCE apart.
+ * damage (60% for the Railgun) for every DAMAGE_DISTANCE units it travels, in ticks spaced at least TICK_DISTANCE apart.
  * The old version ticked every frame, so it dealt more damage at higher frame rates
  * (about 20% more at 144 FPS than at 60). The numbers below reproduce the old 60 FPS damage.
  */
@@ -28,6 +28,7 @@ public class SW_PiercingProjectileBehaviour extends BaseEveryFrameCombatPlugin {
 	private static final Color COLOR = new Color(255, 255, 255, 0);
 	private static final float DAMAGE_DISTANCE = 150f;	//Full damage is dealt every 150 units travelled (matches the tooltips).
 	private static final float TICK_DISTANCE = 50f;		//Minimum distance between two damage ticks.
+	private static final float RAILGUN_FRACTION = 0.6f;	//Electromagnetic Railgun deals 60% of its damage every DAMAGE_DISTANCE (issue #24).
 
 	private final Map<DamagingProjectileAPI, Vector2f> lastPosition = new HashMap<>();
 	private final Map<DamagingProjectileAPI, Float> travelled = new HashMap<>();
@@ -76,7 +77,7 @@ public class SW_PiercingProjectileBehaviour extends BaseEveryFrameCombatPlugin {
 
 			//Electromagnetic Railgun
 			if (railgun){
-				DamagingExplosionSpec PierceEffect = CalculateDamage(Impact, 20f);
+				DamagingExplosionSpec PierceEffect = CalculateDamage(Impact * RAILGUN_FRACTION, 20f);
 				PierceEffect.setDamageType(DamageType.ENERGY);
 				engine.spawnDamagingExplosion(PierceEffect, Proj.getSource(), point, false);
 			}

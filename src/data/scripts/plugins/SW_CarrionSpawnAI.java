@@ -1,6 +1,7 @@
 package data.scripts.plugins;
 
 import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.combat.CollisionClass;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.CombatEntityAPI;
 import com.fs.starfarer.api.combat.GuidedMissileAI;
@@ -8,8 +9,10 @@ import com.fs.starfarer.api.combat.MissileAIPlugin;
 import com.fs.starfarer.api.combat.MissileAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipCommand;
+import org.lazywizard.lazylib.CollisionUtils;
 import org.lazywizard.lazylib.MathUtils;
 import org.lazywizard.lazylib.VectorUtils;
+import org.lazywizard.lazylib.combat.CombatUtils;
 import org.lwjgl.util.vector.Vector2f;
 
 /**
@@ -17,13 +20,18 @@ import org.lwjgl.util.vector.Vector2f;
  * its side, preferring one within CONE degrees of the direction it erupted in, so a swarm
  * fans out instead of piling onto one target. For BOOST_TIME seconds it turns BOOST_MULT
  * times faster than normal.
+ *
+ * Copies erupt from inside the wreck, so they start with collision off (they used to hit the
+ * wreck, or the pieces it broke into, and die on the spot). Collision comes back once the
+ * copy is outside every wreck's hull, or after GHOST_MAX seconds at the latest.
  */
 public class SW_CarrionSpawnAI implements MissileAIPlugin, GuidedMissileAI {
 
     public static final float CONE = 50f;
     public static final float SEARCH = 2500f;
     public static final float STRAIGHT_TIME = 0.25f;
-    public static final float BOOST_TIME = 1.5f;
+    public static final float BOOST_TIME = 2.5f;
+    public static final float GHOST_MAX = 2f;
     public static final float BOOST_MULT = 3f;
     private static final String BOOST = "sw_carrion_boost";
 
@@ -33,6 +41,8 @@ public class SW_CarrionSpawnAI implements MissileAIPlugin, GuidedMissileAI {
     private CombatEntityAPI target;
     private float t = 0f;
     private boolean boosted = false;
+    private final CollisionClass collision;
+    private boolean ghost = true;
 
     public SW_CarrionSpawnAI(MissileAPI missile, float launchAngle, ShipAPI wreck) {
         this.missile = missile;
@@ -41,6 +51,8 @@ public class SW_CarrionSpawnAI implements MissileAIPlugin, GuidedMissileAI {
         missile.getEngineStats().getMaxTurnRate().modifyMult(BOOST, BOOST_MULT);
         missile.getEngineStats().getTurnAcceleration().modifyMult(BOOST, BOOST_MULT);
         boosted = true;
+        collision = missile.getCollisionClass();
+        missile.setCollisionClass(CollisionClass.NONE);
         target = pick(true);
     }
 
@@ -76,6 +88,10 @@ public class SW_CarrionSpawnAI implements MissileAIPlugin, GuidedMissileAI {
             missile.getEngineStats().getTurnAcceleration().unmodify(BOOST);
             boosted = false;
         }
+        if (ghost && (t > GHOST_MAX || (t > 0.1f && !insideWreck()))) {
+            missile.setCollisionClass(collision);
+            ghost = false;
+        }
         if (!(target instanceof ShipAPI) || !valid((ShipAPI) target)) target = pick(false);
 
         missile.giveCommand(ShipCommand.ACCELERATE);
@@ -97,6 +113,19 @@ public class SW_CarrionSpawnAI implements MissileAIPlugin, GuidedMissileAI {
         } else {
             missile.giveCommand(ShipCommand.TURN_RIGHT);
         }
+    }
+
+    /** True while the missile is inside the hull of any wreck (the one it came from or its pieces). */
+    private boolean insideWreck() {
+        Vector2f loc = missile.getLocation();
+        for (ShipAPI s : CombatUtils.getShipsWithinRange(loc, 30f)) {
+            if (s.isAlive() && !s.isHulk()) continue;
+            if (CollisionUtils.isPointWithinBounds(loc, s)
+                    || MathUtils.getDistance(loc, s.getLocation()) < s.getCollisionRadius() * 0.3f) return true;
+        }
+        if (wreck != null && wreck.getExactBounds() == null
+                && MathUtils.getDistance(loc, wreck.getLocation()) < wreck.getCollisionRadius()) return true;
+        return false;
     }
 
     @Override

@@ -30,7 +30,7 @@ public class SW_HungeringAnchor extends SW_AreaField {
     public static final float DPS = 300f;
     public static final float EMP_PS = 150f;
     public static final float TICK = 0.5f;
-    public static final float LEECH = 0.4f;
+    public static final float LEECH = 1f;
 
     private static final String KEY = "sw_hungering_anchor";
     private static final Color MAW = new Color(150, 20, 40, 255);

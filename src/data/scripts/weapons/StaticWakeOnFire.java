@@ -25,13 +25,13 @@ public class StaticWakeOnFire implements OnFireEffectPlugin {
         float radius, damage, emp;
         switch (weapon.getSize()) {
             case SMALL:
-                radius = 130f; damage = 40f; emp = 150f;
+                radius = 250f; damage = 40f; emp = 150f;
                 break;
             case MEDIUM:
-                radius = 200f; damage = 60f; emp = 250f;
+                radius = 320f; damage = 60f; emp = 250f;
                 break;
             default:
-                radius = 300f; damage = 80f; emp = 350f;
+                radius = 420f; damage = 80f; emp = 350f;
                 break;
         }
         engine.addPlugin(new SW_StaticWakePlugin(proj, weapon.getShip(), radius, damage, emp));

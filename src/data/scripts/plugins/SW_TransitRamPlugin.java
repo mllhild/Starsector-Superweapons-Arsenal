@@ -5,6 +5,7 @@ import com.fs.starfarer.api.combat.BaseEveryFrameCombatPlugin;
 import com.fs.starfarer.api.combat.CollisionClass;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.DamageType;
+import com.fs.starfarer.api.combat.ShieldAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import java.awt.Color;
 import com.fs.starfarer.api.combat.BoundsAPI;
@@ -21,9 +22,10 @@ import org.lwjgl.util.vector.Vector2f;
  * Transit Ram dash.
  *
  * For DASH_TIME seconds the ship is driven forward (along its current facing) at its top
- * speed plus BOOST, with ship-to-ship collision switched off. If it runs into other ships
+ * speed plus BOOST (divided by hull size: 500 / 250 / 167 / 125), with ship-to-ship collision switched off. If it runs into other ships
  * (any side, fighters excluded) it doesn't stop and doesn't jump: it keeps flying straight
- * through at the same speed until it reaches open space where its whole hull fits, even
+ * through at the same speed until it reaches open space where its whole hull fits (clear of
+ * raised shields too, theirs and its own), even
  * if the dash time has run out by then. A crowd of ships is crossed in one go. The ghost
  * run is capped at MAX_GHOST_DISTANCE past the end of the dash, after which collision
  * comes back wherever the ship is.
@@ -36,11 +38,15 @@ import org.lwjgl.util.vector.Vector2f;
 public class SW_TransitRamPlugin extends BaseEveryFrameCombatPlugin {
 
     public static final float DASH_TIME = 1f;
+    /** Extra speed for a frigate. Scales inversely with hull size: frigate x1, destroyer x1/2, cruiser x1/3, capital x1/4. */
     public static final float BOOST = 500f;
     public static final float DAMAGE_DIVISOR = 10f;
     public static final float SELF_DAMAGE_FRACTION = 0.2f;
     /** How far the ship may keep ghosting through ships after the dash time is over. */
     public static final float MAX_GHOST_DISTANCE = 4000f;
+
+    /** Extra clearance around shield bubbles so the ship doesn't stop touching one. */
+    public static final float SHIELD_MARGIN = 20f;
 
     private static final String KEY = "sw_transit_ram_active";
     private static final Color ARC_FRINGE = new Color(120, 180, 255, 255);
@@ -98,7 +104,7 @@ public class SW_TransitRamPlugin extends BaseEveryFrameCombatPlugin {
             // Steer with the ship until the first contact, then the line is fixed.
             if (!inside || dir == null) {
                 dir = SW_Util.dir(ship.getFacing());
-                speed = ship.getMaxSpeedWithoutBoost() + BOOST;
+                speed = ship.getMaxSpeedWithoutBoost() + boostFor(ship);
             }
         }
 
@@ -119,6 +125,11 @@ public class SW_TransitRamPlugin extends BaseEveryFrameCombatPlugin {
                     ship.getLocation(), ship.getVelocity());
         }
         wasInside = inside;
+    }
+
+    /** BOOST divided by the hull size step: 500 / 250 / 167 / 125 for frigate to capital. */
+    public static float boostFor(ShipAPI s) {
+        return BOOST / SW_Util.bySize(s, 1f, 1f, 2f, 3f, 4f);
     }
 
     private void finish(CombatEngineAPI engine) {
@@ -153,15 +164,36 @@ public class SW_TransitRamPlugin extends BaseEveryFrameCombatPlugin {
         return pts;
     }
 
-    /** Ships whose hull overlaps ours right now. */
+    /**
+     * Ships we overlap right now: hull on hull, or our hull inside their raised shield, or
+     * their hull inside our raised shield. Shields count because collision comes back when
+     * the dash ends, and a ship that stops inside a shield bubble gets stuck in it.
+     */
     private List<ShipAPI> overlapping() {
         List<ShipAPI> out = new ArrayList<>();
         List<Vector2f> pts = hullSamples();
-        for (ShipAPI s : CombatUtils.getShipsWithinRange(ship.getLocation(), ship.getCollisionRadius() + 50f)) {
+        float reach = ship.getCollisionRadius() + 50f;
+        ShieldAPI own = ship.getShield();
+        boolean ownUp = own != null && own.isOn();
+        if (ownUp) reach = Math.max(reach, own.getRadius() + 50f);
+        for (ShipAPI s : CombatUtils.getShipsWithinRange(ship.getLocation(), reach)) {
             if (!isObstacle(s)) continue;
             boolean hit = CollisionUtils.isPointWithinBounds(s.getLocation(), ship);
             for (int i = 0; !hit && i < pts.size(); i++) {
                 if (CollisionUtils.isPointWithinBounds(pts.get(i), s)) hit = true;
+            }
+            ShieldAPI sh = s.getShield();
+            if (!hit && sh != null && sh.isOn()) {
+                float r = sh.getRadius() + SHIELD_MARGIN;
+                for (int i = 0; !hit && i < pts.size(); i++) {
+                    if (MathUtils.getDistance(pts.get(i), sh.getLocation()) < r) hit = true;
+                }
+            }
+            if (!hit && ownUp) {
+                Vector2f near = CollisionUtils.getNearestPointOnBounds(own.getLocation(), s);
+                if (near == null) near = s.getLocation();
+                if (MathUtils.getDistance(near, own.getLocation()) < own.getRadius() + SHIELD_MARGIN
+                        || CollisionUtils.isPointWithinBounds(own.getLocation(), s)) hit = true;
             }
             if (hit) out.add(s);
         }

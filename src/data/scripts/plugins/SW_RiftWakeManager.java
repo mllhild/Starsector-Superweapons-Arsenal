@@ -61,8 +61,8 @@ public class SW_RiftWakeManager extends BaseEveryFrameCombatPlugin {
         }
     }
 
-    /** Rift Wake: crimson seam of abyssal space, 6 s, no EMP. */
-    public static final Style RIFT = new Style(100f, 6f, 0f,
+    /** Rift Wake: crimson seam of abyssal space, 6 s, no EMP. Radius 150 (was 100; 50% wider, issue #24). */
+    public static final Style RIFT = new Style(150f, 6f, 0f,
             new Color(120, 20, 50, 255), new Color(60, 200, 160, 255), null, null);
     /** Static Wake: blue crackling wake, short, zaps enemies with EMP (set per rocket size). */
     public static final Style STATIC = new Style(80f, 1.5f, 0f,

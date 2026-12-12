@@ -3,43 +3,45 @@
 	"specClass":"missile",	
 	"missileType":"ROCKET", # unguided: flies straight until it detonates
 	"onHitEffect":"data.scripts.weapons.SupernovaOnHit",
-	# No proximity fuse: detonates on impact, when shot down or at max range (SW_SupernovaPlugin).
+	# Dweller's Star. No proximity fuse: detonates on impact, when shot down or at max range.
+	# Speed profile, gravity, shroud and lingering field are scripted (SW_SupernovaPlugin).
 	"onFireEffect":"data.scripts.weapons.SupernovaOnFire",
 	
-	"sprite":"graphics/missiles/sw_supernova.png",
-	"size":[1,1],	
-	"center":[0,0],
-	         #[W,H]
+	# Same look as the Hungering Anchor (vanilla Rift Torpedo sprite), scaled up.
+	"sprite":"graphics/missiles/rift_torpedo.png",
+	"size":[28,32],
+	"center":[14,16],
 			 
 	"collisionRadius":30,
 	"collisionClass":"MISSILE_NO_FF",
 	"collisionClassByFighter":"NONE",
-	"explosionColor":[220,180,20,145],
-	
+	"explosionColor":[255,60,90,255],
 	"explosionRadius":500, # purely visual
+	"glowColor":[255,60,80,90],
+	"glowRadius":110,
+	"flameoutTime":0.5,
+	"noEngineGlowTime":0.3,
+	"fadeTime":0.3,
 	"engineSpec":{"turnAcc":0,
 				  "turnRate":0,
 				  "acc":150,
 				  "dec":150},
 	"engineSlots":[{"id":"ES1",
 					"loc":[0, 0],
-				    #"style":"MISSILE_MIDLINE",
-				    "style":"CUSTOM",
+					"style":"CUSTOM",
 					"styleSpec":{
-						"mode":"QUAD_STRIP", # PARTICLES or QUAD_STRIP, determines which params are used
-						"engineColor":[255,255,255,0],
-						"contrailDuration":0,
-						"contrailWidthMult":0,
-						"contrailWidthAddedFractionAtEnd":0,  # can be negative. makes trail spread out/narrow at the end
-						"contrailMinSeg":0, # min segment length, in pixels
-						"contrailMaxSpeedMult":.0f,
+						"mode":"QUAD_STRIP",
+						"engineColor":[255,80,100,0],
+						"contrailDuration":1.5,
+						"contrailWidthMult":2,
+						"contrailWidthAddedFractionAtEnd":2,
+						"contrailMinSeg":5,
+						"contrailMaxSpeedMult":0.5f,
 						"contrailAngularVelocityMult":0.5f,
-						"contrailSpawnDistMult":.0, # how far away from engine it starts
-						"contrailColor":[255,255,255,0],
-				    	"glowSizeMult":0,
-						"type":"GLOW" # GLOW or SMOKE; additive or regular blend mode
+						"contrailColor":[255,60,90,70],
+						"type":"GLOW"
 					},
-				    "width":8.0,
-				    "length":20.0,
-				    "angle":180.0}]			    
+					"width":20,
+					"length":80,
+					"angle":180.0}]
 }

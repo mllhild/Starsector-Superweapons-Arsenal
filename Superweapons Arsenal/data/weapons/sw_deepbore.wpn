@@ -5,19 +5,24 @@
 	"size":"LARGE",
 	"projectileSpecId":"deepbore_slug",
 
-	# Placeholder sprites (vanilla Hellbore).
-	"turretSprite":"graphics/weapons/hellbore_cannon_turret_base.png",
-	"hardpointSprite":"graphics/weapons/hellbore_cannon_hardpoint_base.png",
+	# Retrofitted Threat weapon: vanilla Heavy Mass Driver art.
+	"turretSprite":"graphics/weapons/heavy_driver_turret_base.png",
+	"turretGunSprite":"graphics/weapons/heavy_driver_turret_recoil.png",
+	"turretGlowSprite":"graphics/weapons/heavy_driver_turret_glow.png",
+	"hardpointSprite":"graphics/weapons/heavy_driver_hardpoint_base.png",
+	"hardpointGunSprite":"graphics/weapons/heavy_driver_hardpoint_recoil.png",
+	"hardpointGlowSprite":"graphics/weapons/heavy_driver_hardpoint_glow.png",
+	"visualRecoil":-10.0,
 
-	"turretOffsets":[35,0],
+	"turretOffsets":[15,0],
 	"turretAngleOffsets":[0],
-	"hardpointOffsets":[50,0],
+	"hardpointOffsets":[20,0],
 	"hardpointAngleOffsets":[0],
 
 	"renderHints":[RENDER_BARREL_BELOW],
-	"glowColor":[255,170,90,255],
+	"glowColor":[235,255,215,255],
 	"barrelMode":"ALTERNATING",
-	"animationType":"MUZZLE_FLASH",
+	"animationType":"GLOW_AND_FLASH",
 	"muzzleFlashSpec":{"length":40.0,
 					   "spread":10.0,
 					   "particleSizeMin":10.0,
@@ -25,5 +30,5 @@
 					   "particleDuration":0.15,
 					   "particleCount":12,
 					   "particleColor":[255,170,90,255]},
-	"fireSoundTwo":"hellbore_fire"
+	"fireSoundTwo":"heavy_mass_driver_fire"
 }

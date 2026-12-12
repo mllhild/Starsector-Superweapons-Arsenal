@@ -16,7 +16,7 @@ import com.fs.starfarer.api.GameState;
 
 public class SupernovaEveryFrame implements EveryFrameWeaponEffectPlugin {
 	
-    private static final Color MUZZLE_FLASH_COLOR = new Color(220, 150, 50, 120);
+    private static final Color MUZZLE_FLASH_COLOR = new Color(220, 30, 60, 120);
     private static final float MUZZLE_OFFSET_HARDPOINT = 28f;
     private static final float MUZZLE_OFFSET_TURRET = 20f;
 	float counter = 0f;
