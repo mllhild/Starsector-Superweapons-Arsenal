@@ -4,7 +4,7 @@ Reference for everything the mod adds to the game, built from the data files in 
 
 | Page | What's in it |
 |---|---|
-| [Weapons](weapons.md) | All 21 weapons: stats, in-game effects, descriptions, plus the sub-munitions they spawn |
+| [Weapons](weapons.md) | Summary of all 62 weapons, asset status, shared assets and support weapons. Each weapon has its own page in [weapons/](weapons/) with stats, descriptions, code notes and the scripts, sprites and sounds it uses |
 | [Design suggestions](design-suggestions.md) | Ideas per weapon for balance, player agency and visuals (not implemented) |
 | [Hullmods](hullmods.md) | The three hidden hullmods the weapons and the Titanium grant |
 | [Ships](ships.md) | The Titanium battlecruiser |
@@ -15,12 +15,12 @@ The mod adds no items (no special items, commodities or industries), no fighters
 
 ## Keeping these docs up to date
 
-The tables and per-weapon sections are generated from the data files. After changing `weapon_data.csv`, a `.wpn` file, `descriptions.csv`, `hull_mods.csv`, `ship_data.csv`, a variant or the bounty CSV, run from the repository root:
+The tables, the per-weapon pages in `weapons/` and their scripts and assets lists are generated from the data files and `src/`. After changing `weapon_data.csv`, a `.wpn` file, `descriptions.csv`, `hull_mods.csv`, `ship_data.csv`, a variant or the bounty CSV, run from the repository root:
 
 ```
 python3 tools/gen_content_docs.py
 ```
 
-It needs Python 3 and nothing else. It only rewrites the text between `<!-- BEGIN GENERATED -->` and `<!-- END GENERATED -->` markers, so the hand-written parts of each page are kept. `python3 tools/gen_content_docs.py --check` exits with an error if any page is out of date, which is useful in CI.
+It needs Python 3 and nothing else. It also creates the page for a new weapon in `weapons/<id>.md` and warns about pages whose weapon is gone. It only rewrites the text between `<!-- BEGIN GENERATED -->` and `<!-- END GENERATED -->` markers, so the hand-written parts of each page are kept. `python3 tools/gen_content_docs.py --check` exits with an error if any page is out of date, which is useful in CI.
 
-Behavior that lives in Java (hullmod numbers, how the effects actually work) is written by hand in the "Notes" and "Known issues" sections. Update those when you change `src/`.
+Behavior that lives in Java (hullmod numbers, how the effects actually work) is written by hand in the "Notes from the code" section of each weapon page and the "Notes" and "Known issues" sections elsewhere. Update those when you change `src/`.
