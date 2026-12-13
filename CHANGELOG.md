@@ -3,6 +3,7 @@
 Newest first. Add entries under **Unreleased** in the same pull request as the change; see [docs/releasing.md](docs/releasing.md#keeping-the-changelog) for the rules.
 
 ## Unreleased (3.1, planned)
+- Docs: `docs/content/weapons.md` is now a short summary; every weapon has its own page in `docs/content/weapons/` with its stats, code notes and a generated list of the Java classes, sprites and sounds it uses (mod or vanilla), plus tables of shared and unused assets.
 - Fixes and changes from #24 (numbers are first guesses for testing):
   - XC-T45 Supernova Launcher is now the **Dweller's Star** (same id, saves keep it): a captive Shrouded Dweller fragment with the Hungering Anchor's look and a roiling Dweller shroud that swells and pulses as it flies. It leaves the launcher at 700 and slows to 120 at max range, and pulls nearby ships toward it. The blast leaves a 1,000-unit field dealing 500 energy damage per second to enemies for 10 seconds. Your ship is repaired by 10% of all damage it deals to enemies, and Shrouded Dweller ships take no damage from it and are repaired instead.
   - Fixed: the Transit Ram Drive could stop inside another ship's shield and get stuck. It now keeps going until it is clear of shields too (theirs and its own). The extra speed now shrinks with hull size (500 / 250 / 167 / 125 from frigate to capital), and it needs 20 seconds between dashes, with a charge back every 30 seconds.
