@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-# Compiles src/ into "Superweapons Arsenal/jars/Superweapons.jar".
+# Compiles both mods:
+#   src/superweapons/       -> "Superweapons Arsenal/jars/Superweapons.jar"
+#   src/weird-and-wicked/   -> "Weird and Wicked Arsenal/jars/WeirdAndWicked.jar"
+# Each mod is compiled on its own, so neither can end up depending on the other.
 #
 # Usage:  STARSECTOR_DIR=/path/to/Starsector ./build.sh
 #
@@ -13,8 +16,6 @@ set -euo pipefail
 JAVA_RELEASE="${JAVA_RELEASE:-17}"
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-MOD="$ROOT/Superweapons Arsenal"
-OUT="$ROOT/build/classes"
 
 # Game jars: starsector-core on Windows/Linux, Contents/Resources/Java on macOS.
 CORE=""
@@ -32,15 +33,22 @@ if command -v cygpath >/dev/null 2>&1; then SEP=";"; topath() { cygpath -m "$1";
 # a class from some other installed mod that players will not have.
 CP=""
 for j in "$CORE"/*.jar "$STARSECTOR_DIR"/mods/*/jars/*.jar; do
-  case "$j" in *Superweapons.jar) continue ;; esac
+  case "$j" in *Superweapons.jar|*WeirdAndWicked.jar) continue ;; esac
   case "$j" in "$CORE"/*|*/LazyLib/jars/*|*/MagicLib/jars/*|*/GraphicsLib/jars/*) ;; *) continue ;; esac
   [ -f "$j" ] && CP="$CP${CP:+$SEP}$(topath "$j")"
 done
 
-rm -rf "$OUT" && mkdir -p "$OUT"
-find "$ROOT/src" -name '*.java' | while read -r f; do topath "$f"; echo; done > "$ROOT/build/sources.txt"
-# -sourcepath keeps javac from compiling the .java files some library jars ship (GraphicsLib, LazyLib).
-javac --release "$JAVA_RELEASE" -encoding UTF-8 -sourcepath "$(topath "$ROOT/src")" -cp "$CP" -d "$(topath "$OUT")" @"$(topath "$ROOT/build/sources.txt")"
-mkdir -p "$MOD/jars"
-jar cf "$(topath "$MOD/jars/Superweapons.jar")" -C "$(topath "$OUT")" .
-echo "Built $MOD/jars/Superweapons.jar"
+# build_mod <source folder> <mod folder> <jar name>
+build_mod() {
+  local src="$ROOT/src/$1" mod="$ROOT/$2" out="$ROOT/build/$1/classes" list="$ROOT/build/$1/sources.txt"
+  rm -rf "$out" && mkdir -p "$out"
+  find "$src" -name '*.java' | while read -r f; do printf '"%s"\n' "$(topath "$f")"; done > "$list"
+  # -sourcepath keeps javac from compiling the .java files some library jars ship (GraphicsLib, LazyLib).
+  javac --release "$JAVA_RELEASE" -encoding UTF-8 -sourcepath "$(topath "$src")" -cp "$CP" -d "$(topath "$out")" @"$(topath "$list")"
+  mkdir -p "$mod/jars"
+  jar cf "$(topath "$mod/jars/$3")" -C "$(topath "$out")" .
+  echo "Built $mod/jars/$3"
+}
+
+build_mod superweapons "Superweapons Arsenal" Superweapons.jar
+build_mod weird-and-wicked "Weird and Wicked Arsenal" WeirdAndWicked.jar

@@ -1,0 +1,8 @@
+{
+	# Same tiers and colors as Superweapons Arsenal, repeated here so this mod works on its own.
+	"designTypeColors":{
+		"Secret Service Relic":[118,52,241,255],  #0.2_rarity, tech-mining
+		"Syndicate Refit":[242,140,64,255],       #0.4_rarity, no tech-mining
+		"Restricted":[24,182,229,255],           #0.6_rarity, tech-mining
+	},
+}

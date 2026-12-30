@@ -1,0 +1,37 @@
+{
+	"WWA_Tartarus_Fire":[
+		{"file": "sounds/wwa/tartarus_fire.ogg", "pitch": 1, "volume": 1.4}
+	],
+
+	"WWA_Phalanx_Explode":[
+		{"file": "sounds/wwa/phalanx_explode.ogg", "pitch": 1, "volume": 1.4}
+	],
+
+	"WWA_Photon_Explode":[
+		{"file": "sounds/wwa/photon_explode.ogg", "pitch": 1, "volume": 1.5}
+	],
+
+	"WWA_Gauss_Fire":[
+		{"file": "sounds/wwa/gauss_fire.ogg", "pitch": 1, "volume": 1.5}
+	],
+
+	"WWA_Gauss_Explode":[
+		{"file": "sounds/wwa/gauss_explode.ogg", "pitch": 1, "volume": 1.5}
+	],
+
+	"WWA_Positron_Explode":[
+		{"file": "sounds/wwa/positron_explode.ogg", "pitch": 1, "volume": 1}
+	],
+
+	"WWA_Blackhole_Implode":[
+		{"file": "sounds/wwa/blackhole_implode.ogg", "pitch": 1, "volume": 1.2}
+	],
+
+	"WWA_Blackhole_Stabilize":[
+		{"file": "sounds/wwa/blackhole_stabilize.ogg", "pitch": 1, "volume": 0.8}
+	],
+
+	"WWA_Supernova_Explode":[
+		{"file": "sounds/wwa/supernova_explode.ogg", "pitch": 1, "volume": 1}
+	]
+}

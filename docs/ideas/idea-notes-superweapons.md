@@ -2,7 +2,7 @@
 
 Drafts for the twelve one-line ideas in this folder's `.txt` files, worked out into fifteen weapons (one idea became three sizes, one became two launchers). All of them are now in the mod as 3.1 content: weapon data, projectiles, in-game descriptions and effect scripts. Numbers are starting points for play-testing, not final values.
 
-They follow the mod's [design rules](../content/design-suggestions.md):
+They follow the mod's [design rules](../content/superweapons/design-suggestions.md):
 
 1. **OP is not the balance lever.** Large weapons sit at 16 to 22 OP, medium at 9 to 14, small at 6.
 2. **Stronger than vanilla at their job, with a real downside** the player feels in combat (friendly fire, randomness, dead zones, self-damage, no shield damage, and so on).

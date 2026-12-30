@@ -1,0 +1,25 @@
+{
+	"id":"weird_and_wicked_arsenal",
+	"name":"Weird and Wicked Arsenal",
+	"author":"mllhild",
+	"version":"0.1.0",
+	"description":"Adds strange weapons with strange side effects: Threat retrofits, Shrouded Dweller relics, drop pods, phase tricks and other bad ideas.",
+	"gameVersion":"0.98.5a-RC9",
+	"jars":[
+		"jars/WeirdAndWicked.jar"
+	],
+	"dependencies":[
+		{
+			"id":"lw_lazylib",
+			"name":"LazyLib"
+		},
+		{
+			"id":"MagicLib",
+			"name":"MagicLib"
+		},
+		{
+			"id":"shaderLib",
+			"name":"GraphicsLib"
+		}
+	]
+}

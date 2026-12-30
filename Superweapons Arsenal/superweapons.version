@@ -3,11 +3,11 @@
 	# masterVersionFile points at this same file on the main branch of the GitHub repo.
 	"masterVersionFile":"https://raw.githubusercontent.com/mllhild/Starsector-Superweapons-Arsenal/main/Superweapons%20Arsenal/superweapons.version",
 	"modName":"Superweapons Arsenal",
-	"directDownloadURL":"https://github.com/mllhild/Starsector-Superweapons-Arsenal/releases/latest",
+	"directDownloadURL":"https://github.com/mllhild/Starsector-Superweapons-Arsenal/releases",
 	"modVersion":
 	{
-		"major":3,
-		"minor":0,
+		"major":2,
+		"minor":6,
 		"patch":0
 	}
 }

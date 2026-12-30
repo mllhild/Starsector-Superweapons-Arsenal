@@ -1,0 +1,20 @@
+{
+	"id":"rebound_slug",
+	"specClass":"projectile",
+	# Railgun slug that ricochets off shields (ReboundOnHit).
+	"onHitEffect":"data.scripts.wwa.weapons.ReboundOnHit",
+	"spawnType":"BALLISTIC_AS_BEAM",
+	"collisionClass":"RAY",
+	"collisionClassByFighter":"RAY_FIGHTER",
+	"length":120.0,
+	"width":10,
+	"fadeTime":0.2,
+	"fringeColor":[150,200,255,255],
+	"coreColor":[240,250,255,240],
+	"glowColor":[150,200,255,120],
+	"glowRadius":35,
+	"hitGlowRadius":70,
+	"textureScrollSpeed":64.0,
+	"pixelsPerTexel":5.0,
+	"textureType":"SMOOTH"
+}

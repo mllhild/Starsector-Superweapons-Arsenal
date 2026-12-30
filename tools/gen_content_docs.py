@@ -19,9 +19,25 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MOD = ROOT / "Superweapons Arsenal"
-DATA = MOD / "data"
-DOCS = ROOT / "docs" / "content"
+
+# The repository holds two mods. Each one: docs folder in docs/content/, mod folder, source folder.
+MODS = [
+    ("superweapons", "Superweapons Arsenal", "src/superweapons"),
+    ("weird-and-wicked", "Weird and Wicked Arsenal", "src/weird-and-wicked"),
+]
+
+# Paths of the mod being processed; select_mod() sets them.
+MOD = DATA = DOCS = SRC = WEAPON_DOCS = None
+
+
+def select_mod(docs, mod, src):
+    global MOD, DATA, DOCS, SRC, WEAPON_DOCS
+    MOD = ROOT / mod
+    DATA = MOD / "data"
+    DOCS = ROOT / "docs" / "content" / docs
+    SRC = ROOT / src
+    WEAPON_DOCS = DOCS / "weapons"
+
 
 # Weapons that exist only as sub-munitions or decoration. They have no OP cost,
 # can't be mounted by the player, and are documented under their parent weapon.
@@ -44,6 +60,8 @@ TIER_ORDER = ["Restricted", "Syndicate Refit", "Secret Service Relic"]
 # ---------------------------------------------------------------- readers
 
 def read_csv(path):
+    if not path.exists():  # a mod without ships, bounties, trails...
+        return []
     with open(path, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     # Drop spacer rows, section labels ("Rare (Tier 5)") and #comments.
@@ -279,9 +297,6 @@ def weapon_overview(w, desc, carried_by):
 
 # ---------------------------------------------------------------- scripts and assets
 
-SRC = ROOT / "src"
-WEAPON_DOCS = DOCS / "weapons"
-
 # Keys in .wpn/.proj files that name a Java class the game calls.
 HOOK_KEYS = ("onHitEffect", "onFireEffect", "everyFrameEffect", "beamEffect")
 
@@ -367,8 +382,11 @@ class ModIndex:
                 for k, v in re.findall(r'"(\w+)"\s*:\s*"([^"]+)"', m.group(2)):
                     self.settings_sprites[(m.group(1), k)] = v
 
-        with open(DATA / "trails" / "trail_data.csv", newline="", encoding="utf-8") as f:
-            self.trails = [r for r in csv.DictReader(f) if (r.get("trail") or "").strip()]
+        self.trails = []
+        trails = DATA / "trails" / "trail_data.csv"
+        if trails.exists():
+            with open(trails, newline="", encoding="utf-8") as f:
+                self.trails = [r for r in csv.DictReader(f) if (r.get("trail") or "").strip()]
 
     def rel(self, p):
         return p.relative_to(ROOT).as_posix()
@@ -544,8 +562,8 @@ def merge_rows(rows, key_len):
 def weapon_assets(idx, w):
     r = collect_weapon(idx, w["id"])
     out = ["## Scripts and assets", "",
-           "Generated from the `.wpn` and `.proj` files, `trail_data.csv` and the Java sources in `src/`. "
-           "**Mod** files are in `Superweapons Arsenal/`; **vanilla** ones are not in the mod and come from the game "
+           "Generated from the `.wpn` and `.proj` files, `trail_data.csv` and the Java sources in "
+           f"`{SRC.relative_to(ROOT).as_posix()}/`. **Mod** files are in `{MOD.name}/`; **vanilla** ones are not in the mod and come from the game "
            "(`starsector-core/`). Classes shared by several weapons are listed on each of them with all their assets, "
            "even where the class picks one asset per weapon.", ""]
 
@@ -838,7 +856,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true", help="fail if docs are out of date instead of writing")
     args = ap.parse_args()
-    stale = []
+    stale, orphans = [], []
 
     def update(path, blocks, default=None):
         old = path.read_text(encoding="utf-8") if path.exists() else None
@@ -846,17 +864,20 @@ def main():
         for name, body in blocks.items():
             new = apply(new, name, body)
         if new != old:
-            stale.append(path.relative_to(DOCS).as_posix())
+            stale.append(path.relative_to(DOCS.parent).as_posix())
             if not args.check:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(new, encoding="utf-8")
 
-    for fname, blocks in GENERATORS.items():
-        update(DOCS / fname, {name: fn() for name, fn in blocks.items()})
-    pages = weapon_pages()
-    for path, blocks in pages.items():
-        update(path, blocks, WEAPON_PAGE_TEMPLATE.format(notes="No notes yet."))
-    orphans = sorted(p.name for p in WEAPON_DOCS.glob("*.md") if p not in pages)
+    for mod in MODS:
+        select_mod(*mod)
+        for fname, blocks in GENERATORS.items():
+            if (DOCS / fname).exists():  # Weird and Wicked has weapons only
+                update(DOCS / fname, {name: fn() for name, fn in blocks.items()})
+        pages = weapon_pages()
+        for path, blocks in pages.items():
+            update(path, blocks, WEAPON_PAGE_TEMPLATE.format(notes="No notes yet."))
+        orphans += sorted(p.relative_to(DOCS.parent).as_posix() for p in WEAPON_DOCS.glob("*.md") if p not in pages)
     if orphans:
         print("No weapon in weapon_data.csv for: " + ", ".join(orphans) + " (rename or delete these pages)")
 

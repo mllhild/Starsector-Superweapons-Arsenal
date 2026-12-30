@@ -4,7 +4,7 @@ Fourteen weapons from mllhild's weapon brainstorm (Phase Shear Lance, Carrion Ca
 
 Where the brainstorm had a refined version (the recursive missile in sections 2 and 3), the prototype follows the refinement.
 
-They follow the mod's [design rules](../content/design-suggestions.md): OP is not the balance lever (small 4 to 5, medium 8 to 10, large 14 to 18), each weapon is better than vanilla at its job, and each has a downside you feel in combat, usually friendly fire, positioning or timing rather than a stat penalty.
+They follow the mod's [design rules](../content/superweapons/design-suggestions.md): OP is not the balance lever (small 4 to 5, medium 8 to 10, large 14 to 18), each weapon is better than vanilla at its job, and each has a downside you feel in combat, usually friendly fire, positioning or timing rather than a stat penalty.
 
 ## Summary
 
