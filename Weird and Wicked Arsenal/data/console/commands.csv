@@ -1,0 +1,2 @@
+command,class,tags,syntax,help
+wwa_AllWeapons,data.console.commands.WWA_AllWeapons,"weirdwicked,cheat,campaign",wwa_allweapons [optionalAmount],"Adds 20 (or the given amount) of every Weird and Wicked Arsenal weapon to your fleet's cargo. Built-in system weapons are skipped."

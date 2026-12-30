@@ -1,0 +1,13 @@
+{
+	# Version Checker file (Version Checker is bundled with MagicLib).
+	# masterVersionFile points at this same file on the main branch of the GitHub repo.
+	"masterVersionFile":"https://raw.githubusercontent.com/mllhild/Starsector-Superweapons-Arsenal/main/Weird%20and%20Wicked%20Arsenal/weirdandwicked.version",
+	"modName":"Weird and Wicked Arsenal",
+	"directDownloadURL":"https://github.com/mllhild/Starsector-Superweapons-Arsenal/releases",
+	"modVersion":
+	{
+		"major":0,
+		"minor":1,
+		"patch":0
+	}
+}

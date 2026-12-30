@@ -2,7 +2,7 @@
 
 Draft weapons inspired by the two abyssal factions added in Starsector 0.98a: the **Threat** (self-replicating Domain war machines with fragment swarms, Fabricator Units and the Displacer) and the **Shrouded Dweller** (the predator in abyssal hyperspace: Tendrils, Eyes, Maelstroms, the Maw, rifts and Shrouded hullmods). Three of them are now real weapons for 3.1: **T2 Neoferric Octocoil**, **T6 Autophagic Mass Driver** and **D6 Tenebrous Expulsor** (marked *Implemented* below, with mllhild's design notes worked in). The rest have no weapon data or code yet. Every number is a starting point for testing, not a final value.
 
-The drafts follow the mod's [design rules](../content/design-suggestions.md):
+The drafts follow the mod's [design rules](../content/superweapons/design-suggestions.md):
 
 1. OP is not the balancing lever. Every large weapon here sits between 16 and 28 OP.
 2. Each weapon beats its vanilla counterpart at something, and each has a downside the player feels in combat.
@@ -529,7 +529,7 @@ Something not human, living in abyssal hyperspace. It behaves like a deep-sea pr
 - **How players get them.** The mod's other weapons come from markets, bounties and rarity tiers. These could fit naturally as rare drops from Threat and Dweller fleets, or as bounties against new abyssal special fleets.
 - **Silly vs. serious.** Some drafts are jokes on purpose (Octocoil, Denyance Projector, Irreconcilable Differences Cannon, the Lure's optional Tendril). Pick which ones to keep as they are, which to tone down, and which to drop.
 - **Luddic reaction.** The vanilla Shrouded hullmods cost reputation with the Luddic Church and Path. The Dweller weapons could carry the same penalty, which would be a downside that lives outside combat.
-- **Friendly fire.** Several drafts hit allies. That ties into the open friendly-fire question in [design suggestions](../content/design-suggestions.md#bugs-fixed-for-31); whichever way it goes, the tooltip should say it.
+- **Friendly fire.** Several drafts hit allies. That ties into the open friendly-fire question in [design suggestions](../content/superweapons/design-suggestions.md#bugs-fixed-for-26); whichever way it goes, the tooltip should say it.
 - **Rarity tiers.** A first guess: T3, T6, D3, D4 and X1 as Rare or Ultra Rare; T1, T2, T4, T5, D2, D5 and D6 as Exceptional or Mythic; D1 as Legendary.
 
 ## Sources
